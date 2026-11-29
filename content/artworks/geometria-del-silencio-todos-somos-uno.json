@@ -1,0 +1,28 @@
+{
+ "slug": "geometria-del-silencio-todos-somos-uno",
+ "status": "published",
+ "collectionId": "geometria-del-silencio",
+ "aiAltered": false,
+ "order": 1,
+ "createdAt": "2026-11-22T12:00:00Z",
+ "updatedAt": "2026-11-22T12:00:00Z",
+ "id": "geometria-del-silencio-todos-somos-uno",
+ "title": "Todos somos uno",
+ "images": [
+  {
+   "src": "/media/colecciones/geometria-del-silencio/todos-somos-uno-1060.jpg",
+   "alt": "Todos somos uno — Geometría del Silencio, 2025",
+   "width": 1060,
+   "height": 1060,
+   "widths": [
+    640,
+    1060
+   ],
+   "placeholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQAgCdASoQABAAA4BaJbACdDBMyIYKzi52MwAA/u+S1ul/lkHxDWP6gvMDbHT5H0QP0dmwH6EOujpx1XlM0kJUGKoRCIClj8SOwSWflOhC4qhP42WoeU5GFjgZbGzrT4Sq/af8lvbk/BdfUC7FqtvZEJ+FtWrtq4NH2E9/BjysAcnwyYMgAA==",
+   "color": "rgb(129 65 35)"
+  }
+ ],
+ "year": 2025,
+ "technique": "Políptico de 16 mini cuadros: acrílico y polvo de oro sobre lienzos",
+ "dimensions": "80 × 80 cm"
+}

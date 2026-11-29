@@ -99,7 +99,8 @@ export function layoutMemories(memories: Memory[]): YearBlock[] {
     if (!byYear.has(k)) byYear.set(k, []);
     byYear.get(k)!.push(m);
   }
-  const keys = [...byYear.keys()].sort((a, b) => (a === "sin-fecha" ? 1 : b === "sin-fecha" ? -1 : Number(a) - Number(b)));
+  // Del año más nuevo al más viejo; lo que no tiene fecha, al final
+  const keys = [...byYear.keys()].sort((a, b) => (a === "sin-fecha" ? 1 : b === "sin-fecha" ? -1 : Number(b) - Number(a)));
   return keys.map((k) => {
     // Dentro del año: destacados primero, luego un orden estable que mezcla tipos (no todo «obra» junto)
     const ms = byYear.get(k)!.slice().sort(

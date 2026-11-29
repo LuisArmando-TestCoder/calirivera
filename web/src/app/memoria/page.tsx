@@ -18,8 +18,8 @@ export default async function Memoria() {
   const [memories, collections] = await Promise.all([listMemories(), listCollections()]);
   const years = layoutMemories(memories);
   const dated = years.filter((y) => y.year !== null);
-  const first = dated[0]?.year;
-  const last = dated.at(-1)?.year;
+  const first = dated.at(-1)?.year; // los años vienen del más nuevo al más viejo
+  const last = dated[0]?.year;
   const kinds = Object.entries(KIND_LABEL).filter(([k]) => memories.some((m) => m.kind === k));
   const cols = collections.filter((c) => memories.some((m) => m.collectionId === c.id));
   let n = 0;

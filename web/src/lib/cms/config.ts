@@ -103,7 +103,7 @@ const slug: FieldDef = {
   help: "Se crea sola a partir del título. Cambiarla rompe los enlaces que ya se compartieron.",
   lockedAfterCreate: true,
 };
-const order: FieldDef = { name: "order", label: "Orden", type: "number", help: "Número menor aparece primero." };
+const order: FieldDef = { name: "order", label: "Orden", type: "number", help: "Todo se muestra de lo más nuevo a lo más viejo; este número solo ordena lo que es del mismo año (el menor primero)." };
 
 export const MEMORY_KIND_OPTIONS = [
   { value: "obra", label: "Obra" },

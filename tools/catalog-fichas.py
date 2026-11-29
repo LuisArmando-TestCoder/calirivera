@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C, PUB, F = f"{ROOT}/content", f"{ROOT}/web/public", f"{ROOT}/web/public/files"
 NOW = "2026-11-22T12:00:00Z"
 PDF = {"elem": "elementos2.pdf", "ident": "identidad-1-091rtdf8ceodkkzv.pdf", "sinc": "sincretismo_religioso.pdf",
-       "corpus": "catalogo_banderas_corpus_christi.pdf", "rev": "revelaciones_plegarias_por_los_pueblos.pdf"}
+       "corpus": "catalogo_banderas_corpus_christi.pdf", "rev": "revelaciones_plegarias_por_los_pueblos.pdf", "geo": "geometria.pdf"}
 _docs = {}
 log = []
 
@@ -52,6 +52,23 @@ def page_image(k, page, pick="area"):
             best = (score, Image.frombytes("RGB", (pix.width, pix.height), pix.samples))
     assert best, (k, page)
     return best[1]
+
+
+def page_cutout(k, page):
+    """La imagen de esa página con su recorte: las piezas silueteadas se ponen sobre el color del papel del catálogo, como salen impresas."""
+    d = doc(k)
+    xref, mask = max(d[page - 1].get_images(full=True), key=lambda im: im[2] * im[3])[:2]
+    pix = fitz.Pixmap(d, xref)
+    if pix.colorspace.n != 3:
+        pix = fitz.Pixmap(fitz.csRGB, pix)
+    im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    if not mask:
+        return im
+    alpha = fitz.Pixmap(d, mask)
+    paper = d[page - 1].get_pixmap(dpi=20).pixel(2, 2)
+    canvas = Image.new("RGB", im.size, paper)
+    canvas.paste(im, mask=Image.frombytes("L", (alpha.width, alpha.height), alpha.samples).resize(im.size))
+    return canvas
 
 
 def make_asset(im, rel, alt, cap=2000):
@@ -334,6 +351,41 @@ for b in d["body"]:
         b["text"] = "La exposición individual se inauguró el jueves 12 de junio de 2008 en la Galería Kandinsky (Centro Comercial de la Calle Real, San Pedro de Montes de Oca, Costa Rica)."
         save(p, d)
         log.append("texto  collections/alquimia (fecha de inauguración)")
+
+# ───────────────────────── Geometría del Silencio, 2025 (catálogo): la serie más reciente no existía como colección
+GEO = "geometria-del-silencio"
+G = lambda page: page_cutout("geo", page)
+if not os.path.exists(f"{C}/collections/{GEO}.json"):
+    texto = [  # pág. 4, texto de Cali Rivera
+        "Esta serie de arte objeto nace de una profunda contemplación sobre las enigmáticas esferas de piedra halladas en los Diquís de Costa Rica y en otros "
+        "puntos del planeta. Reúne seis piezas únicas construidas con materiales mixtos: madera de cocobolo —especie preciosa en peligro de extinción—, "
+        "pintura sobre tela, lámina de oro, textiles y péndulos reales.",
+        "La forma circular que sostiene cada pieza evoca la perfección y el misterio de las esferas. Los péndulos suspendidos invitan a una reflexión energética "
+        "y espiritual sobre el lugar original donde estos cuerpos fueron hallados, así como sobre el posible desequilibrio causado por su desplazamiento.",
+        "La lámina de oro recuerda también un episodio doloroso: muchas esferas fueron destruidas en la búsqueda de un oro que jamás apareció.",
+        "La presencia del textil y de los materiales naturales honra una memoria ancestral que todavía late en estos objetos sagrados.",
+        "Esta obra intenta escuchar lo que las esferas callan. Una geometría que vibra en el silencio. Un altar de memoria y advertencia.",
+    ]
+    save(f"{C}/collections/{GEO}.json", {
+        "id": GEO, "slug": GEO, "status": "published", "createdAt": NOW, "title": "Geometría del Silencio", "artworkIds": [], "order": 100,
+        "period": "2025", "subtitle": "Arte objeto y políptico", "technique": "arte objeto en madera de cocobolo, lámina de oro, textil y péndulo · políptico",
+        "statement": "Una geometría que vibra en el silencio.",
+        "body": [{"type": "paragraph", "id": f"geo-{n}", "text": t} for n, t in enumerate(texto, start=1)],
+        "cover": make_asset(G(11), f"colecciones/{GEO}/portada", "Geometría del Silencio V — arte objeto circular de madera con péndulo, 2025"),
+        "catalogUrl": "/files/geometria.pdf"})
+    log.append(f"NUEVA  collections/{GEO}")
+OBJETO = "Arte objeto: técnica mixta sobre madera, pintura sobre tela, lámina de oro, textil y péndulo"
+new(GEO, "todos-somos-uno", "Todos somos uno", 2025, [(G(6), "todos-somos-uno", "")],                                  # p. 6
+    technique="Políptico de 16 mini cuadros: acrílico y polvo de oro sobre lienzos", dimensions="80 × 80 cm")
+for page, numeral, medidas in ((7, "I", "27 × 33 × 9 cm"), (8, "II", "27 × 33 × 9 cm"), (9, "III", "32 × 40 × 9 cm"),  # pp. 7–12
+                               (10, "IV", "32 × 40 × 9 cm"), (11, "V", "40 × 45 × 9 cm"), (12, "VI", "33 × 26 × 9 cm")):
+    new(GEO, numeral.lower(), f"Geometría del Silencio {numeral}", 2025, [(G(page), numeral.lower(), "")], technique=OBJETO, dimensions=medidas)
+for catalogo, anio in ((GEO, "2025"), ("plegaria", "2011")):  # el año de cada catálogo, para que entren en el orden de lo más nuevo a lo más viejo
+    p, d = load("catalogs", catalogo)
+    if d.get("year") != anio:
+        d["year"] = anio
+        save(p, d)
+        log.append(f"año    catalogs/{catalogo}")
 
 print(len(log), "cambios")
 for l in log:

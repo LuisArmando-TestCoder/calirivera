@@ -1,0 +1,63 @@
+{
+ "id": "geometria-del-silencio",
+ "slug": "geometria-del-silencio",
+ "status": "published",
+ "createdAt": "2026-11-22T12:00:00Z",
+ "title": "Geometría del Silencio",
+ "artworkIds": [
+  "geometria-del-silencio-todos-somos-uno",
+  "geometria-del-silencio-i",
+  "geometria-del-silencio-ii",
+  "geometria-del-silencio-iii",
+  "geometria-del-silencio-iv",
+  "geometria-del-silencio-v",
+  "geometria-del-silencio-vi"
+ ],
+ "order": 100,
+ "period": "2025",
+ "subtitle": "Arte objeto y políptico",
+ "technique": "arte objeto en madera de cocobolo, lámina de oro, textil y péndulo · políptico",
+ "statement": "Una geometría que vibra en el silencio.",
+ "body": [
+  {
+   "type": "paragraph",
+   "id": "geo-1",
+   "text": "Esta serie de arte objeto nace de una profunda contemplación sobre las enigmáticas esferas de piedra halladas en los Diquís de Costa Rica y en otros puntos del planeta. Reúne seis piezas únicas construidas con materiales mixtos: madera de cocobolo —especie preciosa en peligro de extinción—, pintura sobre tela, lámina de oro, textiles y péndulos reales."
+  },
+  {
+   "type": "paragraph",
+   "id": "geo-2",
+   "text": "La forma circular que sostiene cada pieza evoca la perfección y el misterio de las esferas. Los péndulos suspendidos invitan a una reflexión energética y espiritual sobre el lugar original donde estos cuerpos fueron hallados, así como sobre el posible desequilibrio causado por su desplazamiento."
+  },
+  {
+   "type": "paragraph",
+   "id": "geo-3",
+   "text": "La lámina de oro recuerda también un episodio doloroso: muchas esferas fueron destruidas en la búsqueda de un oro que jamás apareció."
+  },
+  {
+   "type": "paragraph",
+   "id": "geo-4",
+   "text": "La presencia del textil y de los materiales naturales honra una memoria ancestral que todavía late en estos objetos sagrados."
+  },
+  {
+   "type": "paragraph",
+   "id": "geo-5",
+   "text": "Esta obra intenta escuchar lo que las esferas callan. Una geometría que vibra en el silencio. Un altar de memoria y advertencia."
+  }
+ ],
+ "cover": {
+  "src": "/media/colecciones/geometria-del-silencio/portada-1808.jpg",
+  "alt": "Geometría del Silencio V — arte objeto circular de madera con péndulo, 2025",
+  "width": 1808,
+  "height": 1861,
+  "widths": [
+   640,
+   1280,
+   1808
+  ],
+  "placeholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQAgCdASoQABAAA4BaJQBOgCPuL518HTsAAP7ok58uZho24UGqC7tCeJVS3PfNpSkSX4yOR8XoKG/eFkNfgvBuOeRVuUeg0DY+ryGBfRbNEUrMkdzDDjVA9AlKrJmzQ23Is7Y+8Yk/yfo6xDcAAA==",
+  "color": "rgb(143 133 113)"
+ },
+ "catalogUrl": "/files/geometria.pdf",
+ "updatedAt": "2026-11-22T12:00:00Z"
+}

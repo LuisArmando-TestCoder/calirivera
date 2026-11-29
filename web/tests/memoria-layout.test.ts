@@ -17,9 +17,9 @@ const mem = (slug: string, year: number | string | undefined, w = 800, h = 600, 
 });
 
 describe("layoutMemories", () => {
-  it("agrupa por año, de viejo a nuevo, con «sin fecha» al final", () => {
+  it("agrupa por año, de nuevo a viejo, con «sin fecha» al final", () => {
     const ys = layoutMemories([mem("a", 2016), mem("b", 1993), mem("c", undefined), mem("d", "2000")]);
-    expect(ys.map((y) => y.key)).toEqual(["1993", "2000", "2016", "sin-fecha"]);
+    expect(ys.map((y) => y.key)).toEqual(["2016", "2000", "1993", "sin-fecha"]);
   });
 
   it("es determinista y respeta los límites de la trama", () => {

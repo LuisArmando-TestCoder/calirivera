@@ -4,6 +4,7 @@ import path from "node:path";
 import { cacheLife, cacheTag } from "next/cache";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { tagFor } from "@/lib/cache/tags";
+import { newestFirst } from "./chronology";
 import {
   COLLECTIONS,
   type Artwork,
@@ -116,7 +117,7 @@ export async function listCollections(): Promise<Collection[]> {
   "use cache";
   cacheLife("max");
   cacheTag(tagFor(COLLECTIONS.collections));
-  return readAll<Collection>(COLLECTIONS.collections);
+  return (await readAll<Collection>(COLLECTIONS.collections)).sort(newestFirst((c) => c.period));
 }
 
 export async function getCollection(slug: string): Promise<Collection | null> {
@@ -131,7 +132,7 @@ export async function listArtworks(collectionId?: string): Promise<Artwork[]> {
   cacheLife("max");
   cacheTag(tagFor(COLLECTIONS.artworks));
   const all = await readAll<Artwork>(COLLECTIONS.artworks);
-  return collectionId ? all.filter((a) => a.collectionId === collectionId) : all;
+  return (collectionId ? all.filter((a) => a.collectionId === collectionId) : all).sort(newestFirst((a) => a.year));
 }
 
 export async function getArtwork(slug: string): Promise<Artwork | null> {
@@ -145,7 +146,7 @@ export async function listCatalogs(): Promise<CatalogProject[]> {
   "use cache";
   cacheLife("max");
   cacheTag(tagFor(COLLECTIONS.catalogs));
-  return readAll<CatalogProject>(COLLECTIONS.catalogs);
+  return (await readAll<CatalogProject>(COLLECTIONS.catalogs)).sort(newestFirst((c) => c.year));
 }
 
 export async function getCatalog(slug: string): Promise<CatalogProject | null> {
@@ -218,14 +219,14 @@ const memYear = (m: Memory) => {
   return Number.isFinite(y) ? y : -1;
 };
 
-/** Recuerdos publicados, del más viejo al más nuevo (la línea de tiempo corre 1993 → hoy). */
+/** Recuerdos publicados, del más nuevo al más viejo; los que no tienen fecha, al final. */
 export async function listMemories(): Promise<Memory[]> {
   "use cache";
   cacheLife("max");
   cacheTag(tagFor(COLLECTIONS.memories));
   const all = await readAll<Memory>(COLLECTIONS.memories);
   return all.sort(
-    (a, b) => memYear(a) - memYear(b) || (a.order ?? 1e9) - (b.order ?? 1e9) || String(a.slug).localeCompare(String(b.slug)),
+    (a, b) => memYear(b) - memYear(a) || (a.order ?? 1e9) - (b.order ?? 1e9) || String(a.slug).localeCompare(String(b.slug)),
   );
 }
 

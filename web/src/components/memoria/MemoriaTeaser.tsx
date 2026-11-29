@@ -21,7 +21,7 @@ export async function memoriaPicks(n = 16) {
     buckets.get(b)!.push(m);
   }
   const picks = [...buckets.entries()]
-    .sort(([a], [b]) => a - b)
+    .sort(([a], [b]) => b - a)
     .flatMap(([, ms]) =>
       ms
         .slice()

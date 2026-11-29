@@ -1,0 +1,28 @@
+{
+ "slug": "geometria-del-silencio-ii",
+ "status": "published",
+ "collectionId": "geometria-del-silencio",
+ "aiAltered": false,
+ "order": 3,
+ "createdAt": "2026-11-22T12:00:00Z",
+ "updatedAt": "2026-11-22T12:00:00Z",
+ "id": "geometria-del-silencio-ii",
+ "title": "Geometría del Silencio II",
+ "images": [
+  {
+   "src": "/media/colecciones/geometria-del-silencio/ii-1024.jpg",
+   "alt": "Geometría del Silencio II — Geometría del Silencio, 2025",
+   "width": 1024,
+   "height": 1180,
+   "widths": [
+    640,
+    1024
+   ],
+   "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoQABIAPu1iqU2ppaOiMAgBMB2JYgCdACPytaBk6Ts9E95pHEAA/sllR7BI75o+x22qsGJjGRtCXW/vZhDLQOeJFNQoJSngzpZsMdIfb3SHcK7U/mhAkcC4KOnuRAFPYA349c9Kz4WZCkh1u/+VCqL5441vHSM+j5vlFDBMFMgG0XbykZZhAAAA",
+   "color": "rgb(138 117 104)"
+  }
+ ],
+ "year": 2025,
+ "technique": "Arte objeto: técnica mixta sobre madera, pintura sobre tela, lámina de oro, textil y péndulo",
+ "dimensions": "27 × 33 × 9 cm"
+}

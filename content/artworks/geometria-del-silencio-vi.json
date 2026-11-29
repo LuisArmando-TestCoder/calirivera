@@ -1,0 +1,29 @@
+{
+ "slug": "geometria-del-silencio-vi",
+ "status": "published",
+ "collectionId": "geometria-del-silencio",
+ "aiAltered": false,
+ "order": 7,
+ "createdAt": "2026-11-22T12:00:00Z",
+ "updatedAt": "2026-11-22T12:00:00Z",
+ "id": "geometria-del-silencio-vi",
+ "title": "Geometría del Silencio VI",
+ "images": [
+  {
+   "src": "/media/colecciones/geometria-del-silencio/vi-1801.jpg",
+   "alt": "Geometría del Silencio VI — Geometría del Silencio, 2025",
+   "width": 1801,
+   "height": 1866,
+   "widths": [
+    640,
+    1280,
+    1801
+   ],
+   "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoQABEAPu1iqU2ppaOiMAgBMB2JQBWABH3CCebelRVwQjQ2wAAA/tXrq7kRuiYZsl5REGjD3vOKp9YGW4Uu5qutdqmojk+CcUvZiB5Kug+8/RCNMtQNiJ+LWxQl/TCKEg56LY+3kapUqLXmmTJmEfAAAAA=",
+   "color": "rgb(134 121 101)"
+  }
+ ],
+ "year": 2025,
+ "technique": "Arte objeto: técnica mixta sobre madera, pintura sobre tela, lámina de oro, textil y péndulo",
+ "dimensions": "33 × 26 × 9 cm"
+}
