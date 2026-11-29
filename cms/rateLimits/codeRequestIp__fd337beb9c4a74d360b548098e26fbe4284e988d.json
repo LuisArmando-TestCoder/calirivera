@@ -1,0 +1,10 @@
+{
+ "count": 1,
+ "windowStart": 1795921492264,
+ "backoffUntil": 0,
+ "strikes": 0,
+ "lastStrikeAt": 0,
+ "policy": "codeRequestIp",
+ "updatedAt": "2026-11-29T03:04:52.264Z",
+ "id": "codeRequestIp__fd337beb9c4a74d360b548098e26fbe4284e988d"
+}
