@@ -1,0 +1,182 @@
+@use "../../styles/tokens" as *;
+
+// La carta del Taller, sobre «dorado oscuro» y con el oro como acento.
+// Base (sin JS, con movimiento reducido o editando): una lista común, con las pestañas pegadas arriba.
+// Con [data-rueda] (CartaWheel) ocupa la pantalla y la lista se vuelve una rueda infinita.
+.carta {
+  @include tone(ink);
+  background: var(--c-bg);
+  color: var(--c-fg);
+  padding-top: calc(var(--header-h) + var(--space-l));
+  padding-bottom: var(--space-2xl);
+}
+.head { @include wrap; display: grid; gap: var(--space-xs); padding-bottom: var(--space-m); }
+.title { @include display(56, 860); font-size: var(--step-5); line-height: 0.86; letter-spacing: -0.03em; }
+.lead { @include text; font-size: var(--step-0); line-height: 1.4; color: var(--c-muted); max-width: 44ch; }
+
+// ---------- pestañas de categorías: una tira que se desliza con el dedo ----------
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  gap: var(--space-2xs);
+  padding: var(--space-xs) var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  background: var(--c-bg);
+  border-block: 1px solid var(--c-linea);
+  &::-webkit-scrollbar { display: none; }
+}
+.tab {
+  @include label;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.3rem 1rem;
+  border: 1px solid var(--c-linea);
+  border-radius: 999px;
+  color: var(--c-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  scroll-snap-align: center;
+  transition: color 0.3s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+  &:hover, &:focus-visible { color: var(--c-fg); border-color: currentColor; }
+  &[aria-current] { background: var(--c-ocre); border-color: var(--c-ocre); color: var(--c-tinta); }
+}
+.tabNo { font-size: var(--step--2); opacity: 0.7; font-variant-numeric: tabular-nums; }
+
+// ---------- la lista ----------
+.wheel { outline-offset: -2px; }
+// Las grillas van a una columna que puede encogerse: si no, un precio largo («2 personas ₡16.000 · …»)
+// ensancha la carta entera más allá de la pantalla.
+.cycle, .category, .items, .item { display: grid; grid-template-columns: minmax(0, 1fr); }
+.cycle { @include wrap; gap: var(--space-2xl); padding-top: var(--space-xl); max-width: 46rem; }
+.category { gap: var(--space-m); scroll-margin-top: calc(var(--header-h) + 4.5rem); }
+.categoryHead { display: grid; gap: var(--space-2xs); padding-bottom: var(--space-s); border-bottom: 1px solid var(--c-linea); }
+.categoryNo { @include label; font-size: var(--step--2); color: var(--c-accent); font-variant-numeric: tabular-nums; }
+.categoryTitle { @include display(60, 820); font-size: var(--step-3); line-height: 0.95; text-wrap: balance; }
+.categoryIntro { @include text; font-size: var(--step-0); color: var(--c-muted); max-width: 40ch; }
+.items { list-style: none; margin: 0; padding: 0; gap: var(--space-m); }
+.item { gap: 0.3rem; }
+// el precio va a la derecha del nombre; si no cabe, baja a su propio renglón
+.itemHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem var(--space-s); }
+.name { @include display(70, 720); font-size: var(--step-1); line-height: 1.1; min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
+.price { @include label; font-size: var(--step-0); color: var(--c-accent); font-variant-numeric: tabular-nums; }
+.text { @include text; font-size: var(--step-0); line-height: 1.42; color: var(--c-muted); max-width: 52ch; }
+.review {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-s);
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--c-linea);
+  @include label;
+  color: var(--c-muted);
+  a {
+    display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.3rem 1.1rem;
+    border: 1px solid var(--c-ocre); border-radius: 999px; color: var(--c-ocre); text-decoration: none;
+    transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+    &:hover, &:focus-visible { background: var(--c-ocre); color: var(--c-tinta); }
+  }
+}
+.foot { display: none; }
+
+// ---------- la rueda ----------
+.carta[data-rueda] {
+  height: 100svh;
+  padding: var(--header-h) 0 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+
+  .head { width: auto; margin: 0; padding: var(--space-xs) var(--gutter) var(--space-2xs); display: flex; align-items: baseline; gap: var(--space-s); }
+  .title { flex: none; font-size: var(--step-3); }
+  .lead { min-width: 0; font-size: var(--step--1); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .bar { position: static; }
+
+  .wheel {
+    position: relative;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    // la ruleta se apaga hacia arriba y hacia abajo
+    mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent);
+    &::-webkit-scrollbar { display: none; }
+  }
+  .cycle { gap: 0; padding: 0; }
+  .category, .items { gap: 0; }
+  [data-stop] {
+    scroll-snap-align: center;
+    padding-block: var(--space-s);
+    border: 0;
+    transform-origin: 0 50%;
+  }
+  .categoryHead { padding-block: var(--space-l) var(--space-m); }
+  .categoryTitle { font-size: var(--step-4); }
+  .review { padding-block: var(--space-m); }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    min-height: 3.25rem;
+    // el botón de música flota en esa esquina (abajo a la derecha en el teléfono, a la izquierda en pantallas anchas)
+    padding: var(--space-2xs) calc(var(--gutter) + 3.75rem) var(--space-2xs) var(--gutter);
+    border-top: 1px solid var(--c-linea);
+    @include label;
+  }
+  .where { color: var(--c-muted); font-variant-numeric: tabular-nums; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .onward { flex: none; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; color: var(--c-fg); text-decoration: none;
+    &:hover, &:focus-visible { color: var(--c-accent); } }
+
+  // En pantallas anchas: título y categorías a la izquierda, la rueda a la derecha.
+  @include above($bp-m) {
+    grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 1.4fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    column-gap: var(--space-xl);
+    padding-inline: var(--gutter);
+    .head { grid-area: 1 / 1; padding: var(--space-l) 0 var(--space-s); display: grid; }
+    .title { font-size: var(--step-5); }
+    .lead { font-size: var(--step-0); -webkit-line-clamp: 3; }
+    .bar { grid-area: 2 / 1; flex-direction: column; align-items: flex-start; overflow: auto; padding: 0 0 var(--space-s); border: 0; gap: 0.35rem; }
+    .wheel { grid-area: 1 / 2 / 3 / 3; }
+    .foot { grid-area: 3 / 1 / 4 / 3; padding-inline: 3.75rem 0; }
+    .cycle { width: auto; margin: 0; max-width: 44rem; }
+  }
+}
+
+// El encendido: cada renglón se aclara y crece al cruzar el centro de la rueda y se apaga al alejarse.
+// Lo mueve el navegador con la posición del renglón, cuadro a cuadro, sin esperar a ningún evento de scroll.
+@supports (animation-timeline: view()) {
+  .carta[data-rueda] [data-stop] {
+    animation: pasa linear both;
+    animation-timeline: view(block);
+    animation-range: cover 0% cover 100%;
+  }
+}
+// Donde eso no existe, el renglón del centro lo marca CartaWheel ([data-center]) y el resto queda atenuado.
+@supports not (animation-timeline: view()) {
+  .carta[data-rueda] [data-stop] {
+    opacity: 0.34;
+    scale: 0.94;
+    transition: opacity 0.5s var(--ease-in-out), scale 0.5s var(--ease-in-out);
+    &[data-center] { opacity: 1; scale: 1; }
+  }
+}
+// el renglón del centro además toma el oro
+.carta[data-rueda] .name { transition: color 0.4s var(--ease-in-out); }
+.carta[data-rueda] [data-center] .name { color: var(--c-ocre); }
+
+@keyframes pasa {
+  0% { opacity: 0.06; scale: 0.88; animation-timing-function: ease-in; }
+  34% { opacity: 0.26; scale: 0.93; animation-timing-function: var(--ease-in-out); }
+  50% { opacity: 1; scale: 1; animation-timing-function: var(--ease-in-out); }
+  66% { opacity: 0.26; scale: 0.93; animation-timing-function: ease-out; }
+  100% { opacity: 0.06; scale: 0.88; }
+}
