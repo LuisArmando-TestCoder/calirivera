@@ -10,6 +10,9 @@ const two = (n: number) => String(n).padStart(2, "0");
  * La carta del Taller. Una sola lista: categoría, sus platos y, al cerrar cada categoría, la invitación a dejar
  * una reseña. Arriba, las pestañas de categorías. CartaWheel la vuelve una rueda infinita; sin él es una
  * lista común con las pestañas como enlaces a cada categoría.
+ *
+ * Los títulos de la lista no entran al juego del fuego (data-fx="off"): pasan en movimiento dentro de su propio
+ * scroll, y la copia que dibuja ese juego solo viaja con la página.
  */
 export function Carta({ title, lead, titlePath, leadPath, categories, reviews, after }: {
   title: string;
@@ -37,7 +40,7 @@ export function Carta({ title, lead, titlePath, leadPath, categories, reviews, a
         ))}
       </nav>
 
-      <div className={s.wheel} data-wheel data-lenis-prevent tabIndex={0} role="region" aria-label="La carta">
+      <div className={s.wheel} data-wheel data-fx="off" data-lenis-prevent tabIndex={0} role="region" aria-label="La carta">
         <div className={s.cycle} data-cycle>
           {categories.map((category, i) => (
             <section key={category.id} id={category.id} className={s.category} data-cat={category.id} data-title={category.title} aria-labelledby={`${category.id}-titulo`}>

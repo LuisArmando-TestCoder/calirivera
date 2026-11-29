@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { afterTheMenu, categoriesOf, centredScroll, reviewsLink, sameSpotAtHome } from "../src/lib/menu/carta";
 import type { Page } from "../src/lib/content/types";
@@ -61,5 +63,15 @@ describe("la pestaña de la categoría del momento queda a la vista", () => {
 
   it("si todo cabe, no hay nada que mover", () => {
     expect(centredScroll(120, 30, 400, 330)).toBe(0);
+  });
+});
+
+// Nació de un error real: al pasar el puntero por un título de la rueda, el juego del fuego dejaba su copia
+// quieta en la pantalla mientras la lista seguía deslizándose por debajo.
+describe("la rueda y el juego de los títulos", () => {
+  it("los títulos que se deslizan dentro de la rueda no entran al juego", () => {
+    const carta = readFileSync(path.resolve(__dirname, "../src/components/menu/Carta.tsx"), "utf8");
+    const wheel = carta.match(/<div[^>]*\bdata-wheel\b[^>]*>/)?.[0] ?? "";
+    expect(wheel).toContain('data-fx="off"');
   });
 });

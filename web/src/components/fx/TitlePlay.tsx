@@ -62,18 +62,22 @@ export function TitlePlay() {
     addEventListener("click", onClick, true);
     // el lienzo viaja con la página, pero si se desplazó más de media pantalla ya no cubre lo que se ve
     let y0 = scrollY;
-    const onScroll = () => {
+    const onScroll = (e: Event) => {
+      // un scroll propio (una lista que se desliza dentro de la página): el lienzo no viaja con él, así que si
+      // movió un título tocado la copia quedaría quieta en su lugar viejo
+      if (e.target !== document) return reset();
       if (!fx) return void (y0 = scrollY);
       if (Math.abs(scrollY - y0) > innerHeight * 0.5) stop();
     };
-    addEventListener("scroll", onScroll, { passive: true });
+    // en captura: los scrolls de adentro no burbujean hasta la ventana
+    addEventListener("scroll", onScroll, { passive: true, capture: true });
     return () => {
       removeEventListener("pointermove", onMove);
       removeEventListener("resize", reset);
       removeEventListener("headings:fit", reset);
       removeEventListener("popstate", onPop);
       removeEventListener("click", onClick, true);
-      removeEventListener("scroll", onScroll);
+      removeEventListener("scroll", onScroll, { capture: true });
       stop(false);
     };
   }, []);
