@@ -2,42 +2,58 @@ import { EditableText } from "@/components/cms/editable";
 import { ArtImage } from "@/components/media/ArtImage";
 import { NarrationSlot } from "@/components/narration/NarrationSlot";
 import type { Section } from "@/lib/content/types";
+import { Flames } from "./Flames";
 import s from "./FireChapter.module.scss";
 
 /**
  * Clímax de la biografía: 8 de noviembre de 2017.
- * El escenario (foto, brasas, fénix, fecha) queda fijo detrás y lee --progress (0→1, MotionRoot [data-progress]):
- *  0.00–0.30  la fecha; el fondo pasa de dorado oscuro a brasa
- *  0.30–0.65  brasas que suben
- *  0.65–1.00  el Ave Fénix: siete estandartes que se abren como alas; el fondo vuelve a ceniza
- * El texto NO vive en el escenario: corre por encima con el scroll, así ningún párrafo (lo edite quien lo edite,
- * mida lo que mida) puede quedar cortado por la pantalla. Sin JS o con movimiento reducido es una sección normal.
+ *
+ * El escenario (fotos, fuego, fecha, fénix) queda fijo y el texto corre por encima con el scroll de la página:
+ * ningún párrafo puede quedar cortado, mida lo que mida y lo edite quien lo edite. Cada párrafo es un «tiempo»
+ * con su pantalla, y el escenario lee --beat (MotionRoot, [data-beats]): qué tiempo pasa por el centro.
+ *   0        la fecha, sola
+ *   1        el incendio: su foto, llamas altas, el fondo en brasa
+ *   2 … n-1  lo que quedó: su foto, solo brasas
+ *   n        el último párrafo: el fondo vuelve a ceniza y el Ave Fénix empieza a abrirse
+ *   n + 1    el fénix, solo
+ * Sin JS o con movimiento reducido es una sección normal, de corrido.
  */
 export function FireChapter({ section, base }: { section: Section; base: string }) {
   const blocksBase = `${base}.blocks`;
-  const paras = section.blocks.map((b, i) => ({ b, i })).filter((x) => x.b.type === "paragraph");
-  const imgs = section.blocks.map((b, i) => ({ b, i })).filter((x) => x.b.type === "image");
+  const indexed = section.blocks.map((block, index) => ({ block, index }));
+  const paragraphs = indexed.flatMap(({ block, index }) => (block.type === "paragraph" ? [{ block, index }] : []));
+  const photos = indexed.flatMap(({ block, index }) => (block.type === "image" ? [{ block, index }] : []));
+  const [opening, ...following] = paragraphs;
+  const paragraph = ({ block, index }: (typeof paragraphs)[number]) => (
+    <EditableText path={`${blocksBase}.${index}.text`} value={block.text} as="p" multiline className={s.p} />
+  );
   const embers = Array.from({ length: 22 }, (_, i) => i);
+  const wings = Array.from({ length: 7 }, (_, i) => i - 3);
   return (
-    <section className={s.chapter} id={section.id} data-progress aria-labelledby="cenizas-title">
+    <section
+      className={s.chapter}
+      id={section.id}
+      data-beats
+      aria-labelledby="cenizas-title"
+      style={{ "--beats": Math.max(1, paragraphs.length) } as React.CSSProperties}
+    >
       <NarrationSlot beat="08" />
       <div className={s.stage} aria-hidden>
         <div className={s.backdrop}>
-          {imgs.map(({ b, i }) =>
-            b.type === "image" ? (
-              <div key={i} className={s.photo} style={{ "--k": imgs.findIndex((x) => x.i === i) } as React.CSSProperties}>
-                <ArtImage image={b.image} path={`${blocksBase}.${i}.image`} fit="cover" frame={false} sizes="100vw" />
-              </div>
-            ) : null,
-          )}
+          {photos.map(({ block, index }, k) => (
+            <div key={index} className={s.photo} style={{ "--k": k } as React.CSSProperties}>
+              <ArtImage image={block.image} path={`${blocksBase}.${index}.image`} fit="cover" frame={false} sizes="100vw" />
+            </div>
+          ))}
         </div>
+        <Flames className={s.flames} />
         <div className={s.embers}>
           {embers.map((i) => (
             <i key={i} style={{ "--e": i, "--sz": i % 4, "--dur": i % 5, "--dx": (i % 3) - 1 } as React.CSSProperties} />
           ))}
         </div>
         <div className={s.phoenix}>
-          {Array.from({ length: 7 }, (_, i) => <span key={i} style={{ "--w": i - 3 } as React.CSSProperties} />)}
+          {wings.map((wing) => <span key={wing} style={{ "--w": wing } as React.CSSProperties} />)}
         </div>
         <div className={s.date}>
           <span>8 · XI</span>
@@ -45,12 +61,17 @@ export function FireChapter({ section, base }: { section: Section; base: string 
         </div>
       </div>
       <div className={s.text}>
-        <h2 id="cenizas-title" className={s.title}>De las cenizas</h2>
-        {paras.map(({ b, i }) =>
-          b.type === "paragraph" ? (
-            <EditableText key={i} path={`${blocksBase}.${i}.text`} value={b.text} as="p" multiline className={s.p} />
-          ) : null,
-        )}
+        <span className={s.alone} data-beat aria-hidden />
+        <div className={s.beat} data-beat>
+          <h2 id="cenizas-title" className={s.title}>De las cenizas</h2>
+          {opening && paragraph(opening)}
+        </div>
+        {following.map((item) => (
+          <div key={item.index} className={s.beat} data-beat>
+            {paragraph(item)}
+          </div>
+        ))}
+        <span className={s.alone} data-beat aria-hidden />
       </div>
     </section>
   );

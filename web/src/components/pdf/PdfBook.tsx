@@ -8,6 +8,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { BookHandle } from "./book3d";
 import { openPdf } from "./pdf-core";
 import type { Doc, Page, RenderTask } from "./pdfjs-types";
+import { createPageQueue, type PageQueue } from "./page-queue";
+
+/** Más rápido que esto (px por milisegundo, unas tres pantallas por segundo) es un deslizón, no lectura. */
+const FLING = 2.5;
 import s from "./pdf.module.scss";
 
 type Props = { url: string; title: string; mode: "dialog" | "inline"; onClose?: () => void; onExpand?: () => void };
@@ -99,8 +103,9 @@ export function PdfBook({ url, title, mode, onClose, onExpand }: Props) {
   // dibujo a demanda
   const pages = useRef(new Map<number, { canvas: HTMLCanvasElement; task?: RenderTask; drawn: number; page?: Page }>());
   const draw = useCallback(
-    async (num: number, canvas: HTMLCanvasElement) => {
-      if (!doc) return;
+    async (num: number) => {
+      const canvas = scroller.current?.querySelector<HTMLCanvasElement>(`[data-page="${num}"] canvas`);
+      if (!doc || !canvas) return;
       const prev = pages.current.get(num);
       // la figura se vuelve a montar al pasar de una a dos páginas: canvas nuevo, se dibuja de cero
       const rec = prev && prev.canvas === canvas ? prev : { canvas, drawn: 0, page: prev?.page };
@@ -118,34 +123,52 @@ export function PdfBook({ url, title, mode, onClose, onExpand }: Props) {
       off.height = Math.round(viewport.height);
       const task = page.render({ canvas: off, viewport, background: "#fff" });
       rec.task = task;
+      // el lienzo de trabajo se suelta siempre: Safari en el teléfono tiene un tope de memoria para lienzos
+      // y, si se acumulan, los siguientes salen en blanco
+      const release = () => {
+        off.width = off.height = 0;
+      };
       try {
         await task.promise;
       } catch {
-        return; // cancelada
+        return release(); // cancelada
       }
       // cambio atómico: no hay parpadeo blanco al hacer zoom
       canvas.width = off.width;
       canvas.height = off.height;
       canvas.getContext("2d")!.drawImage(off, 0, 0);
+      release();
       canvas.parentElement!.style.aspectRatio = `${base.width} / ${base.height}`;
       canvas.parentElement!.dataset.ready = "";
       rec.drawn = target;
     },
     [doc],
   );
+  // qué tan lejos del centro de la lista está una página: la cola dibuja primero la más cercana
+  const distance = useCallback((num: number) => {
+    const list = scroller.current;
+    const figure = list?.querySelector(`[data-page="${num}"]`);
+    if (!list || !figure) return Infinity;
+    const box = figure.getBoundingClientRect();
+    const view = list.getBoundingClientRect();
+    return Math.abs(box.top + box.height / 2 - (view.top + view.height / 2));
+  }, []);
+  const pending = useRef<PageQueue | null>(null);
 
   useEffect(() => {
     const el = scroller.current;
     if (!el || !doc) return;
     const map = pages.current;
+    const queue = createPageQueue(draw, distance);
+    pending.current = queue;
     const io = new IntersectionObserver(
       (es) => {
         for (const e of es) {
           const num = Number((e.target as HTMLElement).dataset.page);
-          const canvas = e.target.querySelector("canvas")!;
-          if (e.isIntersecting) void draw(num, canvas);
+          if (e.isIntersecting) queue.want(num);
           else {
-            // lejos: liberar memoria (se vuelve a dibujar al volver)
+            // lejos: no dibujarla si todavía no empezó, y liberar memoria (se vuelve a dibujar al volver)
+            queue.drop(num);
             const rec = map.get(num);
             if (rec) {
               rec.task?.cancel();
@@ -160,9 +183,23 @@ export function PdfBook({ url, title, mode, onClose, onExpand }: Props) {
       { root: el, rootMargin: "120% 0px" },
     );
     el.querySelectorAll("[data-page]").forEach((p) => io.observe(p));
+    // Mientras la lista pasa volando no se empieza a dibujar nada: se dibuja donde el dedo frena.
+    let lastTop = el.scrollTop;
+    let lastAt = performance.now();
+    let settle = 0;
+    const pace = () => {
+      const now = performance.now();
+      const speed = Math.abs(el.scrollTop - lastTop) / Math.max(1, now - lastAt); // px por milisegundo
+      lastTop = el.scrollTop;
+      lastAt = now;
+      queue.hold(speed > FLING);
+      clearTimeout(settle);
+      settle = window.setTimeout(() => queue.hold(false), 120);
+    };
     // página actual: la que cruza el centro
     let raf = 0;
     const onScroll = () => {
+      pace();
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
@@ -185,18 +222,21 @@ export function PdfBook({ url, title, mode, onClose, onExpand }: Props) {
       io.disconnect();
       el.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
+      clearTimeout(settle);
+      queue.clear();
+      pending.current = null;
     };
-  }, [doc, rows, draw]);
+  }, [doc, rows, draw, distance]);
 
   // al cambiar zoom o pliegos, redibujar lo visible a la nueva resolución
   useEffect(() => {
     const el = scroller.current;
     if (!el) return;
     const t = setTimeout(() => {
-      for (const [num, rec] of pages.current) if (rec.canvas.isConnected) void draw(num, rec.canvas);
+      for (const [num, rec] of pages.current) if (rec.canvas.isConnected) pending.current?.want(num);
     }, 120);
     return () => clearTimeout(t);
-  }, [zoom, spread, draw]);
+  }, [zoom, spread]);
 
   const go = useCallback(
     (dir: 1 | -1) => {

@@ -1,5 +1,6 @@
 /**
- * Capa WebGPU de «Memoria» (three/webgpu + TSL; cae a WebGL2). Un solo canvas fijo, un solo draw call.
+ * Capa WebGPU de «Memoria» (three/webgpu + TSL; cae a WebGL2). Un solo canvas, un solo draw call.
+ * El canvas es fijo, salvo en pantallas táctiles con scroll del documento: ahí va anclado a la página (ver anchor.ts).
  *
  * El DOM sigue siendo la verdad (layout, foco, alt, enlaces). Cada foto del DOM es una instancia de un
  * InstancedMesh; sus píxeles viven en un ATLAS (una textura grande con casillas). Así:
@@ -17,6 +18,7 @@
 import * as THREE from "three/webgpu";
 import { clearFire, reportFire } from "@/components/fx/fire-bus";
 import { createFluid } from "@/components/fx/fluid";
+import { anchorAt, OVERSCAN } from "./anchor";
 import {
   abs,
   attribute,
@@ -135,6 +137,27 @@ export async function startMemoriaGL(root: HTMLElement, layer: HTMLElement, opts
   canvas.setAttribute("aria-hidden", "true");
   canvas.setAttribute("role", "presentation");
   layer.appendChild(canvas);
+
+  // ---------- anclaje (pantallas táctiles: el scroll no espera al JavaScript; ver anchor.ts) ----------
+  const anchored = coarse && !opts.origin;
+  let overscan = 0;
+  let shift = 0; // cuánto queda el borde del lienzo por encima de la pantalla
+  let layerBase = { x: 0, y: 0 }; // dónde cae la capa en el documento antes de moverla
+  let placed = { x: 0, y: 0, height: -1 };
+  if (anchored) Object.assign(layer.style, { position: "absolute", inset: "0 auto auto 0", overflow: "hidden" });
+  const pageBottom = () => document.body.getBoundingClientRect().bottom + window.scrollY;
+  const readLayerBase = () => {
+    const box = layer.getBoundingClientRect();
+    layerBase = { x: box.left + window.scrollX - placed.x, y: box.top + window.scrollY - placed.y };
+  };
+  const placeLayer = (top: number, height: number) => {
+    const x = -layerBase.x;
+    const y = top - layerBase.y;
+    if (x === placed.x && y === placed.y && height === placed.height) return;
+    placed = { x, y, height };
+    layer.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    layer.style.height = `${height}px`;
+  };
 
   // ---------- atlas ----------
   const ATLAS = coarse ? 2048 : 4096;
@@ -336,7 +359,9 @@ export async function startMemoriaGL(root: HTMLElement, layer: HTMLElement, opts
   let forceDraw = true; // algo cambió por fuera del ciclo (tamaño, modo, layout): hay que redibujar
   const resize = () => {
     W = window.innerWidth;
-    H = window.innerHeight;
+    overscan = anchored ? Math.round(window.innerHeight * OVERSCAN) : 0;
+    H = window.innerHeight + 2 * overscan; // el lienzo: la pantalla más su margen
+    if (anchored) layer.style.width = `${W}px`;
     renderer.setSize(W, H, false);
     canvas.style.width = `${W}px`;
     canvas.style.height = `${H}px`;
@@ -488,6 +513,7 @@ export async function startMemoriaGL(root: HTMLElement, layer: HTMLElement, opts
   let measured = false;
   const measure = () => {
     const o = origin();
+    if (anchored) readLayerBase();
     for (const c of cells) measureCell(c, o); // un solo pase de lectura: un layout
     for (const c of cells) park(c);
     measured = true;
@@ -596,12 +622,16 @@ export async function startMemoriaGL(root: HTMLElement, layer: HTMLElement, opts
       const p75 = dts[Math.floor(dts.length * 0.75)];
       if (p75 > 45) return fail(`lento (p75 ${Math.round(p75)} ms por cuadro)`);
     }
-    const o = origin();
+    // `onScreen` es dónde está el contenido en la pantalla; `o`, dónde hay que dibujarlo en el lienzo
+    const onScreenAt = origin();
+    const anchor = anchored ? anchorAt(window.scrollY, overscan, H, pageBottom()) : null;
+    shift = anchor?.shift ?? 0;
+    const o = anchor ? { x: onScreenAt.x, y: onScreenAt.y + shift } : onScreenAt;
     const k = Math.min(2, dt / 16.7);
     // velocidad = cuánto se movió el contenido (hacia arriba / hacia la izquierda es positivo, como el scroll)
-    vel += (Math.max(-60, Math.min(60, lastO.y - o.y)) - vel) * Math.min(1, 0.18 * k);
-    velX += (Math.max(-60, Math.min(60, lastO.x - o.x)) - velX) * Math.min(1, 0.18 * k);
-    lastO = o;
+    vel += (Math.max(-60, Math.min(60, lastO.y - onScreenAt.y)) - vel) * Math.min(1, 0.18 * k);
+    velX += (Math.max(-60, Math.min(60, lastO.x - onScreenAt.x)) - velX) * Math.min(1, 0.18 * k);
+    lastO = onScreenAt;
     uVel.value = vel;
     uVelX.value = velX;
 
@@ -612,13 +642,13 @@ export async function startMemoriaGL(root: HTMLElement, layer: HTMLElement, opts
     ptr.sx += (ptr.x - ptr.sx) * 0.22;
     ptr.sy += (ptr.y - ptr.sy) * 0.22;
     ptr.speed += (Math.hypot(ptr.sx - px0, ptr.sy - py0) - ptr.speed) * 0.2;
-    uPtr.value.set(ptr.sx / W, ptr.sy / H);
-    uPtrPx.value.set(ptr.sx, ptr.sy);
+    uPtr.value.set(ptr.sx / W, (ptr.sy + shift) / H);
+    uPtrPx.value.set(ptr.sx, ptr.sy + shift);
     uEnergy.value += ((live ? Math.min(1, 0.25 + ptr.speed / 25) : 0) - uEnergy.value) * 0.08;
 
     let busy = Math.abs(vel) > 0.02 || Math.abs(velX) > 0.02 || uEnergy.value > 0.003 || Math.hypot(ptr.x - ptr.sx, ptr.y - ptr.sy) > 0.3;
     if (!plain && ptr.sx > -999) {
-      const cur = { x: ptr.sx / W, y: ptr.sy / H };
+      const cur = { x: ptr.sx / W, y: (ptr.sy + shift) / H };
       if (fluid.step(dt / 1000, cur, lastPtrUV.x < -1 ? cur : lastPtrUV, live ? 1 : 0)) busy = true;
       lastPtrUV = cur;
       // el fuego solo se ve sobre las fotos: fuera de ellas casi no suena
@@ -630,7 +660,8 @@ export async function startMemoriaGL(root: HTMLElement, layer: HTMLElement, opts
     // posiciones
     if (opts.live) {
       if (frame % 30 === 1) collect();
-      for (const c of cells) measureCell(c, o);
+      if (anchored) readLayerBase();
+      for (const c of cells) measureCell(c, onScreenAt);
     } else if (!measured) measure();
 
     // qué está cerca de la pantalla (y adelante, en la dirección del recorrido)
@@ -763,10 +794,11 @@ export async function startMemoriaGL(root: HTMLElement, layer: HTMLElement, opts
     aSlot.needsUpdate = true;
     aParam.needsUpdate = true;
     aMore.needsUpdate = true;
+    if (anchor) placeLayer(anchor.top, anchor.height); // en el mismo cuadro que el dibujo: llegan juntos a la pantalla
     renderer.render(scene, camera);
     if (want.length || pending.size || inbox.length) busy = true;
     idle = busy ? 0 : idle + 1;
-    wakeO = o;
+    wakeO = onScreenAt;
     wakePtr = ptr.t;
     wakeHover = hovered;
   };
@@ -867,6 +899,7 @@ export async function startMemoriaGL(root: HTMLElement, layer: HTMLElement, opts
     blitMat.dispose();
     renderer.dispose();
     canvas.remove();
+    if (anchored) layer.style.cssText = "";
   }
   function fail(why: string) {
     if (failed) return;

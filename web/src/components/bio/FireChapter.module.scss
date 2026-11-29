@@ -2,7 +2,7 @@
 
 // Base (sin JS o con movimiento reducido): una sección normal; el escenario no ocupa caja propia.
 .chapter {
-  --progress: 0;
+  --beat: 0;
   position: relative;
   display: grid;
   padding: var(--space-3xl) var(--gutter);
@@ -15,71 +15,95 @@
 .backdrop { position: absolute; inset: 0; opacity: 0.25; }
 .photo { position: absolute; inset: 0; filter: grayscale(0.6) blur(4px) contrast(1.1); }
 .photo:not(:first-child) { display: none; }
-.embers, .phoenix { display: none; }
+.flames, .embers, .phoenix, .alone { display: none; }
 .date { @include display(52, 900); font-size: var(--step-5); line-height: 0.85; color: var(--c-brasa); margin-bottom: var(--space-l);
   span { display: block; } }
 .text { position: relative; display: grid; gap: var(--space-m); max-width: 40rem; }
+.beat { display: grid; gap: var(--space-m); }
 .title { @include display(60, 820); font-size: var(--step-5); line-height: 0.9; }
 .p { font-size: var(--step-1); line-height: 1.45; }
 
-// Versión cinematográfica (con JS y movimiento permitido)
+// Versión cinematográfica (con JS y movimiento permitido): escenario fijo, texto que corre por encima.
 @include motion {
   :global(.js) .chapter {
     padding: 0;
-    min-height: 420svh;
-    background:
-      color-mix(in oklab,
-        color-mix(in oklab, var(--c-tinta), var(--c-brasa) calc(min(1, var(--progress) * 3.2) * 100%)),
-        oklch(26% 0.012 60) calc(clamp(0, (var(--progress) - 0.4) * 3, 1) * 100%));
+    // el fondo arde con el párrafo del incendio y vuelve a ceniza hacia el último
+    --burn: clamp(0, var(--beat), 1);
+    --ash: clamp(0, calc((var(--beat) - 1.5) / 1.2), 1);
+    // el fénix empieza a abrirse con el último párrafo y termina solo, en la última pantalla
+    --rise: clamp(0, calc(var(--beat) - var(--beats) + 0.25), 1);
   }
-  // Escenario y texto comparten la misma celda: el escenario se queda pegado a la pantalla
-  // y el texto corre por encima con el scroll. El alto del capítulo lo pone el texto (nunca lo corta).
+
+  // Escenario y texto comparten la misma celda de la grilla: el escenario se queda pegado a la pantalla
+  // y el texto pasa por encima. El alto del capítulo lo pone el texto, así que nada lo corta.
   :global(.js) .stage {
     display: block;
     grid-area: 1 / 1;
     align-self: start;
     position: sticky; top: 0; height: 100svh;
     overflow: clip;
+    // El fondo va aquí y no en el capítulo: el escenario es su propio contexto de apilamiento,
+    // y el fuego (mezcla «screen») solo puede sumar luz a lo que está dentro de él.
+    background:
+      color-mix(in oklab,
+        color-mix(in oklab, var(--c-tinta), var(--c-brasa) calc(var(--burn) * 40%)),
+        oklch(26% 0.012 60) calc(var(--ash) * 100%));
   }
+  // Velo del lado del texto: ahí el fuego queda en resplandor y las letras se leen.
+  // Solo está mientras hay texto: la fecha y el fénix, que quedan solos, se ven sin velo.
   :global(.js) .stage::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to left, oklch(14% 0.02 40 / 0.62), oklch(14% 0.02 40 / 0.2) 55%, transparent 80%);
-    @include below($bp-m) { background: linear-gradient(to top, oklch(14% 0.02 40 / 0.75), oklch(14% 0.02 40 / 0.45)); }
+    background: linear-gradient(to left, oklch(12% 0.02 40 / 0.88), oklch(12% 0.02 40 / 0.82) 46%, transparent 76%);
+    opacity: clamp(0, calc(min(var(--beat), var(--beats) + 0.9 - var(--beat)) * 2.2), 1);
+    @include below($bp-m) { background: oklch(12% 0.02 40 / 0.62); }
   }
-  :global(.js) .text { z-index: 2; text-shadow: 0 1px 14px oklch(10% 0.02 40 / 0.5); }
-  :global(.js) .backdrop { opacity: calc(0.12 + min(0.4, var(--progress) * 0.8)); transition: none; }
+  :global(.js) .backdrop { opacity: calc(0.14 + var(--burn) * 0.36); transition: none; }
+  // la foto k acompaña al párrafo k (tiempo k + 1) y se funde con la siguiente
   :global(.js) .photo {
     display: block !important;
-    opacity: clamp(0, calc(1 - max(var(--progress) * 3 - var(--k), var(--k) - var(--progress) * 3)), 1);
-    transform: scale(calc(1.15 - var(--progress) * 0.15));
-    filter: grayscale(calc(1 - min(1, var(--progress) * 2))) blur(3px) contrast(1.2) sepia(0.4);
+    opacity: clamp(0, calc(1 - max(var(--beat) - 1 - var(--k), var(--k) + 1 - var(--beat))), 1);
+    transform: scale(calc(1.12 - var(--beat) * 0.03));
+    filter: grayscale(calc(1 - var(--burn))) blur(3px) contrast(1.2) sepia(0.4);
   }
+  :global(.js) .flames { display: block; position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; pointer-events: none; }
   :global(.js) .date {
     position: absolute; top: calc(var(--header-h) + var(--space-m)); left: var(--gutter);
     font-size: min(clamp(5rem, 24vw, 22rem), var(--title-cap));
-    color: color-mix(in oklch, var(--c-hilo), var(--c-brasa) calc(min(1, var(--progress) * 4) * 100%));
-    opacity: clamp(0, calc(1.6 - var(--progress) * 3), 1);
-    transform: translateY(calc(var(--progress) * -30vh));
+    color: color-mix(in oklch, var(--c-hilo), var(--c-brasa) calc(min(1, var(--beat) * 2.2) * 100%));
+    // se va antes de que el título llegue a su altura
+    opacity: clamp(0, calc(1.15 - var(--beat) * 2.3), 1);
+    transform: translateY(calc(var(--beat) * -18svh));
     margin: 0;
   }
+
   :global(.js) .text {
     grid-area: 1 / 1;
     align-self: start;
-    max-width: 34rem;
-    // entra después de la fecha y deja la última pantalla al fénix
-    padding: 100svh var(--gutter) 110svh;
-    gap: 30svh;
-    @include above($bp-m) { margin-inline-start: auto; margin-inline-end: 6vw; padding-inline: 0; }
+    z-index: 2;
+    gap: 0;
+    max-width: none;
+    padding-inline: var(--gutter);
+    text-shadow: 0 1px 14px oklch(10% 0.02 40 / 0.55);
+    @include above($bp-m) { width: min(34rem, 46vw); margin-inline: auto 6vw; padding-inline: 0; }
   }
+  // Cada tiempo ocupa al menos una pantalla y centra su texto: se lee entero antes de que llegue el siguiente.
+  // Si el texto no cabe, el tiempo crece con él.
+  :global(.js) .beat { min-height: 100svh; align-content: center; padding-block: var(--space-xl); }
+  // la primera pantalla es de la fecha y la última, del fénix
+  :global(.js) .alone { display: block; height: 100svh; }
   :global(.js) .p {
     font-size: var(--step-0);
     @include above($bp-m) { font-size: var(--step-1); }
   }
+  // el texto entra desde abajo y se apaga al llegar a la cabecera
+  @supports (animation-timeline: view()) {
+    :global(.js) .title, :global(.js) .p { animation: pass linear both; animation-timeline: view(); }
+  }
 
-  // brasas
+  // brasas de CSS: solo si el lienzo del fuego no pudo arrancar
   :global(.js) .embers {
     display: block; position: absolute; inset: 0; pointer-events: none;
-    opacity: clamp(0, calc(1 - max(var(--progress) * 2.4 - 1.1, 1.1 - var(--progress) * 2.4)), 1);
+    opacity: clamp(0, calc(min(var(--beat) - 0.3, var(--beats) - 0.4 - var(--beat)) * 2), 1);
     i {
       position: absolute; bottom: -2vh;
       left: calc(4% + var(--e) * 4.3%);
@@ -90,17 +114,24 @@
       animation-delay: calc(var(--e) * -0.37s);
     }
   }
+  :global(.js) .flames[data-live] + .embers { display: none; }
 
   // Ave Fénix: siete estandartes que se abren como alas
   :global(.js) .phoenix {
-    display: block; position: absolute; left: 50%; bottom: 8svh; width: 0; height: 0;
-    @include above($bp-m) { left: 28%; bottom: 12svh; }
-    @include below($bp-m) { opacity: calc(clamp(0, (var(--progress) - 0.62) * 5, 1) * 0.45) !important; }
-    opacity: clamp(0, calc((var(--progress) - 0.62) * 5), 1);
+    display: block; position: absolute; left: 50%; bottom: 14svh; width: 0; height: 0;
+    opacity: clamp(0, calc(var(--rise) * 4), 1);
+    // el resplandor de la base (un filtro aquí aislaría la mezcla «screen» de las alas)
+    &::before {
+      content: ""; position: absolute; left: -14rem; bottom: -6rem; width: 28rem; height: 20rem;
+      background: radial-gradient(closest-side, oklch(70% 0.18 50 / 0.35), transparent);
+    }
+    @include above($bp-m) { left: 27%; bottom: 16svh; }
+    // en pantallas angostas queda detrás del texto: tenue mientras hay texto, entero cuando se queda solo
+    @include below($bp-m) { opacity: calc(clamp(0, var(--rise) * 4, 1) * (0.35 + 0.65 * clamp(0, (var(--beat) - var(--beats)) * 2.5, 1))); }
     span {
       position: absolute; bottom: 0; left: -1.6rem; width: 3.2rem; height: clamp(12rem, 40svh, 26rem);
       transform-origin: 50% 100%;
-      transform: rotate(calc(var(--w) * clamp(0, (var(--progress) - 0.62) * 2.6, 1) * 19deg)) scaleY(calc(0.4 + clamp(0, (var(--progress) - 0.62) * 2.6, 1) * 0.6));
+      transform: rotate(calc(var(--w) * var(--rise) * 19deg)) scaleY(calc(0.4 + var(--rise) * 0.6));
       background: linear-gradient(to top, var(--c-brasa), var(--c-ocre) 70%, oklch(92% 0.08 85));
       clip-path: polygon(0 0, 50% 1.4rem, 100% 0, 100% 100%, 0 100%);
       opacity: 0.9;
@@ -112,4 +143,10 @@
   from { transform: translate(0, 0); opacity: 0; }
   10% { opacity: 1; }
   to { transform: translate(calc(var(--dx) * 6vw), -105svh); opacity: 0; }
+}
+@keyframes pass {
+  0% { opacity: 0; translate: 0 1.5rem; }
+  20% { opacity: 1; translate: 0 0; }
+  82% { opacity: 1; }
+  100% { opacity: 0; }
 }

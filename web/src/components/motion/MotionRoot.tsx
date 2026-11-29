@@ -6,11 +6,13 @@
  *   data-reveal="fade"    → aparece al entrar
  *   data-parallax="0.15"  → desplazamiento vertical relativo al scroll (solo imágenes/fondos)
  *   data-skew             → se inclina con la velocidad del scroll (los estandartes)
+ *   data-beats            → escena por tiempos: expone --beat según qué hijo [data-beat] pasa por el centro de la pantalla
  *   data-pin-track        → pista horizontal fijada con sticky (desktop; requiere un hijo [data-pin-frame]); en móvil es scroll nativo con snap
  * Con prefers-reduced-motion no se inicia nada: todo queda en su estado final.
  */
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { beatAt } from "@/lib/motion/beats";
 
 export function MotionRoot() {
   const pathname = usePathname();
@@ -104,12 +106,17 @@ export function MotionRoot() {
           return () => undo.forEach((f) => f());
         });
 
-        // Capítulos con progreso propio (ej. el incendio de 2017): exponen --progress 0→1
-        document.querySelectorAll<HTMLElement>("[data-progress]").forEach((el) => {
-          ScrollTrigger.create({
-            trigger: el, start: "top top", end: "bottom bottom", scrub: true,
-            onUpdate: (st) => el.style.setProperty("--progress", st.progress.toFixed(4)),
-          });
+        // Escenas por tiempos (el incendio de 2017): --beat dice qué [data-beat] cruza el centro de la pantalla
+        document.querySelectorAll<HTMLElement>("[data-beats]").forEach((scene) => {
+          const marks = [...scene.querySelectorAll<HTMLElement>("[data-beat]")];
+          const update = () => {
+            const centers = marks.map((mark) => {
+              const box = mark.getBoundingClientRect();
+              return box.top + box.height / 2;
+            });
+            scene.style.setProperty("--beat", beatAt(centers, innerHeight / 2).toFixed(3));
+          };
+          ScrollTrigger.create({ trigger: scene, start: "top bottom", end: "bottom top", onUpdate: update, onRefresh: update });
         });
       });
 
