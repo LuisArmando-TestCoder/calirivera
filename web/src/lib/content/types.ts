@@ -103,7 +103,7 @@ export interface Section {
   layout: LayoutPreset;
   blocks: Block[];
   /** Optional theme override per section. */
-  tone?: "paper" | "ink" | "clay" | "blue";
+  tone?: "paper" | "ink" | "clay" | "wine";
   /** Marca fechas, lugares y obras en los párrafos (textos autobiográficos). */
   marks?: boolean;
 }

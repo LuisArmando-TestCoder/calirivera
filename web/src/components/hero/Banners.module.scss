@@ -20,12 +20,12 @@
   height: 3px;
   margin-inline: max(calc(var(--pad) * 0.6), calc(var(--gutter) - 1.2rem));
   margin-top: var(--space-m);
-  background: var(--c-anil);
+  background: var(--c-tinta);
   border-radius: 2px;
   position: relative;
   &::before, &::after {
     content: ""; position: absolute; top: -5px; width: 13px; height: 13px; border-radius: 50%;
-    background: var(--c-anil);
+    background: var(--c-tinta);
   }
   &::before { left: -4px; }
   &::after { right: -4px; }
@@ -48,7 +48,7 @@
   display: block;
   transform-origin: 50% 0;
   transform: skewX(calc(var(--velocity, 0) * -5deg)) rotate(calc(var(--velocity, 0) * 0.6deg));
-  filter: drop-shadow(0 1.4rem 1.6rem oklch(20% 0.06 270 / 0.22));
+  filter: drop-shadow(0 1.4rem 1.6rem oklch(20% 0.045 70 / 0.22));
 }
 .cloth {
   --notch: clamp(1.4rem, 5vw, 3.4rem);
@@ -65,8 +65,8 @@
 }
 @keyframes unroll { from { clip-path: polygon(0 0, 100% 0, 100% 0, 50% 0, 0 0); } }
 
-.one .cloth { background-color: var(--c-anil); color: var(--c-ocre); }
-.two .cloth { background-color: var(--c-azul); color: var(--c-hilo); }
+.one .cloth { background-color: var(--c-tinta); color: var(--c-ocre); }
+.two .cloth { background-color: var(--c-vino); color: var(--c-hilo); }
 .two { margin-top: clamp(2.5rem, 9vw, 8rem); }
 
 .letter {
@@ -114,7 +114,7 @@
   gap: 0.8rem;
   min-height: 48px;
   padding: 0.85rem 1.4rem;
-  background: var(--c-anil);
+  background: var(--c-tinta);
   color: var(--c-hilo);
   text-decoration: none;
   @include label;
@@ -123,7 +123,7 @@
   overflow: hidden;
   isolation: isolate;
   &::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c-azul);
+    content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c-vino);
     transform: scaleY(0); transform-origin: top;
     @include motion { transition: transform var(--dur-ui) var(--ease-out); }
   }
@@ -138,11 +138,11 @@
   gap: 0.9rem;
   min-height: 48px;
   padding: 0.35rem 1.1rem 0.35rem 0.4rem;
-  color: var(--c-anil);
+  color: var(--c-tinta);
   text-decoration: none;
   border: 1px solid currentColor;
   @include motion { animation: rise-in 1000ms var(--ease-out) 1180ms both; }
-  &:hover, &:focus-visible { background: oklch(from var(--c-anil) l c h / 0.06); }
+  &:hover, &:focus-visible { background: oklch(from var(--c-tinta) l c h / 0.06); }
 }
 .fan {
   position: relative;
@@ -227,7 +227,7 @@
   }
 }
 .hero[data-stage] {
-  background: oklch(14% 0.03 272);
+  background: oklch(14% 0.022 70);
   // el pie del escenario se funde con la página que sigue
   &::after {
     content: "";
@@ -250,15 +250,15 @@
     position: absolute;
     inset: -10% -20% -5% -25%;
     z-index: -1;
-    background: radial-gradient(closest-side, oklch(8% 0.02 272 / 0.62), oklch(8% 0.02 272 / 0.28) 60%, transparent);
+    background: radial-gradient(closest-side, oklch(8% 0.015 70 / 0.62), oklch(8% 0.015 70 / 0.28) 60%, transparent);
     pointer-events: none;
   }
   .cta { box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.35); }
   .cta2 {
     color: var(--c-hilo);
-    background: oklch(10% 0.02 272 / 0.35);
+    background: oklch(10% 0.015 70 / 0.35);
     backdrop-filter: blur(6px);
-    &:hover, &:focus-visible { background: oklch(10% 0.02 272 / 0.6); }
+    &:hover, &:focus-visible { background: oklch(10% 0.015 70 / 0.6); }
   }
 }
 // Pie de foto: qué exposición está pasando (zona terminal, abajo a la derecha)
@@ -290,7 +290,7 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: linear-gradient(to left, oklch(8% 0.02 272 / 0.7), transparent 80%), linear-gradient(to top, oklch(8% 0.02 272 / 0.75), transparent 55%);
+      background: linear-gradient(to left, oklch(8% 0.015 70 / 0.7), transparent 80%), linear-gradient(to top, oklch(8% 0.015 70 / 0.75), transparent 55%);
       pointer-events: none;
     }
     &::after { height: 7svh; } // el fundido a papel, más corto: el lema vive abajo

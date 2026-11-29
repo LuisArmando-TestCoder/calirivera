@@ -142,11 +142,11 @@ export async function startHeroBurn(
     return mix(texture(tex, clamp(c, 0.001, 0.999)).rgb, mix(bg, texture(tex, clamp(c, 0.001, 0.999)).rgb, inside), fit);
   };
   const grade = (c: N, fit: N = float(0)) => {
-    // a escenario oscuro: compresión de luces, un poco de añil en las sombras, viñeta
+    // a escenario oscuro: compresión de luces, un poco de dorado oscuro en las sombras, viñeta
     const lin: N = pow(c, vec3(1.3));
     const lum: N = dot(lin, vec3(0.299, 0.587, 0.114));
     // luces comprimidas con suavidad (las claras no pasan de ~0,42): el lema en difference siempre contrasta
-    const toned: N = mix(lin, vec3(lum), 0.15).div(lum.mul(1.4).add(1)).mul(0.34).add(vec3(0.006, 0.008, 0.024));
+    const toned: N = mix(lin, vec3(lum), 0.15).div(lum.mul(1.4).add(1)).mul(0.34).add(vec3(0.022, 0.013, 0.005));
     const d: N = p.sub(0.5).mul(vec2(1.2, 1));
     const vig: N = smoothstep(0.95, 0.25, dot(d, d).mul(2.2));
     // la obra entera (sobre su propio fondo oscuro) se muestra con más luz: es la protagonista, no un telón

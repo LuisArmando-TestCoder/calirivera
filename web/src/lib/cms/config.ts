@@ -92,8 +92,8 @@ export const LAYOUT_OPTIONS: { value: LayoutPreset; label: string; hint: string 
 export const TONE_OPTIONS = [
   { value: "paper", label: "Papel (claro)" },
   { value: "ink", label: "Tinta (oscuro)" },
-  { value: "clay", label: "Barro" },
-  { value: "blue", label: "Azul" },
+  { value: "clay", label: "Oro" },
+  { value: "wine", label: "Vino" },
 ];
 
 const slug: FieldDef = {

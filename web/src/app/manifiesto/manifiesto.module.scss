@@ -1,6 +1,6 @@
 @use "../../styles/tokens" as *;
 
-.page { @include tone(blue); background: var(--c-bg); color: var(--c-fg); }
+.page { @include tone(wine); background: var(--c-bg); color: var(--c-fg); }
 .motto {
   min-height: 100svh;
   padding: calc(var(--header-h) + var(--space-xl)) var(--gutter) var(--space-2xl);

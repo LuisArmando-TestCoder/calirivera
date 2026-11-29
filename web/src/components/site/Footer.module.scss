@@ -18,7 +18,7 @@
   justify-items: start;
 }
 .kicker { @include label; font-size: var(--step--1); color: var(--c-ocre); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; }
-.pitch { @include read; color: color-mix(in oklch, var(--c-fg) 80%, transparent); max-width: 36ch; }
+.pitch { @include read; color: oklch(from var(--c-fg) l c h / 0.8); max-width: 36ch; }
 // el correo, enorme: es la acción principal del pie
 .mail {
   display: inline-flex;
@@ -45,12 +45,12 @@
   min-height: 48px;
   padding: 0 1.2rem;
   margin-top: var(--space-xs);
-  border: 1px solid color-mix(in oklch, var(--c-fg) 40%, transparent);
+  border: 1px solid oklch(from var(--c-fg) l c h / 0.4);
   border-radius: 999px;
   text-decoration: none;
   span { opacity: 0.75; font-variant-numeric: tabular-nums; }
   @include motion { transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
-  &:hover, &:focus-visible { background: var(--c-ocre); border-color: var(--c-ocre); color: var(--c-anil); }
+  &:hover, &:focus-visible { background: var(--c-ocre); border-color: var(--c-ocre); color: var(--c-tinta); }
 }
 
 // ---------- 2. el índice ----------

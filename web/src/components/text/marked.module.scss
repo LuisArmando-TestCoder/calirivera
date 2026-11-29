@@ -4,13 +4,13 @@
 .date {
   font-variant-numeric: lining-nums tabular-nums;
   font-weight: 600;
-  color: var(--c-accent, var(--c-azul));
+  color: var(--c-accent);
   white-space: nowrap;
 }
 // Lugares: un subrayado punteado discreto
 .place {
   text-decoration: underline dotted;
-  text-decoration-color: color-mix(in oklch, currentColor 45%, transparent);
+  text-decoration-color: oklch(from currentColor l c h / 0.45);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.22em;
 }

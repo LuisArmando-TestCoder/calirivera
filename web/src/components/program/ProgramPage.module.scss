@@ -3,7 +3,7 @@
 .page { background: var(--c-bg); color: var(--c-fg); }
 .colaboracion { @include tone(clay); }
 .incubadora { @include tone(paper); }
-.jovenes { @include tone(blue); }
+.jovenes { @include tone(wine); }
 
 .hero {
   @include wrap;

@@ -4,7 +4,7 @@
   --progress: 0;
   position: relative;
   @include tone(ink);
-  background: var(--c-anil);
+  background: var(--c-tinta);
   color: var(--c-hilo);
 }
 .stage { position: relative; padding: var(--space-3xl) var(--gutter); overflow: clip; }
@@ -24,7 +24,7 @@
     height: 420svh;
     background:
       color-mix(in oklab,
-        color-mix(in oklab, var(--c-anil), var(--c-brasa) calc(min(1, var(--progress) * 3.2) * 100%)),
+        color-mix(in oklab, var(--c-tinta), var(--c-brasa) calc(min(1, var(--progress) * 3.2) * 100%)),
         oklch(26% 0.012 60) calc(clamp(0, (var(--progress) - 0.4) * 3, 1) * 100%));
   }
   :global(.js) .stage {

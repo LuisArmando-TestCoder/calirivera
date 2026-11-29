@@ -1,21 +1,24 @@
 // Design tokens — Cali Rivera
-// Dirección: estandartes y banderas de oración. Fondo de ceniza (Irazú), tinta añil,
-// el azul de «Sueños en Azul», ocre de cántaro. La brasa (rojo) solo existe en el
-// capítulo del incendio de 2017. Colores en oklch; tipografía fluida 360 → 1440 px.
+// Dirección: estandartes y banderas de oración. La identidad es oro y blanco: los colores del sitio
+// anterior de calirivera.com, que a Cali le gustan (blanco cálido, oro añejo y los fondos de «dorado
+// oscuro» de sus fotos de estudio). No hay azul. El vino es el único contraste de tono y la brasa
+// (rojo) solo existe en el capítulo del incendio de 2017. Colores en oklch; tipografía fluida 360 → 1440 px.
+// tests/palette.test.ts comprueba que cada pareja de texto y fondo se lea (WCAG AA).
 :root {
-  --c-ceniza: oklch(93% 0.006 240);   // #E6E9EB — papel frío, ceniza volcánica
-  --c-hilo: oklch(98.5% 0.003 240);   // #F8F9FA — hilo crudo
-  --c-anil: oklch(24% 0.085 272);     // #151B4C — añil, tinta
-  --c-azul: oklch(47% 0.2 266);       // #2747C6 — Sueños en Azul
-  --c-ocre: oklch(72% 0.135 78);      // #CD962E — cántaro, oro viejo
+  --c-papel: oklch(95.9% 0.013 87);   // #F5F1E8 — blanco cálido, el fondo
+  --c-hilo: oklch(98.3% 0.006 75);    // #FCF9F5 — hilo crudo: tarjetas y texto sobre oscuro
+  --c-tinta: oklch(23% 0.03 65);      // #261A0E — dorado oscuro: la tinta y los fondos oscuros
+  --c-ocre: oklch(72% 0.11 84);       // #C7A04D — oro añejo: telas, realces y texto sobre oscuro
+  --c-bronce: oklch(47% 0.09 78);     // #765412 — el mismo oro, oscuro para leerse sobre el papel
+  --c-vino: oklch(33.2% 0.09 13.6);   // #5B1E28 — vino: la tela que contrasta con el oro
   --c-brasa: oklch(56% 0.19 34);      // #C63B22 — solo 2017
-  --c-pizarra: oklch(50% 0.03 260);   // texto secundario (AA sobre ceniza)
-  --c-linea: color-mix(in oklch, var(--c-anil) 18%, transparent);
+  --c-sepia: oklch(48% 0.025 70);     // texto secundario (AA sobre el papel)
+  --c-linea: oklch(from var(--c-tinta) l c h / 0.18);
 
-  --c-bg: var(--c-ceniza);
-  --c-fg: var(--c-anil);
-  --c-muted: var(--c-pizarra);
-  --c-accent: var(--c-azul);
+  --c-bg: var(--c-papel);
+  --c-fg: var(--c-tinta);
+  --c-muted: var(--c-sepia);
+  --c-accent: var(--c-bronce);
 
   --font-display: var(--font-display-face), "Arial Narrow", Arial, sans-serif;
   --font-text: var(--font-text-face), Georgia, "Times New Roman", serif;
@@ -97,10 +100,10 @@
 
 // Tonos por sección (Section.tone)
 @mixin tone($name) {
-  @if $name == paper { --c-bg: var(--c-ceniza); --c-fg: var(--c-anil); --c-muted: var(--c-pizarra); --c-accent: var(--c-azul); }
-  @if $name == ink { --c-bg: var(--c-anil); --c-fg: var(--c-hilo); --c-muted: oklch(80% 0.03 260); --c-accent: var(--c-ocre); --c-linea: oklch(98% 0 0 / 0.18); }
-  @if $name == blue { --c-bg: var(--c-azul); --c-fg: var(--c-hilo); --c-muted: oklch(88% 0.04 260); --c-accent: var(--c-ocre); --c-linea: oklch(98% 0 0 / 0.22); }
-  @if $name == clay { --c-bg: var(--c-ocre); --c-fg: var(--c-anil); --c-muted: oklch(32% 0.06 270); --c-accent: var(--c-anil); --c-linea: color-mix(in oklch, var(--c-anil) 25%, transparent); }
+  @if $name == paper { --c-bg: var(--c-papel); --c-fg: var(--c-tinta); --c-muted: var(--c-sepia); --c-accent: var(--c-bronce); }
+  @if $name == ink { --c-bg: var(--c-tinta); --c-fg: var(--c-hilo); --c-muted: oklch(80% 0.03 80); --c-accent: var(--c-ocre); --c-linea: oklch(98% 0 0 / 0.18); }
+  @if $name == wine { --c-bg: var(--c-vino); --c-fg: var(--c-hilo); --c-muted: oklch(86% 0.03 60); --c-accent: var(--c-ocre); --c-linea: oklch(98% 0 0 / 0.22); }
+  @if $name == clay { --c-bg: var(--c-ocre); --c-fg: var(--c-tinta); --c-muted: oklch(32% 0.04 65); --c-accent: var(--c-tinta); --c-linea: oklch(from var(--c-tinta) l c h / 0.25); }
 }
 
 $bp-s: 40em;

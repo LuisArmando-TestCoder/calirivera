@@ -29,7 +29,7 @@
   justify-items: center;
   gap: 1rem;
   pointer-events: none;
-  background: radial-gradient(closest-side, oklch(16% 0.04 272 / 0.88), oklch(16% 0.04 272 / 0.6) 70%, transparent);
+  background: radial-gradient(closest-side, oklch(16% 0.03 70 / 0.88), oklch(16% 0.03 70 / 0.6) 70%, transparent);
   color: #fff;
   animation: bigfade 3.6s ease both;
   svg { width: min(62vw, 30rem); }

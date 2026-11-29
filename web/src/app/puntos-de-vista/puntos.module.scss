@@ -94,7 +94,7 @@
     padding-inline: var(--space-m);
   }
   @include motion { transition: background-color 0.35s var(--ease-out); }
-  &:hover, &:focus-visible { background: color-mix(in oklch, var(--c-accent) 6%, transparent); }
+  &:hover, &:focus-visible { background: oklch(from var(--c-accent) l c h / 0.06); }
   &:hover .headline, &:focus-visible .headline { color: var(--c-accent); }
   &:hover .arrow, &:focus-visible .arrow { transform: translateX(0.35em); }
 }

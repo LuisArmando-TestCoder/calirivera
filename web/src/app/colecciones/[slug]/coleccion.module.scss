@@ -7,7 +7,7 @@
   display: grid;
   gap: var(--space-s);
 }
-.period { @include display(120, 300); font-size: var(--step-2); color: var(--c-azul); }
+.period { @include display(120, 300); font-size: var(--step-2); color: var(--c-accent); }
 .title { @include display(52, 880); font-size: min(clamp(3.6rem, 13vw, 14rem), var(--title-cap)); line-height: 0.82; letter-spacing: -0.025em; max-width: 9ch; }
 .subtitle { @include text; font-style: italic; font-size: var(--step-2); }
 .tech { @include label; color: var(--c-muted); }
@@ -42,9 +42,9 @@
 .catalog {
   display: grid; gap: 0.3rem; align-content: end;
   min-height: 12rem; padding: var(--space-m);
-  background: var(--c-anil); color: var(--c-hilo); text-decoration: none;
+  background: var(--c-tinta); color: var(--c-hilo); text-decoration: none;
   @include motion { transition: background-color var(--dur-ui) var(--ease-out); }
-  &:hover { background: var(--c-azul); }
+  &:hover { background: var(--c-vino); }
 }
 .catalogLabel { @include display(70, 760); font-size: var(--step-3); line-height: 1; }
 .catalogNote { @include label; opacity: 0.8; }
@@ -52,9 +52,9 @@
 .next {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs);
   padding: var(--space-3xl) var(--gutter);
-  border-top: 2px solid var(--c-anil);
+  border-top: 2px solid var(--c-tinta);
   text-decoration: none;
-  &:hover .nextTitle { font-stretch: 120%; color: var(--c-azul); }
+  &:hover .nextTitle { font-stretch: 120%; color: var(--c-accent); }
 }
 .nextLabel { @include label; color: var(--c-muted); }
 .nextTitle { @include display(60, 820); font-size: min(var(--step-6), 17vw); line-height: 0.85; min-width: 0; overflow-wrap: break-word; hyphens: auto; @include motion { transition: font-stretch 700ms var(--ease-out), color 300ms; } }

@@ -16,7 +16,7 @@
   gap: var(--space-s);
   border-bottom: 1px solid var(--c-linea);
 }
-.crumbs a { @include label; color: var(--c-azul); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.crumbs a { @include label; color: var(--c-accent); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .outlet {
   display: flex;
   align-items: center;
@@ -64,7 +64,7 @@
     color: inherit;
     padding: var(--space-s) 0;
     span { @include label; color: var(--c-muted); }
-    &:hover, &:focus-visible { color: var(--c-azul); }
+    &:hover, &:focus-visible { color: var(--c-accent); }
   }
 }
 .next { text-align: right; justify-items: end; }

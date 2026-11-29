@@ -12,7 +12,7 @@
   display: grid;
   gap: var(--space-2xs) var(--space-l);
   padding-block: var(--space-l);
-  border-top: 1px solid color-mix(in oklch, var(--c-fg) 12%, transparent);
+  border-top: 1px solid oklch(from var(--c-fg) l c h / 0.12);
   grid-template-areas: "anchor" "body" "facts";
 
   @include above($bp-m) {
@@ -30,7 +30,7 @@
   font-size: var(--step-3);
   line-height: 1;
   font-variant-numeric: lining-nums tabular-nums;
-  color: var(--c-accent, var(--c-azul));
+  color: var(--c-accent);
   margin: 0;
   min-height: 1em;
 
@@ -42,7 +42,7 @@
 }
 // Mismo año que el párrafo anterior: se queda, pero en segundo plano
 .carried {
-  color: color-mix(in oklch, var(--c-fg) 22%, transparent);
+  color: oklch(from var(--c-fg) l c h / 0.22);
   font-size: var(--step-1);
   @include below($bp-m) { display: none; }
 }
@@ -67,7 +67,7 @@
   gap: var(--space-2xs);
   font-size: var(--step--1);
   line-height: 1.35;
-  color: var(--c-muted, color-mix(in oklch, var(--c-fg) 62%, transparent));
+  color: var(--c-muted, oklch(from var(--c-fg) l c h / 0.62));
 
   @include above($bp-m) {
     text-align: right;

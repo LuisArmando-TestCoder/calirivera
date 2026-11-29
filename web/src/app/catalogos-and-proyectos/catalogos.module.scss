@@ -21,7 +21,7 @@
 // El <a> es la zona de hover/clic y NO se mueve: si se moviera con el libro, el puntero quedaría fuera de la caja
 // en el borde, el hover se apagaría, el libro volvería, y así en bucle (el parpadeo). Lo que se inclina es el libro de adentro.
 .spine {
-  --c1: var(--c-anil); --c2: var(--c-hilo);
+  --c1: var(--c-tinta); --c2: var(--c-hilo);
   position: relative;
   flex: none;
   display: block;
@@ -29,9 +29,9 @@
   height: calc(var(--h) * 1%);
   text-decoration: none;
   color: var(--c2);
-  &:nth-child(4n + 2) { --c1: var(--c-azul); }
-  &:nth-child(4n + 3) { --c1: var(--c-ocre); --c2: var(--c-anil); }
-  &:nth-child(4n + 4) { --c1: var(--c-hilo); --c2: var(--c-anil); --edge: inset 0 0 0 1px var(--c-linea), inset -6px 0 10px -6px oklch(0% 0 0 / 0.2); }
+  &:nth-child(4n + 2) { --c1: var(--c-vino); }
+  &:nth-child(4n + 3) { --c1: var(--c-ocre); --c2: var(--c-tinta); }
+  &:nth-child(4n + 4) { --c1: var(--c-hilo); --c2: var(--c-tinta); --edge: inset 0 0 0 1px var(--c-linea), inset -6px 0 10px -6px oklch(0% 0 0 / 0.2); }
   &:hover .book, &:focus-visible .book { transform: translateY(-1.2rem) rotate(-4deg); box-shadow: var(--edge, inset -6px 0 10px -6px oklch(0% 0 0 / 0.35), inset 3px 0 0 oklch(100% 0 0 / 0.08)), 0.6rem 1rem 1.6rem -0.6rem oklch(0% 0 0 / 0.35); }
   &:focus-visible { outline: none; }
   &:focus-visible .book { outline: 2px solid var(--c-accent); outline-offset: 3px; }
@@ -53,14 +53,14 @@
   overflow: hidden; text-overflow: ellipsis; max-height: 85%;
 }
 .spineYear { @include label; font-size: var(--step--2); writing-mode: vertical-rl; transform: rotate(180deg); opacity: 0.8; }
-.board { height: 10px; margin-inline: var(--gutter); background: var(--c-anil); width: auto; min-width: calc(100% - 2 * var(--gutter)); }
+.board { height: 10px; margin-inline: var(--gutter); background: var(--c-tinta); width: auto; min-width: calc(100% - 2 * var(--gutter)); }
 
 .projects { @include wrap; padding-block: var(--space-3xl); }
-.projectList { list-style: none; padding: 0; border-top: 2px solid var(--c-anil); }
+.projectList { list-style: none; padding: 0; border-top: 2px solid var(--c-tinta); }
 .project {
   display: grid; gap: 0.25rem var(--space-l); padding-block: var(--space-m); border-bottom: 1px solid var(--c-linea); text-decoration: none;
   @include above($bp-m) { grid-template-columns: 8rem 1fr 1fr; align-items: baseline; }
-  &:hover .projectTitle { font-stretch: 120%; color: var(--c-azul); }
+  &:hover .projectTitle { font-stretch: 120%; color: var(--c-accent); }
 }
 .projectYear { @include label; color: var(--c-muted); }
 .projectTitle { @include display(70, 800); font-size: var(--step-4); line-height: 0.95; @include motion { transition: font-stretch 600ms var(--ease-out), color 300ms; } }

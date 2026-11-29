@@ -4,7 +4,7 @@
   position: fixed;
   inset: 0 0 auto 0;
   z-index: var(--z-header);
-  color: var(--c-anil);
+  color: var(--c-tinta);
   @include motion { transition: transform var(--dur-ui) var(--ease-out); }
 }
 .hidden { transform: translateY(-100%); }
@@ -21,7 +21,7 @@
 .header::before {
   content: "";
   position: absolute; inset: 0 0 auto 0; height: var(--header-h);
-  background: color-mix(in oklch, var(--c-ceniza) 86%, transparent);
+  background: oklch(from var(--c-papel) l c h / 0.86);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--c-linea);
@@ -57,7 +57,7 @@
   position: fixed;
   inset: 0;
   z-index: 1;
-  background: var(--c-anil);
+  background: var(--c-tinta);
   color: var(--c-hilo);
   padding: calc(var(--header-h) + var(--space-l)) var(--gutter) var(--space-l);
   display: grid;
@@ -136,7 +136,7 @@
     @include motion { transition: transform 0.5s var(--ease-out); }
   }
   &:hover {
-    color: var(--c-anil);
+    color: var(--c-tinta);
     padding-left: var(--space-s);
     &::before { transform: none; }
     .arrow { transform: none; opacity: 1; }
@@ -159,7 +159,7 @@
   grid-area: num;
   @include label;
   font-variant-numeric: tabular-nums;
-  color: oklch(80% 0.04 260);
+  color: oklch(80% 0.03 70);
   @include motion { transition: color 0.3s; }
 }
 .linkText {
@@ -175,7 +175,7 @@
   @include read;
   font-size: var(--step--1);
   line-height: 1.35;
-  color: oklch(84% 0.03 260);
+  color: oklch(84% 0.022 70);
   margin-top: 0.2rem;
   @include motion { transition: color 0.3s; }
 }
@@ -201,19 +201,19 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.45s var(--ease-out);
-  iframe { position: absolute; left: 0; top: 0; border: 0; max-width: none; transform-origin: 0 0; background: var(--c-anil); }
+  iframe { position: absolute; left: 0; top: 0; border: 0; max-width: none; transform-origin: 0 0; background: var(--c-tinta); }
   // velo: oscuro donde va el texto, abierto hacia la derecha para que se vea la página
   &::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, color-mix(in oklch, var(--c-anil) 94%, transparent) 0%, color-mix(in oklch, var(--c-anil) 78%, transparent) 40%, color-mix(in oklch, var(--c-anil) 12%, transparent) 100%);
+    background: linear-gradient(90deg, oklch(from var(--c-tinta) l c h / 0.94) 0%, oklch(from var(--c-tinta) l c h / 0.78) 40%, oklch(from var(--c-tinta) l c h / 0.12) 100%);
   }
 }
 .link[data-live] {
   .live { opacity: 1; }
   &:hover { color: var(--c-hilo); }
-  .linkText, .linkNote, .num { text-shadow: 0 1px 14px var(--c-anil); }
+  .linkText, .linkNote, .num { text-shadow: 0 1px 14px var(--c-tinta); }
 }
 
 .contact {

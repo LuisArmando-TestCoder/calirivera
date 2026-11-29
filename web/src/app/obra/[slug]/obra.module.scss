@@ -12,7 +12,7 @@
   overflow: hidden;
   display: grid; place-items: center;
   padding: var(--space-l) var(--gutter);
-  background: color-mix(in oklch, var(--c-anil) 6%, var(--c-ceniza));
+  background: color-mix(in oklch, var(--c-tinta) 6%, var(--c-papel));
   @include above($bp-m) { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); padding: var(--space-xl); }
 }
 // El marco mide lo que queda de pantalla; la obra entra ENTERA, sea vertical u horizontal:
@@ -35,7 +35,7 @@
   display: grid; gap: var(--space-m); align-content: end;
   @include above($bp-m) { padding: var(--space-2xl) var(--gutter) var(--space-2xl) var(--space-xl); }
 }
-.collection { @include label; @include tap; text-decoration: none; color: var(--c-azul); justify-self: start; &:hover { text-decoration: underline; } }
+.collection { @include label; @include tap; text-decoration: none; color: var(--c-accent); justify-self: start; &:hover { text-decoration: underline; } }
 .title { @include display(62, 800); font-size: clamp(2.6rem, 1.2rem + 3.6vw, 5rem); line-height: 0.9; hyphens: auto; overflow-wrap: break-word; }
 .sheet { display: grid; border-top: 1px solid var(--c-linea); margin: 0; }
 .row { display: grid; grid-template-columns: 7rem 1fr; gap: var(--space-s); padding-block: var(--space-xs); border-bottom: 1px solid var(--c-linea);

@@ -7,7 +7,7 @@ import s from "./FireChapter.module.scss";
 /**
  * Clímax de la biografía: 8 de noviembre de 2017.
  * Escena fijada de 4 pantallas de alto que lee --progress (0→1, MotionRoot [data-progress]):
- *  0.00–0.30  la fecha; el fondo pasa de añil a brasa
+ *  0.00–0.30  la fecha; el fondo pasa de dorado oscuro a brasa
  *  0.30–0.65  el texto del incendio; brasas que suben
  *  0.65–1.00  el Ave Fénix: siete estandartes que se abren como alas; el fondo vuelve a ceniza
  * Sin JS o con movimiento reducido es una sección normal, todo legible.

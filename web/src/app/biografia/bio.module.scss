@@ -5,7 +5,7 @@
 // El hilo: una línea que se cose a medida que se lee (scroll-driven, compositor)
 .thread {
   position: fixed; z-index: 3; top: 0; bottom: 0; left: max(calc(var(--pad) * 0.45), calc(var(--gutter) - 1.65rem));
-  width: 2px; background: var(--c-azul); transform-origin: top; transform: scaleY(1);
+  width: 2px; background: var(--c-accent); transform-origin: top; transform: scaleY(1);
   pointer-events: none;
   @include below($bp-s) { display: none; }
   @supports (animation-timeline: scroll()) {
@@ -23,7 +23,7 @@
 }
 .name { margin: 0; display: grid; line-height: 0.8; }
 .n1, .n2 { display: block; @include display(50, 900); font-size: min(clamp(5rem, 26vw, 24rem), var(--title-cap)); letter-spacing: -0.02em; }
-.n2 { justify-self: end; font-stretch: 112%; font-weight: 300; color: var(--c-azul); margin-top: -0.06em;
+.n2 { justify-self: end; font-stretch: 112%; font-weight: 300; color: var(--c-accent); margin-top: -0.06em;
   @include motion { animation: stretch 1600ms var(--ease-out) 200ms both; } }
 @keyframes stretch { from { font-stretch: 50%; opacity: 0; } }
 .sub { @include text; font-style: italic; font-size: var(--step-2); max-width: 24ch; line-height: 1.2; }
@@ -36,7 +36,7 @@
   right: var(--gutter);
   font-size: min(clamp(3rem, 12vw, 10rem), var(--title-cap));
   line-height: 1;
-  color: color-mix(in oklch, var(--c-azul) 22%, transparent);
+  color: oklch(from var(--c-accent) l c h / 0.22);
   z-index: 2;
   mix-blend-mode: multiply;
   pointer-events: none;
@@ -50,5 +50,5 @@
   display: grid; gap: var(--space-s);
   padding-block: var(--space-3xl);
   a { @include display(64, 760); font-size: var(--step-4); line-height: 1; text-decoration: none;
-    &:hover { color: var(--c-azul); } }
+    &:hover { color: var(--c-accent); } }
 }

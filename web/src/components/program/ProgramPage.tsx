@@ -13,7 +13,7 @@ import { RevealLines } from "@/components/motion/RevealLines";
  * Página de programa del Taller. Cada programa tiene su propio tono y forma:
  *  - colaboración: ocre; un registro de nombres (quién pasó por el Taller y qué logró)
  *  - incubadora: papel; centrada como una página de libro, con poemas
- *  - jóvenes talentos: azul; ritmo de cartel
+ *  - jóvenes talentos: vino; ritmo de cartel
  */
 export function ProgramPage({ program, people, posts, beat, variant }: {
   program: Program; people: Person[]; posts: Post[]; beat: string; variant: "colaboracion" | "incubadora" | "jovenes";

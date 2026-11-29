@@ -23,7 +23,7 @@ body {
   min-height: 100svh;
 }
 
-::selection { background: var(--c-ocre); color: var(--c-anil); }
+::selection { background: var(--c-ocre); color: var(--c-tinta); }
 
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -40,7 +40,7 @@ h1, h2, h3, h4 { overflow-wrap: break-word; min-width: 0; }
 
 .skip-link {
   position: fixed; inset-block-start: 0.5rem; inset-inline-start: 0.5rem; z-index: 200;
-  padding: 0.6rem 1rem; background: var(--c-anil); color: var(--c-hilo);
+  padding: 0.6rem 1rem; background: var(--c-tinta); color: var(--c-hilo);
   transform: translateY(-150%); transition: transform var(--dur-micro) var(--ease-out);
   &:focus-visible { transform: none; }
 }

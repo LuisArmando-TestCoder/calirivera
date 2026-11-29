@@ -36,14 +36,14 @@
   border-radius: 50%;
   cursor: pointer;
   color: var(--c-hilo);
-  background: color-mix(in oklch, var(--c-anil) 88%, transparent);
+  background: oklch(from var(--c-tinta) l c h / 0.88);
   backdrop-filter: blur(10px) saturate(1.3);
   box-shadow: 0 8px 26px -8px oklch(0% 0 0 / 0.55), 0 0 0 1px oklch(100% 0 0 / 0.14);
   @include motion { transition: transform 0.45s var(--ease-out), background 0.4s; }
   &:hover { transform: scale(1.07); }
   &:active { transform: scale(0.95); }
   &:focus-visible { outline: 2px solid var(--c-ocre); outline-offset: 3px; }
-  [data-on] & { background: var(--c-anil); }
+  [data-on] & { background: var(--c-tinta); }
   @media (max-width: 47.99em), (max-height: 30em) { width: 46px; height: 46px; }
 }
 // el anillo: una pista tenue y, encima, el avance de la pieza en ocre
@@ -95,7 +95,7 @@
   line-height: 1.15;
   white-space: nowrap;
   color: var(--c-hilo);
-  background: color-mix(in oklch, var(--c-anil) 92%, transparent);
+  background: oklch(from var(--c-tinta) l c h / 0.92);
   backdrop-filter: blur(10px);
   border-radius: 0 999px 999px 0;
   box-shadow: 0 8px 26px -10px oklch(0% 0 0 / 0.5);

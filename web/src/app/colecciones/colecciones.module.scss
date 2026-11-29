@@ -11,7 +11,7 @@
 .line { position: relative; padding-top: var(--space-xl); padding-bottom: var(--space-2xl); }
 .rope {
   position: absolute; left: 0; right: 0; top: calc(var(--space-xl) - 1px); height: 2px;
-  background: var(--c-anil);
+  background: var(--c-tinta);
   @include motion { animation: rope 1.2s var(--ease-out) both; transform-origin: left; }
 }
 @keyframes rope { from { transform: scaleX(0); } }

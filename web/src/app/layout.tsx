@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#e6e9eb", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#f5f1e8", colorScheme: "light" };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [s, pages, cols] = await Promise.all([getSettings(), listPages(), listCollections()]);
