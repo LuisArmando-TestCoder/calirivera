@@ -1,13 +1,17 @@
 @use "../../styles/tokens" as *;
 
+// Base (sin JS o con movimiento reducido): una sección normal; el escenario no ocupa caja propia.
 .chapter {
   --progress: 0;
   position: relative;
+  display: grid;
+  padding: var(--space-3xl) var(--gutter);
+  overflow: clip;
   @include tone(ink);
   background: var(--c-tinta);
   color: var(--c-hilo);
 }
-.stage { position: relative; padding: var(--space-3xl) var(--gutter); overflow: clip; }
+.stage { display: contents; }
 .backdrop { position: absolute; inset: 0; opacity: 0.25; }
 .photo { position: absolute; inset: 0; filter: grayscale(0.6) blur(4px) contrast(1.1); }
 .photo:not(:first-child) { display: none; }
@@ -21,21 +25,26 @@
 // Versión cinematográfica (con JS y movimiento permitido)
 @include motion {
   :global(.js) .chapter {
-    height: 420svh;
+    padding: 0;
+    min-height: 420svh;
     background:
       color-mix(in oklab,
         color-mix(in oklab, var(--c-tinta), var(--c-brasa) calc(min(1, var(--progress) * 3.2) * 100%)),
         oklch(26% 0.012 60) calc(clamp(0, (var(--progress) - 0.4) * 3, 1) * 100%));
   }
+  // Escenario y texto comparten la misma celda: el escenario se queda pegado a la pantalla
+  // y el texto corre por encima con el scroll. El alto del capítulo lo pone el texto (nunca lo corta).
   :global(.js) .stage {
+    display: block;
+    grid-area: 1 / 1;
+    align-self: start;
     position: sticky; top: 0; height: 100svh;
-    padding: calc(var(--header-h) + var(--space-l)) var(--gutter) var(--space-xl);
-    display: grid; align-items: end;
+    overflow: clip;
   }
   :global(.js) .stage::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(to left, oklch(14% 0.02 40 / 0.62), oklch(14% 0.02 40 / 0.2) 55%, transparent 80%);
-    @include below($bp-m) { background: linear-gradient(to top, oklch(14% 0.02 40 / 0.75), transparent 75%); }
+    @include below($bp-m) { background: linear-gradient(to top, oklch(14% 0.02 40 / 0.75), oklch(14% 0.02 40 / 0.45)); }
   }
   :global(.js) .text { z-index: 2; text-shadow: 0 1px 14px oklch(10% 0.02 40 / 0.5); }
   :global(.js) .backdrop { opacity: calc(0.12 + min(0.4, var(--progress) * 0.8)); transition: none; }
@@ -54,32 +63,18 @@
     margin: 0;
   }
   :global(.js) .text {
+    grid-area: 1 / 1;
+    align-self: start;
     max-width: 34rem;
-    display: grid;
-    grid-template-areas: "t" "p";
-    align-content: end;
-    gap: var(--space-m);
-    @include above($bp-m) { margin-inline-start: auto; margin-inline-end: 6vw; }
+    // entra después de la fecha y deja la última pantalla al fénix
+    padding: 100svh var(--gutter) 110svh;
+    gap: 30svh;
+    @include above($bp-m) { margin-inline-start: auto; margin-inline-end: 6vw; padding-inline: 0; }
   }
-  :global(.js) .title { grid-area: t; }
-  :global(.js) .title {
-    opacity: clamp(0, calc((var(--progress) - 0.12) * 8), 1);
-    transform: translateY(calc((1 - clamp(0, (var(--progress) - 0.12) * 8, 1)) * 2rem));
-  }
-  // Un párrafo a la vez, en la misma celda: entra, se sostiene, sale (el último se queda)
   :global(.js) .p {
-    grid-area: p;
-    align-self: end;
     font-size: var(--step-0);
     @include above($bp-m) { font-size: var(--step-1); }
-    --in: clamp(0, calc((var(--progress) - var(--a)) * 12), 1);
-    --out: clamp(0, calc((var(--b) - var(--progress)) * 12), 1);
-    opacity: min(var(--in), var(--out));
-    transform: translateY(calc((1 - var(--in)) * 1.5rem + (1 - var(--out)) * -1.5rem));
   }
-  :global(.js) .p0 { --a: 0.18; --b: 0.42; }
-  :global(.js) .p1 { --a: 0.44; --b: 0.66; }
-  :global(.js) .p2 { --a: 0.68; --b: 2; }
 
   // brasas
   :global(.js) .embers {
