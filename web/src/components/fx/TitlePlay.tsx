@@ -60,16 +60,16 @@ export function TitlePlay() {
     addEventListener("popstate", onPop);
     const onClick = () => setTimeout(() => stop(), 0); // navegación
     addEventListener("click", onClick, true);
-    // el lienzo viaja con la página, pero si se desplazó más de media pantalla ya no cubre lo que se ve
+    // El lienzo viaja con la página, y solo con ella. Un título no la acompaña si está pegado (sticky), si lo
+    // mueve una animación atada al scroll, o si vive en una lista que se desliza por dentro: en cualquiera de
+    // esos casos la copia quedaría quieta en el lugar viejo, así que se retira apenas el título se mueve.
+    // Y aunque nada se mueva, pasada media pantalla el lienzo ya no cubre lo que se ve.
     let y0 = scrollY;
-    const onScroll = (e: Event) => {
-      // un scroll propio (una lista que se desliza dentro de la página): el lienzo no viaja con él, así que si
-      // movió un título tocado la copia quedaría quieta en su lugar viejo
-      if (e.target !== document) return reset();
+    const onScroll = () => {
       if (!fx) return void (y0 = scrollY);
-      if (Math.abs(scrollY - y0) > innerHeight * 0.5) stop();
+      if (fx.moved() || Math.abs(scrollY - y0) > innerHeight * 0.5) stop();
     };
-    // en captura: los scrolls de adentro no burbujean hasta la ventana
+    // en captura: los scrolls de las listas de adentro no burbujean hasta la ventana
     addEventListener("scroll", onScroll, { passive: true, capture: true });
     return () => {
       removeEventListener("pointermove", onMove);

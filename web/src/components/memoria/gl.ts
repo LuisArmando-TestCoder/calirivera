@@ -7,7 +7,9 @@
  *  - no se crea un material por foto (compilar nodos en el hilo principal era el tirón al bajar)
  *  - las fotos se descargan y decodifican en un Worker (fetch + createImageBitmap fuera del hilo principal)
  *    y se suben al atlas de a 1–2 por cuadro: llegan como un flujo, desenfocadas, y se «desenrollan»
- *  - las posiciones se miden una vez (y al cambiar el layout); por cuadro solo se resta el scroll
+ *  - las posiciones se miden una vez (y al cambiar el layout); por cuadro solo se resta el scroll.
+ *    La excepción son los marcos «sueltos» (dentro de algo pegado, fijo o con scroll propio; ver loose.ts):
+ *    no viajan con la página, así que esos sí se miden en cada cuadro
  *
  * Efectos: las fotos están a color desde el principio; cada una llega «quemándose al revés»: primero ceniza,
  * después un frente de brasas que sube y la deja restaurada (el Taller ardió en 2017; acá todo vuelve).
@@ -19,6 +21,7 @@ import * as THREE from "three/webgpu";
 import { clearFire, reportFire } from "@/components/fx/fire-bus";
 import { createFluid } from "@/components/fx/fluid";
 import { anchorAt, OVERSCAN } from "./anchor";
+import { isLoose } from "./loose";
 import {
   abs,
   attribute,
@@ -100,6 +103,11 @@ type Cell = {
   skip: boolean;
   /** el marco es un <img> con object-fit: contain: se dibuja solo la parte que ocupa la foto */
   contain: boolean;
+  /** no viaja con la página (ver loose.ts): se mide en cada cuadro */
+  loose: boolean;
+  /** dónde estaba el marco en la pantalla la última vez que se midió */
+  seenX: number;
+  seenY: number;
 };
 type Slot = { idx: number; url: string; readyAt: number; lastUsed: number };
 
@@ -445,6 +453,17 @@ export async function startMemoriaGL(root: HTMLElement, layer: HTMLElement, opts
     }
   };
 
+  // Con `live` ya se mide todo en cada cuadro, y con un origen propio (la cinta de Memoria) quien llama sabe
+  // dónde está su contenido: los marcos sueltos solo hacen falta en el caso común.
+  const tracksLoose = !opts.live && !opts.origin;
+  let looseCells: Cell[] = [];
+  /** ¿algún marco suelto cambió de lugar en la pantalla sin que la página se desplazara? */
+  const looseMoved = () =>
+    looseCells.some((c) => {
+      const r = c.frame.getBoundingClientRect();
+      return r.left !== c.seenX || r.top !== c.seenY;
+    });
+
   const collect = () => {
     const prev = byEl;
     const next: Cell[] = [];
@@ -479,8 +498,15 @@ export async function startMemoriaGL(root: HTMLElement, layer: HTMLElement, opts
         ready: false,
         skip: false,
         contain: frame === img && getComputedStyle(frame).objectFit === "contain",
+        loose: false,
+        seenX: 0,
+        seenY: 0,
       });
     });
+    // se decide de nuevo en cada recolección: lo pegado depende del ancho de la pantalla
+    const known = new Map<HTMLElement, boolean>();
+    for (const c of next) c.loose = tracksLoose && isLoose(c.frame, document.body, getComputedStyle, known);
+    looseCells = next.filter((c) => c.loose);
     cells = next;
     byEl.clear();
     for (const c of cells) byEl.set(c.el, c);
@@ -494,6 +520,8 @@ export async function startMemoriaGL(root: HTMLElement, layer: HTMLElement, opts
       return;
     }
     const r = c.frame.getBoundingClientRect();
+    c.seenX = r.left;
+    c.seenY = r.top;
     c.x = r.left - o.x;
     c.y = r.top - o.y;
     c.w = r.width;
@@ -605,7 +633,7 @@ export async function startMemoriaGL(root: HTMLElement, layer: HTMLElement, opts
     if (idle > 3 && !opts.live) {
       const o0 = origin();
       // (un latido cada ~45 cuadros por si el navegador descartó el lienzo: pestaña que vuelve, GPU que se reinicia)
-      if (!forceDraw && idle++ % 45 !== 0 && measured && o0.x === wakeO.x && o0.y === wakeO.y && ptr.t === wakePtr && hovered === wakeHover && !inbox.length && !pending.size) {
+      if (!forceDraw && idle++ % 45 !== 0 && measured && o0.x === wakeO.x && o0.y === wakeO.y && ptr.t === wakePtr && hovered === wakeHover && !inbox.length && !pending.size && !looseMoved()) {
         last = now;
         return;
       }
@@ -663,6 +691,7 @@ export async function startMemoriaGL(root: HTMLElement, layer: HTMLElement, opts
       if (anchored) readLayerBase();
       for (const c of cells) measureCell(c, onScreenAt);
     } else if (!measured) measure();
+    else for (const c of looseCells) measureCell(c, onScreenAt);
 
     // qué está cerca de la pantalla (y adelante, en la dirección del recorrido)
     visibleUrls.clear();
