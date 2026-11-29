@@ -15,8 +15,10 @@
   background: color-mix(in oklch, var(--c-tinta) 6%, var(--c-papel));
   @include above($bp-m) { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); padding: var(--space-xl); }
 }
-// El marco mide lo que queda de pantalla; la obra entra ENTERA, sea vertical u horizontal:
-// ancho = lo que dé primero, el ancho del marco o su alto × la proporción de la obra.
+// La capa WebGL vive DENTRO de la columna fija: `position: sticky` crea su propio apilamiento, y si la capa
+// quedara afuera taparía todo lo de esta columna (el botón «Ver de cerca» incluido).
+.fx { width: 100%; height: 100%; min-width: 0; min-height: 0; display: grid; }
+// El marco mide lo que queda de pantalla y es el contenedor de medida: la obra (ZoomView) entra ENTERA en él.
 .frame {
   position: relative;
   width: 100%;
@@ -26,7 +28,6 @@
   place-items: center;
   min-width: 0;
   @include above($bp-m) { height: 100%; }
-  figure { width: min(100cqw, 100cqh * var(--ratio)); height: auto; aspect-ratio: var(--ratio); max-width: none; }
 }
 .label {
   min-width: 0;

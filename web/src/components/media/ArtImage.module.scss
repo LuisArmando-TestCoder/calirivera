@@ -24,9 +24,8 @@
 }
 .cover { object-fit: cover; }
 
-// Baja resolución: copia ampliada y desenfocada detrás + la obra a 72 % del marco
+// Baja resolución: copia ampliada y desenfocada detrás + la obra a 72 % del marco (4:5, ver ratioOf)
 .low {
-  aspect-ratio: 4 / 5;
   display: grid;
   place-items: center;
   .img { width: 72%; height: 72%; filter: drop-shadow(0 1.2rem 2rem oklch(20% 0.038 70 / 0.35)); }

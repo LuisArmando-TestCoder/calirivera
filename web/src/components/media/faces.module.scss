@@ -11,7 +11,6 @@
 // El escenario es el contenedor de medida: la obra entra entera en lo que dejan libre las pestañas.
 .stage { container-type: size; min-width: 0; min-height: 0; display: grid; }
 .view {
-  position: relative; // ancla el botón «Ver de cerca»
   grid-area: 1 / 1;
   display: grid;
   place-items: center;

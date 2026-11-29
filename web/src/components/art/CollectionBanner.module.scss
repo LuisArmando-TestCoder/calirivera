@@ -26,10 +26,15 @@
 .ocre .cloth { background-color: var(--c-ocre); color: var(--c-tinta); }
 .hilo .cloth { background-color: var(--c-hilo); color: var(--c-tinta); }
 
-.media { display: block; aspect-ratio: 4 / 5; overflow: hidden;
-  img { @include motion { transition: transform 1.2s var(--ease-out); } }
+// El recuadro toma la proporción de la obra, con tope (ni más alto que 3:5 ni más ancho que 5:4) para que la
+// fila no se desarme; si la obra se pasa del tope, entra entera igual (contain) y la tela la enmarca.
+.media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: clamp(0.6, var(--ratio), 1.25);
+  container-type: size;
+  figure { width: min(100cqw, 100cqh * var(--ratio)); max-width: none; }
 }
-.banner:hover .media img { transform: scale(1.05); }
 // «Transmutación», «Globalización»: una palabra larga entra entera en el estandarte más angosto (dos por fila en
 // un teléfono de 320 px); si aun así no entra, se parte con guion antes que salirse.
 .title { @include display(56, 800); font-size: clamp(0.95rem, 13.5cqi, var(--step-3)); line-height: 0.9; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }

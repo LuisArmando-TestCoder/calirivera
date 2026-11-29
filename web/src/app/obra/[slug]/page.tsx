@@ -62,13 +62,15 @@ async function ObraContent({ params }: { params: PageProps<"/obra/[slug]">["para
     </ZoomView>
   ));
   return (
-    <GLReveal as="article" className={s.page} slot={1024}>
+    <article className={s.page}>
       <JsonLd data={artworkLd(w, c ?? null)} />
       <JsonLd data={breadcrumbLd([{ name: "Colecciones", path: "/colecciones" }, ...(c ? [{ name: c.title, path: `/colecciones/${c.slug}` }] : []), { name: w.title, path: `/obra/${w.slug}` }])} />
       <div className={s.media}>
-        <ViewTransition name={`obra-${w.slug}`}>
-          <div className={s.frame}>{views.length > 1 ? <Faces faces={faces}>{views}</Faces> : views[0]}</div>
-        </ViewTransition>
+        <GLReveal className={s.fx} slot={1024}>
+          <ViewTransition name={`obra-${w.slug}`}>
+            <div className={s.frame}>{views.length > 1 ? <Faces faces={faces}>{views}</Faces> : views[0]}</div>
+          </ViewTransition>
+        </GLReveal>
       </div>
       <aside className={s.label}>
         {c && <Link href={`/colecciones/${c.slug}`} className={s.collection}>{c.title}{c.period ? `, ${c.period}` : ""}</Link>}
@@ -90,7 +92,7 @@ async function ObraContent({ params }: { params: PageProps<"/obra/[slug]">["para
           </nav>
         )}
       </aside>
-    </GLReveal>
+    </article>
   );
 }
 

@@ -1,6 +1,14 @@
 @use "../../styles/tokens" as *;
 
-.trigger { position: relative; display: contents; cursor: zoom-in; }
+// Mide lo que la obra: entra ENTERA en el contenedor de medida (container-type: size) más cercano,
+// sea vertical u horizontal. Es el ancla del botón, que así cae sobre la esquina de la pintura.
+.trigger {
+  position: relative;
+  width: min(100cqw, 100cqh * var(--ratio));
+  aspect-ratio: var(--ratio);
+  cursor: zoom-in;
+  > figure { width: 100%; max-width: none; }
+}
 .open {
   @include label;
   position: absolute;

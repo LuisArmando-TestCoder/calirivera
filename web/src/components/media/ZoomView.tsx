@@ -1,6 +1,7 @@
 "use client";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { ImageAsset } from "@/lib/content/types";
+import { ratioOf } from "./ratio";
 import s from "./zoom.module.scss";
 
 const best = (img: ImageAsset) => {
@@ -12,6 +13,8 @@ const best = (img: ImageAsset) => {
  * La obra de cerca: tocar la imagen (o «Ver de cerca») la abre a pantalla completa para recorrerla.
  * Rueda o pellizco para acercar, arrastrar para moverse, doble toque para acercar/volver, + − 0 y flechas con
  * el teclado, Esc para cerrar. Es un <dialog> nativo: queda por encima de todo y atrapa el foco.
+ * El disparador mide exactamente lo que la obra (entra entera en el contenedor de medida más cercano), así el
+ * botón «Ver de cerca» queda en la esquina de la pintura y no flotando en el marco.
  */
 export function ZoomView({ image, label, children }: { image: ImageAsset; label: string; children: ReactNode }) {
   const dlg = useRef<HTMLDialogElement>(null);
@@ -158,6 +161,7 @@ export function ZoomView({ image, label, children }: { image: ImageAsset; label:
     <>
       <div
         className={s.trigger}
+        style={{ "--ratio": ratioOf(image) } as CSSProperties}
         onClick={(e) => {
           // con el editor abierto, tocar la foto es para cambiarla
           if (document.documentElement.classList.contains("cms-editing")) return;

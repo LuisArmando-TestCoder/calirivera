@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { EditableImage, type FieldPath } from "@/components/cms/editable";
 import type { ImageAsset } from "@/lib/content/types";
+import { ratioOf, sizeOf } from "./ratio";
 import s from "./ArtImage.module.scss";
 
 /**
@@ -27,10 +28,9 @@ export function ArtImage({
   className?: string;
   frame?: boolean;
 }) {
-  const w = image.width ?? 1200;
-  const h = image.height ?? 1500;
+  const { w, h } = sizeOf(image);
   const style = {
-    "--ratio": `${w} / ${h}`,
+    "--ratio": ratioOf(image),
     "--tint": image.color ?? "var(--c-linea)",
     ...(image.placeholder ? { "--ph": `url("${image.placeholder}")` } : {}),
   } as CSSProperties;
