@@ -50,6 +50,15 @@ export function afterTheMenu(page: Page) {
 }
 
 /**
+ * Scroll que deja un tramo centrado en su ventana, sin pasarse de los extremos del contenido.
+ * Sirve para tener a la vista la pestaña de la categoría del momento, sea la tira horizontal o el índice vertical.
+ */
+export function centredScroll(start: number, size: number, viewport: number, content: number): number {
+  const furthest = Math.max(0, content - viewport);
+  return Math.min(Math.max(0, start - (viewport - size) / 2), furthest);
+}
+
+/**
  * La rueda es infinita porque la carta está repetida varias veces seguidas. Cuando el dedo suelta, se vuelve
  * sin que se note a la misma altura de la copia del medio (`home`): así siempre queda carta hacia los dos lados.
  * @returns el scrollTop equivalente dentro de la copia `home`

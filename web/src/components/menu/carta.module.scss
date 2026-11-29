@@ -144,10 +144,49 @@
     .head { grid-area: 1 / 1; padding: var(--space-l) 0 var(--space-s); display: grid; }
     .title { font-size: var(--step-5); }
     .lead { font-size: var(--step-0); -webkit-line-clamp: 3; }
-    .bar { grid-area: 2 / 1; flex-direction: column; align-items: flex-start; overflow: auto; padding: 0 0 var(--space-s); border: 0; gap: 0.35rem; }
+    // Las categorías pasan a ser un índice: un renglón por categoría, para que quepan todas a la vista.
+    // Si la ventana es tan baja que aun así no caben, el índice se desliza y se apaga arriba y abajo como la
+    // rueda, y CartaWheel deja siempre a la vista la categoría del momento.
+    .bar {
+      --index-fade: 1rem;
+      grid-area: 2 / 1;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      overflow: hidden auto;
+      scroll-snap-type: none;
+      padding: var(--index-fade) 0;
+      border: 0;
+      mask-image: linear-gradient(to bottom, transparent, #000 var(--index-fade), #000 calc(100% - var(--index-fade)), transparent);
+    }
+    .tab {
+      min-height: 1.9rem;
+      padding: 0;
+      gap: 0;
+      border: 0;
+      border-radius: 0;
+      scroll-snap-align: none;
+      @media (pointer: coarse) { min-height: 44px; }
+      &[aria-current] { background: none; color: var(--c-ocre); }
+    }
+    // el número y, en la categoría del momento, una raya que crece hacia el nombre
+    .tabNo {
+      display: inline-flex;
+      align-items: center;
+      margin-right: 0.75rem;
+      &::after { content: ""; width: 0; height: 1px; background: currentColor; transition: width 0.45s var(--ease-out), margin-left 0.45s var(--ease-out); }
+    }
+    .tab[aria-current] .tabNo { opacity: 1; &::after { width: 1.5rem; margin-left: 0.6rem; } }
     .wheel { grid-area: 1 / 2 / 3 / 3; }
     .foot { grid-area: 3 / 1 / 4 / 3; padding-inline: 3.75rem 0; }
     .cycle { width: auto; margin: 0; max-width: 44rem; }
+
+    // ventanas bajas (un portátil con la barra del navegador): el título cede lugar al índice
+    @media (max-height: 48rem) {
+      .head { padding: var(--space-s) 0 var(--space-2xs); }
+      .title { font-size: var(--step-4); }
+      .lead { -webkit-line-clamp: 2; }
+    }
   }
 }
 

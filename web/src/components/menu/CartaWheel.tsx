@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
-import { sameSpotAtHome } from "@/lib/menu/carta";
+import { centredScroll, sameSpotAtHome } from "@/lib/menu/carta";
 
 const COPIES_EACH_SIDE = 2; // la carta, dos veces antes y dos después: sobra para cualquier deslizón
 const SETTLE_MS = 160;
@@ -53,6 +53,17 @@ export function CartaWheel({ className, children }: { className?: string; childr
     const wanted = location.hash && original.querySelector(`[data-cat="${CSS.escape(location.hash.slice(1))}"] > [data-head]`);
     bring(wanted || original.querySelector("[data-head]")!, false);
 
+    /** Deja una pestaña en el centro de las categorías: la tira horizontal del teléfono o el índice vertical. */
+    const reveal = (tab: HTMLElement) => {
+      const strip = bar.getBoundingClientRect();
+      const box = tab.getBoundingClientRect();
+      bar.scrollTo({
+        left: centredScroll(box.left - strip.left + bar.scrollLeft, box.width, bar.clientWidth, bar.scrollWidth),
+        top: centredScroll(box.top - strip.top + bar.scrollTop, box.height, bar.clientHeight, bar.scrollHeight),
+        behavior: "smooth",
+      });
+    };
+
     // ---------- qué pasa por el centro ----------
     let current: Element | null = null;
     let settle = 0;
@@ -80,7 +91,7 @@ export function CartaWheel({ className, children }: { className?: string; childr
         if (!on) tab.removeAttribute("aria-current");
         else {
           tab.setAttribute("aria-current", "true");
-          bar.scrollTo({ left: tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2, behavior: "smooth" });
+          reveal(tab);
         }
       }
     };

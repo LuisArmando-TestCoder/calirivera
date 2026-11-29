@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { afterTheMenu, categoriesOf, reviewsLink, sameSpotAtHome } from "../src/lib/menu/carta";
+import { afterTheMenu, categoriesOf, centredScroll, reviewsLink, sameSpotAtHome } from "../src/lib/menu/carta";
 import type { Page } from "../src/lib/content/types";
 
 const page = {
@@ -43,5 +43,23 @@ describe("rueda infinita", () => {
   it("decide por lo que está en el centro de la pantalla, no por el borde", () => {
     expect(home(1650)).toBe(2650); // el borde ya pasó a la copia 1, pero el centro (1950) también: se corre una copia
     expect(home(1750)).toBe(1750); // el borde está en la copia 1 y el centro (2050) ya en la del medio: no se mueve
+  });
+});
+
+describe("la pestaña de la categoría del momento queda a la vista", () => {
+  // un índice de 11 renglones de 30 px (330) en una ventana de 180
+  const row = (index: number) => centredScroll(index * 30, 30, 180, 330);
+
+  it("la deja en el centro de su ventana", () => {
+    expect(row(5)).toBe(75); // 150 − (180 − 30) / 2
+  });
+
+  it("no se pasa de los extremos", () => {
+    expect(row(0)).toBe(0);
+    expect(row(10)).toBe(150);
+  });
+
+  it("si todo cabe, no hay nada que mover", () => {
+    expect(centredScroll(120, 30, 400, 330)).toBe(0);
   });
 });
