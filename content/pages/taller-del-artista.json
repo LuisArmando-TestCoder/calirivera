@@ -25,6 +25,25 @@
  },
  "sections": [
   {
+   "id": "en-la-galeria",
+   "layout": "split-sticky",
+   "blocks": [
+    {
+     "type": "links",
+     "id": "taller-galeria",
+     "title": "Ahora en la galería",
+     "items": [
+      {
+       "label": "Exposición «Inteligencia artificial»",
+       "href": "/bitacora/inteligencia-artificial-la-no-bienal-2026",
+       "kind": "internal",
+       "note": "Inauguración: 15 de diciembre, 7:00 p. m. · hasta febrero de 2027"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "origen",
    "layout": "split-sticky",
    "blocks": [

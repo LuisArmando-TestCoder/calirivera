@@ -1,0 +1,85 @@
+{
+ "id": "one-sky-flags-berna-2026",
+ "slug": "one-sky-flags-berna-2026",
+ "status": "published",
+ "createdAt": "2026-12-02T21:00:00Z",
+ "updatedAt": "2026-12-02T21:00:00Z",
+ "title": "One Sky Flags: Costa Rica bajo un mismo cielo, en Berna",
+ "excerpt": "Cali Rivera participa por Costa Rica en One Sky Flags, el proyecto de la artista Yvonne Lee Schultz que reunió aportes de casi 90 países en el casco antiguo de Berna, con un mensaje común de paz y libertad.",
+ "body": [
+  {
+   "type": "paragraph",
+   "id": "sky-1",
+   "lead": true,
+   "text": "Del 1 al 22 de setiembre de 2026, el casco antiguo de Berna, Patrimonio Mundial de la UNESCO, tuvo un horizonte de cielo de más de 500 metros, formado con aportes de casi 90 países. Costa Rica está en él con el nombre de Cali Rivera."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-2",
+   "text": "El proyecto se llama «One Sky Flags. Freedom Lifts Her Winning Banner High» y es obra de la artista YLS Yvonne Lee Schultz. Es arte en el espacio público: se mostró en la Zytglogge, la Kramgasse, la Gerechtigkeitsgasse y la estación central de la ciudad. La idea que lo sostiene es sencilla: todos vivimos bajo un mismo cielo."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-3",
+   "text": "Cada participante envía una fotografía del cielo desde el lugar donde vive y una grabación de un minuto con un mensaje de paz y de libertad. Las fotos y las voces se pueden ver y escuchar en la aplicación web del proyecto, con traducciones al francés, al alemán y al inglés."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-4",
+   "text": "La exposición se hizo bajo el patronazgo de Oleksandra Matviichuk, defensora ucraniana de los derechos humanos, cuya organización, el Centro para las Libertades Civiles, recibió el Premio Nobel de la Paz en 2022; ella dio las palabras de apertura. La artista se propone izar algún día estas banderas, con todas las naciones, frente a la sede de las Naciones Unidas en Nueva York."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-5",
+   "text": "No es la primera vez que Cali Rivera habla de paz con banderas. En 2003 presentó «Prayer Flags», nueve banderas de seis metros inspiradas en la Carta de la Tierra, como un llamado a la paz y a la libertad de las naciones."
+  },
+  {
+   "type": "links",
+   "id": "sky-enlaces",
+   "title": "El proyecto",
+   "items": [
+    {
+     "label": "One Sky Flags, en el sitio de Yvonne Lee Schultz",
+     "href": "https://www.yvonneleeschultz.com/work/one-sky-flags-freedom-lifts-her-winning-banner-high/",
+     "kind": "external",
+     "note": "Con la bandera de Costa Rica y el nombre de Cali Rivera"
+    },
+    {
+     "label": "La aplicación del proyecto",
+     "href": "https://www.oneskyflags.com",
+     "kind": "external",
+     "note": "Cielos y voces de los participantes"
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "id": "sky-banderas",
+   "title": "Banderas en la trayectoria de Cali Rivera",
+   "items": [
+    {
+     "label": "Prayer Flags: banderas de oración para la Carta de la Tierra",
+     "href": "/puntos-de-vista/carta-de-la-tierra-prayer-flags-2003",
+     "kind": "internal",
+     "note": "2003"
+    },
+    {
+     "label": "Arte de tinte pacifista",
+     "href": "/puntos-de-vista/la-nacion-arte-de-tinte-pacifista-2003",
+     "kind": "internal",
+     "note": "La Nación, 2003"
+    },
+    {
+     "label": "Arte y banderas en el Parque de la Paz",
+     "href": "/puntos-de-vista/la-nacion-arte-y-banderas-2003",
+     "kind": "internal",
+     "note": "La Nación, 2003"
+    }
+   ]
+  }
+ ],
+ "publishedAt": "2026-12-02T12:00:00Z",
+ "tags": [
+  "exposición"
+ ]
+}

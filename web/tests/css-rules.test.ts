@@ -37,4 +37,15 @@ describe("reglas de CSS", () => {
     );
     expect(bad, "Con display: contents el elemento no tiene caja; ancla o apila en un elemento que sí la tenga.").toEqual([]);
   });
+
+  it("la nota de un enlace puede bajar de renglón (es texto libre: sin corte, una nota larga se encima con el nombre)", () => {
+    const file = path.join(SRC, "components/layout-engine/Blocks.module.scss");
+    const css = readFileSync(file, "utf8");
+    const own = (selector: string) => {
+      const line = css.split("\n").findIndex((text) => text.startsWith(selector)) + 1;
+      return blocks(css).find((block) => block.line === line)?.decls ?? "";
+    };
+    expect(own(".linkNote")).not.toMatch(/white-space:\s*nowrap/);
+    expect(own(".link "), "La columna de la nota necesita un tope (fit-content), no `auto`.").toMatch(/grid-template-columns:[^;]*fit-content\(/);
+  });
 });
