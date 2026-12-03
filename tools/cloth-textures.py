@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Telas café: hornea, a partir de mapas de normales de telas reales, las texturas que dejan ver el oro.
 
-Los fondos café del sitio ([data-cloth="ink"], ver el mixin ink-cloth) son tela de algodón con bordados. El
-relieve no está dibujado a mano: sale de mapas de normales de telas fotografiadas (Poly Haven, licencia CC0).
+Los fondos café del sitio ([data-cloth="ink"], ver globals.scss) son tela de algodón con bordados, que solo
+se deja ver donde pasa la luz del puntero. El relieve no está dibujado a mano: sale de mapas de normales de telas fotografiadas (Poly Haven, licencia CC0).
 Acá se los ilumina una vez, desde arriba a la izquierda, y se guarda el resultado como un mosaico sobre el café
 del sitio: oro donde el hilo mira a la luz, sombra donde le da la espalda. El navegador solo repite una imagen
 chica (opaca: así se comprime como una foto y pesa una fracción de lo que pesaría con transparencia).
@@ -42,7 +42,8 @@ GOLD = np.array([199, 160, 77], dtype=np.float64)  # --c-ocre
 SHADOW = np.array([14, 9, 4], dtype=np.float64)  # más oscuro que --c-tinta
 LIGHT = np.array([-1.0, 1.0, 0.9])  # desde arriba a la izquierda (en GL, +y es arriba)
 RELIEF = 1.1  # pendiente a la que se lleva el relieve más marcado de cada tela (son mapas muy suaves)
-PEAK = 0.62  # opacidad máxima de un hilo de oro: pocos hilos, pero que brillen
+PEAK = 0.95  # opacidad máxima de un hilo de oro: pocos hilos, pero que brillen
+SHARPNESS = 5.0  # cuánto se concentra el oro en los hilos que más miran a la luz
 LOCAL_BUDGET = 0.075  # promedio máximo de oro en una ventana de WINDOW px
 WINDOW = 13
 SHADOW_MAX = 0.5
@@ -88,7 +89,7 @@ def bake(n: np.ndarray) -> tuple[np.ndarray, dict]:
     half = unit(light + np.array([0.0, 0.0, 1.0]))
     relief = n @ light - light[2]  # 0 en la tela plana
     glint = np.clip(n @ half, 0, 1) ** 28
-    gold = np.clip(np.clip(relief, 0, None) * 1.7 + glint * 0.6, 0, 1) ** 2.4 * PEAK
+    gold = np.clip(np.clip(relief, 0, None) * 1.7 + glint * 0.6, 0, 1) ** SHARPNESS * PEAK
     shadow = np.clip(-relief * 1.5, 0, 1) * SHADOW_MAX
     # el presupuesto de legibilidad: si en algún lugar hay demasiado oro junto, se baja todo el oro
     local = box_mean(gold, WINDOW).max()

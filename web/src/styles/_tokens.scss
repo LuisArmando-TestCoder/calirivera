@@ -117,7 +117,7 @@ $cloth-thread: 0.05;               // opacidad de los hilos oscuros
 @mixin gold-cloth {
   background-color: var(--c-ocre);
   background-image:
-    radial-gradient(ellipse 58% 78% at var(--light-x) var(--light-y), oklch(95% 0.06 95 / 0.62), oklch(90% 0.085 92 / 0.24) 46%, transparent 74%),
+    radial-gradient(ellipse 38rem 30rem at var(--light-x) var(--light-y), oklch(95% 0.06 95 / 0.62), oklch(90% 0.085 92 / 0.24) 46%, transparent 74%),
     repeating-linear-gradient(90deg, oklch(from var(--c-tinta) l c h / #{$cloth-thread}) 0 1px, transparent 1px 3px),
     repeating-linear-gradient(0deg, oklch(100% 0 0 / 0.07) 0 1px, transparent 1px 3px),
     repeating-linear-gradient(135deg, oklch(from var(--c-tinta) l c h / #{$cloth-thread}) 0 1px, transparent 1px 7px),
@@ -129,10 +129,12 @@ $cloth-thread: 0.05;               // opacidad de los hilos oscuros
     );
 }
 
-// Tela café: los fondos oscuros son algodón con bordados, y entre el café se deja ver el oro. El relieve sale de
-// mapas de normales de telas reales, horneados por tools/cloth-textures.py en un mosaico opaco y liviano.
-// Cada trama, con el ancho al que se repite:
+// Tela café: los fondos oscuros son algodón con bordados de oro, pero la trama no está siempre a la vista: el
+// fondo es café liso y la tela aparece solo donde pasa la luz del puntero (ClothLight), con el oro de sus hilos
+// como color del brillo. El relieve sale de mapas de normales de telas reales, horneados por
+// tools/cloth-textures.py en un mosaico opaco y liviano. Cada trama, con el ancho al que se repite:
 $weaves: (floral: 21rem, quatrefoil: 19rem, poplin: 20rem, waffle: 18rem);
+$cloth-light: 17rem; // radio de la luz que deja ver la tela
 @mixin weave($name) {
   --weave: url("/textures/cloth-#{$name}.webp");
   --weave-size: #{map-get($weaves, $name)};
@@ -140,8 +142,16 @@ $weaves: (floral: 21rem, quatrefoil: 19rem, poplin: 20rem, waffle: 18rem);
 @mixin ink-cloth($name: poplin) {
   @include weave($name);
   background-color: var(--c-tinta);
-  background-image: var(--weave);
-  background-size: var(--weave-size) auto;
+  // arriba, el café que tapa la tela: se abre en redondo donde está la luz, tanto como la luz esté encendida
+  background-image:
+    radial-gradient(
+      circle #{$cloth-light} at var(--light-x) var(--light-y),
+      oklch(from var(--c-tinta) l c h / calc(1 - var(--light-on))),
+      oklch(from var(--c-tinta) l c h / calc(1 - 0.6 * var(--light-on))) 50%,
+      var(--c-tinta)
+    ),
+    var(--weave);
+  background-size: auto, var(--weave-size) auto;
 }
 
 $bp-s: 40em;

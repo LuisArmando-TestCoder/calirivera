@@ -25,8 +25,7 @@
   z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  // tapa el programa que pasa por debajo: la misma tela de la sala
-  @include ink-cloth(floral);
+  background: var(--c-bg); // tapa el programa que pasa por debajo
   border-bottom: 1px solid var(--c-linea);
   // la cabecera se esconde al bajar: la pantalla sube a ocupar su lugar, y vuelve a bajar con ella
   @include motion { transition: top var(--dur-ui) var(--ease-out); }
@@ -265,7 +264,7 @@
     top: calc(var(--header-h) + var(--space-s));
     :global(html[data-header="hidden"]) & { top: var(--space-s); }
     border-bottom: 0;
-    background: none; // a dos columnas no tapa nada: se ve la tela de la sala, sin costuras
+    background: none; // a dos columnas no tapa nada: la luz de la sala pasa también por acá
     &::before { content: none; }
     // la pantalla nunca es más alta que la ventana: se achica antes de empujar su pie fuera de la vista
     --screen-max: calc((100svh - var(--header-h) - 13rem) * 16 / 9);

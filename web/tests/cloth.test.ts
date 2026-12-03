@@ -1,21 +1,38 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { clothFor, lightAt } from "../src/lib/motion/cloth";
+import { clothFor, inView, lightIn } from "../src/lib/motion/cloth";
 import textures from "../src/lib/motion/cloth-textures.json";
 
 describe("la luz de las telas sigue al puntero", () => {
-  it("el lugar del puntero en la ventana es el lugar del brillo en la tela", () => {
-    expect(lightAt(320, 200, 1280, 800)).toEqual({ x: "25%", y: "25%" });
-    expect(lightAt(1280, 0, 1280, 800)).toEqual({ x: "100%", y: "0%" });
+  it("cae bajo el puntero, medida desde la esquina de cada tela", () => {
+    expect(lightIn({ x: 640, y: 300 }, { x: 40, y: 120 })).toEqual({ x: "600px", y: "180px" });
   });
 
-  it("no se sale de la tela aunque el puntero salga de la ventana", () => {
-    expect(lightAt(-40, 2000, 1280, 800)).toEqual({ x: "0%", y: "100%" });
+  it("vale también fuera de la tela: la luz puede asomar desde un costado", () => {
+    expect(lightIn({ x: 10, y: 10 }, { x: 200, y: 400 })).toEqual({ x: "-190px", y: "-390px" });
   });
 
-  it("redondea a décimas: no hace falta más para un brillo", () => {
-    expect(lightAt(1, 1, 3, 3)).toEqual({ x: "33.3%", y: "33.3%" });
+  it("solo se tocan las telas que están a la vista", () => {
+    expect(inView({ top: 100, bottom: 500 }, 800)).toBe(true);
+    expect(inView({ top: -900, bottom: -10 }, 800)).toBe(false);
+    expect(inView({ top: 820, bottom: 1400 }, 800)).toBe(false);
+  });
+});
+
+// La trama del café no está siempre a la vista: sin luz (--light-on en 0, su valor inicial) el fondo es liso.
+describe("la tela café solo se ve con la luz", () => {
+  const tokens = readFileSync(path.resolve(__dirname, "../src/styles/_tokens.scss"), "utf8");
+  const globals = readFileSync(path.resolve(__dirname, "../src/styles/globals.scss"), "utf8");
+  const inkCloth = tokens.slice(tokens.indexOf("@mixin ink-cloth"), tokens.indexOf("$bp-s"));
+
+  it("la luz arranca apagada", () => {
+    expect(globals).toMatch(/@property --light-on \{[^}]*initial-value: 0;/);
+  });
+
+  it("el café que tapa la trama es opaco con la luz apagada y termina opaco lejos de ella", () => {
+    expect(inkCloth).toContain("calc(1 - var(--light-on))");
+    expect(inkCloth).toMatch(/var\(--c-tinta\)\s*\),\s*var\(--weave\)/);
   });
 });
 
