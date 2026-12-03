@@ -46,6 +46,7 @@ export async function GET() {
     `- [Puntos de vista](${SITE}/puntos-de-vista): ${press.length} notas de crítica y prensa.`,
     `- [Manifiesto](${SITE}/manifiesto): su visión del arte, en primera persona.`,
     `- [Taller del Artista](${SITE}/taller-del-artista): el espacio cultural en Tres Ríos.`,
+    `- [Videoteca](${SITE}/videoteca): los videos del Taller y de Cali Rivera (entrevistas, exposiciones, conciertos).`,
     `- [Bitácora](${SITE}/bitacora): ${posts.length} entradas con la agenda y la historia del Taller.`,
     `- [Memoria del Taller](${SITE}/memoria): ${mems.length} fotos${years.length ? `, de ${Math.min(...years)} a ${Math.max(...years)}` : ""}.`,
     ``,

@@ -1,9 +1,16 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { EditableHidden, EditableText } from "@/components/cms/editable";
 import s from "./Blocks.module.scss";
 
 /** YouTube «lite»: miniatura + botón; el iframe se carga solo al tocar (INP/LCP intactos). */
-export function LiteVideo({ url, title, poster }: { url: string; title?: string; poster?: string }) {
+export function LiteVideo({ url, title, poster, path }: { url: string; title?: string; poster?: string; /** ruta CMS del bloque: con ella el título y el enlace se editan en el lugar */ path?: string }) {
+  const caption = (
+    <>
+      {title && (path ? <EditableText path={`${path}.title`} value={title} as="figcaption" className={s.videoCap} /> : <figcaption className={s.videoCap}>{title}</figcaption>)}
+      {path && <EditableHidden path={`${path}.url`} value={url} label="Enlace del video" />}
+    </>
+  );
   const id = url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/)?.[1];
   const [on, setOn] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -33,7 +40,7 @@ export function LiteVideo({ url, title, poster }: { url: string; title?: string;
         <div className={s.video}>
           <iframe src={`https://player.vimeo.com/video/${vimeo}?dnt=1`} title={title ?? "Video"} loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen />
         </div>
-        {title && <figcaption className={s.videoCap}>{title}</figcaption>}
+        {caption}
       </figure>
     );
   // Facebook no da miniatura sin su API: el reproductor se carga recién cuando el video se acerca a la pantalla
@@ -49,7 +56,7 @@ export function LiteVideo({ url, title, poster }: { url: string; title?: string;
             allowFullScreen
           />
         </div>
-        {title && <figcaption className={s.videoCap}>{title}</figcaption>}
+        {caption}
       </figure>
     );
   if (!id) return <a href={url}>{title ?? "Ver video"}</a>;
@@ -74,7 +81,7 @@ export function LiteVideo({ url, title, poster }: { url: string; title?: string;
         </button>
       )}
     </div>
-    {title && <figcaption className={s.videoCap}>{title}</figcaption>}
+    {caption}
     </figure>
   );
 }

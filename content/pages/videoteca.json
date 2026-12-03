@@ -1,0 +1,145 @@
+{
+ "id": "videoteca",
+ "slug": "videoteca",
+ "status": "published",
+ "createdAt": "2026-12-03T18:00:00Z",
+ "updatedAt": "2026-12-03T18:00:00Z",
+ "title": "Videoteca",
+ "description": "Descubra el universo del Taller del Artista a través de videos que reúnen arte, gastronomía, exposiciones, conciertos, talleres y experiencias que dan vida a este espacio único.",
+ "menu": "taller",
+ "sections": [
+  {
+   "id": "videos",
+   "layout": "auto",
+   "blocks": [
+    {
+     "type": "video",
+     "id": "taller-fb-1",
+     "url": "https://www.facebook.com/tallerdelartistacr/videos/960541046715351/",
+     "title": "Hay lugares que no se visitan… se sienten (2026)"
+    },
+    {
+     "type": "video",
+     "id": "taller-8",
+     "url": "https://www.youtube.com/watch?v=cVzMeR0X4Tk",
+     "title": "Taller del Artista, Tres Ríos, Costa Rica (Davidsbeenhere)"
+    },
+    {
+     "type": "video",
+     "id": "taller-9",
+     "url": "https://www.youtube.com/watch?v=NtVLZw40tLk",
+     "title": "Ecuación: Cali Rivera, 2012 (De todo un poco TV)"
+    },
+    {
+     "type": "video",
+     "id": "taller-10",
+     "url": "https://www.youtube.com/watch?v=1YvCZqRK5Gw&t=1s",
+     "title": "Percance: «Rompe la rutina», en el Taller del Artista"
+    },
+    {
+     "type": "video",
+     "id": "taller-11",
+     "url": "https://www.youtube.com/watch?v=pweKLVPB_tI",
+     "title": "Evento en el Taller del Artista"
+    },
+    {
+     "type": "video",
+     "id": "taller-yt-ZjNCqOu1EH0",
+     "url": "https://www.youtube.com/watch?v=ZjNCqOu1EH0",
+     "title": "Julio Borbón"
+    },
+    {
+     "type": "video",
+     "id": "taller-yt-Ty7l0ROC1oM",
+     "url": "https://www.youtube.com/watch?v=Ty7l0ROC1oM",
+     "title": "Rescatarte: más de 30 artistas por la limpieza del río Virilla"
+    },
+    {
+     "type": "video",
+     "id": "taller-yt-qPBwAiHPCwA",
+     "url": "https://www.youtube.com/watch?v=qPBwAiHPCwA",
+     "title": "Ave María, interpretada por Cali Rivera: su trayectoria en Guatemala y Costa Rica, 2008–2010"
+    },
+    {
+     "type": "video",
+     "id": "taller-yt-Z9gIVTIjuzw",
+     "url": "https://www.youtube.com/watch?v=Z9gIVTIjuzw",
+     "title": "Entrevista a Cali Rivera en el Taller del Artista"
+    },
+    {
+     "type": "video",
+     "id": "taller-yt-Dmzp57etvX0",
+     "url": "https://www.youtube.com/watch?v=Dmzp57etvX0",
+     "title": "Comercial de Derechos de Autor (2001)"
+    },
+    {
+     "type": "video",
+     "id": "taller-yt-6B8HOYSHUCY",
+     "url": "https://www.youtube.com/watch?v=6B8HOYSHUCY",
+     "title": "Propuesta de los Elementos, parte 1 de 4 (2007)"
+    },
+    {
+     "type": "video",
+     "id": "taller-yt-4uAsKc4YLss",
+     "url": "https://www.youtube.com/watch?v=4uAsKc4YLss",
+     "title": "Propuesta de los Elementos, parte 2 de 4 (2007)"
+    },
+    {
+     "type": "video",
+     "id": "taller-yt-j_7lxrGg1wE",
+     "url": "https://www.youtube.com/watch?v=j_7lxrGg1wE",
+     "title": "Propuesta de los Elementos, parte 3 de 4 (2007)"
+    },
+    {
+     "type": "video",
+     "id": "taller-yt-PUKSb-r1KJw",
+     "url": "https://www.youtube.com/watch?v=PUKSb-r1KJw",
+     "title": "Propuesta de los Elementos, parte 4 de 4 (2007)"
+    },
+    {
+     "type": "video",
+     "id": "taller-yt-Bxhu8YtAM4E",
+     "url": "https://www.youtube.com/watch?v=Bxhu8YtAM4E",
+     "title": "Cali Rivera: exposición en el Teatro Nacional"
+    },
+    {
+     "type": "video",
+     "id": "taller-yt--hKxtecBGDg",
+     "url": "https://www.youtube.com/watch?v=-hKxtecBGDg",
+     "title": "Árbol de Pie: «Sed», canto a la Madre Tierra (Vinicio Zúñiga)"
+    },
+    {
+     "type": "video",
+     "id": "taller-yt-sUzFpByq5PY",
+     "url": "https://www.youtube.com/watch?v=sUzFpByq5PY",
+     "title": "Cali Rivera (video de archivo)"
+    },
+    {
+     "type": "video",
+     "id": "taller-vimeo-2355017",
+     "url": "https://vimeo.com/2355017",
+     "title": "Estandarte del amor (video de Mario Gamboa)",
+     "poster": "https://i.vimeocdn.com/video/86649502-9a80e506674ab98ea905dd097a77975cca5cfaca10a859c302f1409f9ee15969-d_960?region=us"
+    },
+    {
+     "type": "video",
+     "id": "taller-vimeo-2694240",
+     "url": "https://vimeo.com/2694240",
+     "title": "Homenaje al poeta César Vallejo (video de Mario Gamboa)",
+     "poster": "https://i.vimeocdn.com/video/86533269-6081bd5a612c0b8b1088569d15231939aa1607e31070ac52b8d42f330c779ae8-d_960?region=us"
+    },
+    {
+     "type": "video",
+     "id": "taller-vimeo-2712625",
+     "url": "https://vimeo.com/2712625",
+     "title": "Todos somos uno (video de Mario Gamboa)",
+     "poster": "https://i.vimeocdn.com/video/86578304-4a37d2041bd92cb4b5c66c6a95ce88d1d7ea34fc4004ae8fe5bbe6e7680f7774-d_960?region=us"
+    }
+   ]
+  }
+ ],
+ "seo": {
+  "title": "Videoteca del Taller del Artista",
+  "description": "Descubra el universo del Taller del Artista a través de videos que reúnen arte, gastronomía, exposiciones, conciertos, talleres y experiencias que dan vida a este espacio único."
+ }
+}

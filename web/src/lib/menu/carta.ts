@@ -36,10 +36,18 @@ export function categoriesOf(page: Page): Category[] {
   });
 }
 
+/** Un enlace con su ruta en el CMS, para poder editarlo donde se muestre. */
+export type PlacedLink = LinkItem & { path: string };
+
 /** El enlace a las reseñas: el primero de la sección «resenas» de la página (se cambia desde el editor). */
-export function reviewsLink(page: Page): LinkItem | undefined {
-  const section = page.sections.find((s) => s.id === REVIEWS_SECTION);
-  return (section?.blocks as AnyBlock[] | undefined)?.flatMap((block) => (block.type === "links" ? block.items : []))[0];
+export function reviewsLink(page: Page): PlacedLink | undefined {
+  const at = page.sections.findIndex((s) => s.id === REVIEWS_SECTION);
+  if (at < 0) return undefined;
+  const blocks = page.sections[at].blocks as AnyBlock[];
+  const block = blocks.findIndex((candidate) => candidate.type === "links" && candidate.items.length > 0);
+  const links = blocks[block];
+  if (links?.type !== "links") return undefined;
+  return { ...links.items[0], path: `pages/${page.id}#sections.${at}.blocks.${block}.items.0` };
 }
 
 /** Lo que queda de la página después de la carta (el espacio de arte, los enlaces). */

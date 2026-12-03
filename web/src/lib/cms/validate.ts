@@ -12,6 +12,22 @@ export function isSafeUrl(href: string): boolean {
   return /^(https?:\/\/|mailto:|tel:|\/(?!\/))/i.test(href);
 }
 
+/** Solo enlaces a reproductores que se pueden incrustar (el sitio no aloja archivos de video). */
+export const isVideoUrl = (url: string) =>
+  /^https:\/\/((www\.|m\.)?youtube\.com\/|youtu\.be\/|(www\.|player\.)?vimeo\.com\/|(www\.|m\.|web\.)?facebook\.com\/|fb\.watch\/)/.test(url);
+
+/**
+ * Los enlaces también se cambian escribiendo sobre la página (EditableHidden). Ese camino no pasa por el
+ * formulario, así que se revisa acá: devuelve por qué el valor no sirve para ese campo, o null si está bien.
+ */
+export function linkProblem(field: string[], value: unknown): string | null {
+  const name = field.at(-1);
+  if (name === "href" && !isSafeUrl(str(value))) return "El enlace tiene que empezar con https:// (o con / si es una página de este sitio).";
+  const inBlock = field.at(-3) === "blocks";
+  if (name === "url" && inBlock && !isVideoUrl(str(value))) return "Pegá el enlace del video en YouTube, Vimeo o Facebook (tiene que empezar con https://).";
+  return null;
+}
+
 export function cleanImage(v: unknown): ImageAsset | undefined {
   if (!v || typeof v !== "object") return undefined;
   const o = v as Record<string, unknown>;
@@ -72,10 +88,20 @@ export function cleanBlock(v: unknown, path: string, errors: Errors): Block | nu
       };
     }
     case "video": {
-      // solo enlaces a reproductores que se pueden incrustar (el sitio no aloja archivos de video)
       const url = str(o.url);
-      if (!/^https:\/\/((www\.|m\.)?youtube\.com\/|youtu\.be\/|(www\.|player\.)?vimeo\.com\/|(www\.|m\.|web\.)?facebook\.com\/|fb\.watch\/)/.test(url)) errors[`${path}.url`] = "Pegá el enlace de YouTube, Vimeo o Facebook (empieza con https://)";
-      return { type, id, url: url.slice(0, 300), ...(str(o.title) ? { title: str(o.title).slice(0, 160) } : {}) } as unknown as Block;
+      if (!isVideoUrl(url)) errors[`${path}.url`] = "Pegá el enlace de YouTube, Vimeo o Facebook (empieza con https://)";
+      // la carátula elegida a mano y la nota se conservan (antes se perdían al guardar desde el editor)
+      const poster = str(o.poster);
+      const cover = cleanImage(o.cover);
+      return {
+        type,
+        id,
+        url: url.slice(0, 300),
+        ...(str(o.title) ? { title: str(o.title).slice(0, 160) } : {}),
+        ...(/^https:\/\/[^\s]+$/.test(poster) ? { poster: poster.slice(0, 300) } : {}),
+        ...(str(o.note) ? { note: str(o.note).slice(0, 120) } : {}),
+        ...(cover ? { cover } : {}),
+      } as unknown as Block;
     }
     case "image": {
       const image = cleanImage(o.image);

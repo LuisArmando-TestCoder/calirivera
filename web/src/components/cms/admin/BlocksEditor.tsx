@@ -12,7 +12,7 @@ type AnyBlock = Partial<Block> & { type: Block["type"]; id: string } & Record<st
 
 export function emptyBlock(type: Block["type"]): AnyBlock {
   const id = newId();
-  if ((type as string) === "video") return { type, id, url: "", title: "" };
+  if ((type as string) === "video") return { type, id, url: "", title: "", note: "" };
   switch (type) {
     case "heading":
       return { type, id, level: 2, text: "" };
@@ -102,9 +102,10 @@ function BlockFields({ b, set, errorsPrefix, errors }: { b: AnyBlock; set: (patc
   if ((b.type as string) === "video")
     return (
       <div className={s.stack}>
-        {text("url", "Enlace del video (YouTube o Vimeo)", { max: 300 })}
+        {text("url", "Enlace del video (YouTube, Vimeo o Facebook)", { max: 300 })}
         {text("title", "Título (opcional)", { max: 160 })}
-        <small>Subí el video a YouTube o Vimeo y pegá acá el enlace: el sitio lo muestra con su reproductor.</small>
+        {text("note", "Nota corta: año, autor u ocasión (opcional)", { max: 120 })}
+        <small>Subí el video a YouTube, Vimeo o Facebook y pegá acá el enlace: el sitio lo muestra con su reproductor.</small>
       </div>
     );
   switch (b.type) {

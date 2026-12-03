@@ -4,6 +4,7 @@
  * publish applies them in order to the documents. Pure module.
  */
 import { insertAt, moveAt, parsePath, PathError, removeAt, setAt } from "./paths";
+import { linkProblem } from "./validate";
 
 export type InlineOp =
   | { t: "set"; path: string; value: unknown }
@@ -88,9 +89,12 @@ export function applyOps(input: DocMap, ops: InlineOp[], allowed: (collection: s
     const doc = need(p.collection, p.docId);
     let next: Record<string, unknown>;
     switch (op.t) {
-      case "set":
+      case "set": {
+        const problem = linkProblem(p.field, op.value);
+        if (problem) throw new PathError(problem);
         next = setAt(doc, p.field, op.value);
         break;
+      }
       case "insert":
         next = insertAt(doc, p.field, op.index, op.value);
         break;

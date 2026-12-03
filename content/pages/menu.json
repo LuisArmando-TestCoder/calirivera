@@ -666,7 +666,8 @@
       {
        "label": "Dejanos tu reseña en Google",
        "href": "https://www.google.com/maps/search/?api=1&query=Taller%20del%20Artista%2C%20Tres%20R%C3%ADos%2C%20Cartago",
-       "kind": "external"
+       "kind": "external",
+       "note": "¿Ya lo probaste?"
       }
      ]
     }

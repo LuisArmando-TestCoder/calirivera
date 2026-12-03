@@ -70,6 +70,50 @@ describe("applyOps", () => {
   });
 });
 
+// Los enlaces se pueden cambiar escribiendo sobre la página: ese camino también tiene que cuidar qué se guarda.
+describe("enlaces editados en el lugar", () => {
+  const withLinks = () =>
+    new Map([
+      [
+        docKey("pages", "videoteca"),
+        {
+          id: "videoteca",
+          title: "Videoteca",
+          sections: [
+            {
+              id: "videos",
+              layout: "auto",
+              blocks: [
+                { type: "video", id: "a", url: "https://www.youtube.com/watch?v=cVzMeR0X4Tk", title: "Uno" },
+                { type: "links", id: "l", items: [{ label: "Reseñas", href: "https://ejemplo.org" }] },
+              ],
+            },
+          ],
+        },
+      ],
+    ]) as DocMap;
+  const set = (path: string, value: unknown) => applyOps(withLinks(), [{ t: "set", path: `pages/videoteca#sections.0.blocks.${path}`, value }], isContentCollection);
+  const blocks = (r: ReturnType<typeof set>) => (r.docs.get(docKey("pages", "videoteca")) as { sections: { blocks: Record<string, unknown>[] }[] }).sections[0].blocks;
+
+  it("acepta el enlace, el título, la nota y la carátula de un video", () => {
+    expect(blocks(set("0.url", "https://vimeo.com/2355017"))[0].url).toBe("https://vimeo.com/2355017");
+    expect(blocks(set("0.note", "2012"))[0].note).toBe("2012");
+    const cover = { src: "/media/taller-del-artista/caratula-640.jpg", alt: "Carátula" };
+    expect(blocks(set("0.cover", cover))[0].cover).toEqual(cover);
+  });
+
+  it("rechaza un enlace de video que no es de un reproductor conocido", () => {
+    expect(() => set("0.url", "https://ejemplo.org/video.mp4")).toThrow(/YouTube, Vimeo o Facebook/);
+    expect(() => set("0.url", "javascript:alert(1)")).toThrow();
+  });
+
+  it("acepta enlaces https y páginas del sitio; rechaza lo demás", () => {
+    expect((blocks(set("1.items.0.href", "/bitacora"))[1].items as { href: string }[])[0].href).toBe("/bitacora");
+    expect(() => set("1.items.0.href", "javascript:alert(1)")).toThrow(/https/);
+    expect(() => set("1.items.0.href", "")).toThrow(/https/);
+  });
+});
+
 describe("validateDoc", () => {
   it("enforces required, max length and cleans blocks", () => {
     const { ok, errors, value } = validateDoc(COLLECTION_DEFS.posts, {

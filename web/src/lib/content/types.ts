@@ -56,7 +56,7 @@ export type BlockType = Block["type"];
  */
 export type ExtraBlock =
   | { type: "links"; id: string; title?: string; items: LinkItem[] }
-  | { type: "video"; id: string; url: string; title?: string; poster?: string }
+  | { type: "video"; id: string; url: string; title?: string; /** dirección de una carátula (si falta, la da la plataforma) */ poster?: string; /** carátula subida desde el editor: manda sobre todas */ cover?: ImageAsset; /** una línea corta: año, autor, ocasión */ note?: string }
   | { type: "audio"; id: string; src: string; title?: string }
   | { type: "timeline"; id: string; items: TimelineItem[] }
   | { type: "menu"; id: string; note?: string; items: MenuItem[] };

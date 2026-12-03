@@ -1,0 +1,6 @@
+@use "../../styles/tokens" as *;
+
+// Lo que la página tenga después de la sala (textos, enlaces): secciones comunes sobre el papel.
+.section { @include wrap; padding-block: var(--space-2xl); scroll-margin-top: var(--header-h); }
+.h2 { @include display(70, 780); font-size: var(--step-3); margin-bottom: var(--space-l); }
+.flow { display: grid; gap: var(--space-l); width: min(100%, 44rem); }

@@ -84,6 +84,20 @@ export function EditableImage({
   );
 }
 
+/**
+ * Un dato que el visitante no ve escrito pero que hay que poder cambiar: la dirección de un enlace o de un video.
+ * Aparece solo con el editor abierto, con su rótulo delante (estilos en globals.scss: `.cms-only`).
+ */
+export function EditableHidden({ path, value, label }: { path: FieldPath; value: string; label: string }) {
+  return (
+    <span className="cms-only" data-cms-label={label}>
+      <span data-cms-path={path} data-cms-kind="text">
+        {value}
+      </span>
+    </span>
+  );
+}
+
 /** Lista de largo indeterminado: la rama 4 agrega el botón "+", reordenar y borrar. */
 export function EditableList({
   path,

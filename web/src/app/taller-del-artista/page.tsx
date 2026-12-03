@@ -5,8 +5,10 @@ import { EditableText } from "@/components/cms/editable";
 import { SectionRenderer } from "@/components/layout-engine/SectionRenderer";
 import { ArtImage } from "@/components/media/ArtImage";
 import { NarrationSlot } from "@/components/narration/NarrationSlot";
+import { VideotecaTeaser } from "@/components/videoteca/VideotecaTeaser";
 import { getPage, getProgram, getSettings } from "@/lib/content/repo";
 import type { AnyBlock } from "@/lib/content/types";
+import { libraryOf } from "@/lib/video/library";
 import s from "./taller.module.scss";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -15,10 +17,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Taller() {
-  const [page, settings, col, inc, jov] = await Promise.all([
-    getPage("taller-del-artista"), getSettings(), getProgram("colaboracion"), getProgram("incubadora"), getProgram("jovenes-talentos"),
+  const [page, settings, col, inc, jov, videoteca] = await Promise.all([
+    getPage("taller-del-artista"), getSettings(), getProgram("colaboracion"), getProgram("incubadora"), getProgram("jovenes-talentos"), getPage("videoteca"),
   ]);
   if (!page) notFound();
+  const library = videoteca && libraryOf(videoteca);
   const visita = page.sections.find((x) => x.id === "visita");
   const menu = (visita?.blocks as AnyBlock[] | undefined)?.flatMap((b) => (b.type === "links" ? b.items : [])).find((x) => x.kind === "pdf");
   const programs = [
@@ -47,10 +50,16 @@ export default async function Taller() {
       {/* Ficha de visita fija a la izquierda; la historia corre a la derecha */}
       <div className={s.layout}>
         <aside className={s.card} aria-label="Visitar el Taller">
-          {settings.address && <address className={s.addr}>{settings.address}</address>}
+          {/* la dirección y el horario viven en los ajustes del sitio: se corrigen acá mismo, con el editor abierto */}
+          {settings.address && <EditableText path="settings/site#address" value={settings.address} as="address" className={s.addr} />}
           {settings.hours && (
             <dl className={s.hours}>
-              {settings.hours.map((h) => (<div key={h.days}><dt>{h.days}</dt><dd>{h.time}</dd></div>))}
+              {settings.hours.map((h, i) => (
+                <div key={h.days}>
+                  <EditableText path={`settings/site#hours.${i}.days`} value={h.days} as="dt" />
+                  <EditableText path={`settings/site#hours.${i}.time`} value={h.time} as="dd" />
+                </div>
+              ))}
             </dl>
           )}
           <div className={s.actions}>
@@ -67,6 +76,8 @@ export default async function Taller() {
           )}
         </div>
       </div>
+
+      {videoteca && library && <VideotecaTeaser title={videoteca.title} lead={videoteca.description} library={library} />}
 
       <section className={s.programs} aria-labelledby="taller-programas">
         <h2 id="taller-programas" className={s.h2}>Lo que se hace aquí</h2>

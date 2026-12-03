@@ -23,6 +23,8 @@ export function FireChapter({ section, base }: { section: Section; base: string 
   const indexed = section.blocks.map((block, index) => ({ block, index }));
   const paragraphs = indexed.flatMap(({ block, index }) => (block.type === "paragraph" ? [{ block, index }] : []));
   const photos = indexed.flatMap(({ block, index }) => (block.type === "image" ? [{ block, index }] : []));
+  const heading = indexed.flatMap(({ block, index }) => (block.type === "heading" ? [{ block, index }] : [])).at(0);
+  const title = heading?.block.text ?? "De las cenizas";
   const [opening, ...following] = paragraphs;
   const paragraph = ({ block, index }: (typeof paragraphs)[number]) => (
     <EditableText path={`${blocksBase}.${index}.text`} value={block.text} as="p" multiline className={s.p} />
@@ -34,7 +36,7 @@ export function FireChapter({ section, base }: { section: Section; base: string 
       className={s.chapter}
       id={section.id}
       data-beats
-      aria-labelledby="cenizas-title"
+      aria-label={title}
       style={{ "--beats": Math.max(1, paragraphs.length) } as React.CSSProperties}
     >
       <NarrationSlot beat="08" />
@@ -63,7 +65,7 @@ export function FireChapter({ section, base }: { section: Section; base: string 
       <div className={s.text}>
         <span className={s.alone} data-beat aria-hidden />
         <div className={s.beat} data-beat>
-          <h2 id="cenizas-title" className={s.title}>De las cenizas</h2>
+          {heading ? <EditableText path={`${blocksBase}.${heading.index}.text`} value={title} as="h2" className={s.title} /> : <h2 className={s.title}>{title}</h2>}
           {opening && paragraph(opening)}
         </div>
         {following.map((item) => (

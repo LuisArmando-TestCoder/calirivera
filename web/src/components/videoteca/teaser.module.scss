@@ -1,0 +1,52 @@
+@use "../../styles/tokens" as *;
+
+// El adelanto de la Videoteca en la página del Taller: una franja oscura, como la sala a la que lleva.
+.teaser {
+  @include tone(ink);
+  background: var(--c-bg);
+  color: var(--c-fg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-l);
+  padding: var(--space-2xl) var(--gutter);
+  @include above($bp-m) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: end; gap: var(--space-xl); }
+}
+.text { display: grid; gap: var(--space-s); justify-items: start; }
+.title { @include display(60, 820); font-size: var(--step-4); line-height: 0.9; }
+.lead { @include text; font-size: var(--step-0); line-height: 1.4; color: var(--c-muted); max-width: 40ch; }
+.door {
+  @include label;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: 0.5rem 1.3rem;
+  border-radius: 999px;
+  background: var(--c-ocre);
+  color: var(--c-tinta);
+  text-decoration: none;
+  transition: background-color 0.3s var(--ease-out);
+  &:hover, &:focus-visible { background: var(--c-hilo); }
+}
+.doorCount { opacity: 0.7; }
+.peek { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+.card {
+  display: grid;
+  gap: var(--space-2xs);
+  color: inherit;
+  text-decoration: none;
+  img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: scale 0.6s var(--ease-out); }
+  &:hover img, &:focus-visible img { scale: 1.04; }
+  &:hover .cardTitle, &:focus-visible .cardTitle { color: var(--c-ocre); }
+}
+.cardTitle {
+  @include label;
+  font-size: var(--step--2);
+  color: var(--c-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  transition: color 0.3s var(--ease-out);
+}

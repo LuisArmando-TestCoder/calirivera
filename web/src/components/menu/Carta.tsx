@@ -1,6 +1,5 @@
-import { EditableText } from "@/components/cms/editable";
-import type { LinkItem } from "@/lib/content/types";
-import type { Category } from "@/lib/menu/carta";
+import { EditableHidden, EditableText } from "@/components/cms/editable";
+import type { Category, PlacedLink } from "@/lib/menu/carta";
 import { CartaWheel } from "./CartaWheel";
 import s from "./carta.module.scss";
 
@@ -20,7 +19,7 @@ export function Carta({ title, lead, titlePath, leadPath, categories, reviews, a
   titlePath: string;
   leadPath: string;
   categories: Category[];
-  reviews?: LinkItem;
+  reviews?: PlacedLink;
   /** ancla de lo que sigue después de la carta */
   after?: string;
 }) {
@@ -64,10 +63,11 @@ export function Carta({ title, lead, titlePath, leadPath, categories, reviews, a
               </ul>
               {reviews && (
                 <p className={s.review} data-stop>
-                  <span>¿Ya lo probaste?</span>
+                  {reviews.note && <EditableText path={`${reviews.path}.note`} value={reviews.note} />}
                   <a href={reviews.href} target="_blank" rel="noopener">
-                    {reviews.label} <span aria-hidden>↗</span>
+                    <EditableText path={`${reviews.path}.label`} value={reviews.label} /> <span aria-hidden>↗</span>
                   </a>
+                  <EditableHidden path={`${reviews.path}.href`} value={reviews.href} label="Enlace de las reseñas" />
                 </p>
               )}
             </section>

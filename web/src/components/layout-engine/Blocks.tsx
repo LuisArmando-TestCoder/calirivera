@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EditableList, EditableText } from "@/components/cms/editable";
+import { EditableHidden, EditableList, EditableText } from "@/components/cms/editable";
 import { ArtImage } from "@/components/media/ArtImage";
 import type { AnyBlock as Block, ImageAsset, LinkItem, MenuItem, TimelineItem } from "@/lib/content/types";
 import { LiteVideo } from "./LiteVideo";
@@ -73,7 +73,7 @@ export function BlockView({ block, base, index, sizes, reveal = true, marks = fa
     case "links":
       return <Links items={block.items} title={block.title} path={p} />;
     case "video":
-      return <LiteVideo url={block.url} title={block.title} poster={block.poster} />;
+      return <LiteVideo url={block.url} title={block.title} poster={block.poster} path={p} />;
     case "audio":
       return (
         <figure className={s.audio}>
@@ -100,10 +100,12 @@ export function Links({ items, title, path }: { items: LinkItem[]; title?: strin
       <EditableList path={`${path}.items`} itemType="link" className={s.linkList}>
         {items.map((it, i) => {
           const ext = it.kind !== "internal" && it.kind !== "pdf" && !/\.pdf($|[?#])/i.test(it.href);
+          const item = `${path}.items.${i}`;
           const inner = (
             <>
-              <span className={s.linkLabel}>{it.label}</span>
-              {it.note && <span className={s.linkNote}>{it.note}</span>}
+              <EditableText path={`${item}.label`} value={it.label} className={s.linkLabel} />
+              {it.note && <EditableText path={`${item}.note`} value={it.note} className={s.linkNote} />}
+              <EditableHidden path={`${item}.href`} value={it.href} label="Enlace" />
             </>
           );
           return it.kind === "internal" ? (

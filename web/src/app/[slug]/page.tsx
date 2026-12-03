@@ -10,7 +10,7 @@ import s from "./pagina.module.scss";
 
 const EMPTY = "__vacio";
 // páginas que ya tienen su propia ruta diseñada (o que son piezas de otra): no se sirven acá
-const OWN = new Set<string>([...ROUTES.map((r) => r.href.slice(1)), "inicio", "home", "puntos-de-vista", "menu"]);
+const OWN = new Set<string>([...ROUTES.map((r) => r.href.slice(1)), "inicio", "home", "puntos-de-vista", "menu", "videoteca"]);
 
 export async function generateStaticParams() {
   const slugs = (await listPages()).map((p) => p.slug).filter((x) => !OWN.has(x));
