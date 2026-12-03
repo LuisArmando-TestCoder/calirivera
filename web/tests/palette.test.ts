@@ -45,6 +45,32 @@ function stylesheets(dir: string): string[] {
   });
 }
 
+/** Un color con cierta opacidad sobre otro, en luminancia (suficiente para capas casi transparentes). */
+const over = (top: number, alpha: number, bottom: number) => top * alpha + bottom * (1 - alpha);
+const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+
+// La tela de oro (mixin gold-cloth) reemplaza al oro liso: su punto más oscuro tiene que leerse igual de bien.
+describe("tela de oro", () => {
+  const lifts = tokens.match(/\$cloth-lift: \(([^)]+)\)/)?.[1].split(",").map(Number) ?? [];
+  const thread = Number(tokens.match(/\$cloth-thread: ([\d.]+)/)?.[1]);
+  const [l, c, h] = token("ocre");
+  // el peor caso: la parada menos clara del paño, bajo dos hilos oscuros cruzados y sin nada de brillo
+  const darkest = over(luminance(token("tinta")), thread, over(luminance(token("tinta")), thread, luminance([l + Math.min(...lifts), c, h])));
+
+  it("el paño nunca es más oscuro que el oro de la paleta", () => {
+    expect(lifts.length).toBe(3);
+    expect(Math.min(...lifts)).toBeGreaterThan(0);
+    expect(darkest).toBeGreaterThanOrEqual(luminance(token("ocre")));
+  });
+
+  it("el texto y el texto secundario se leen sobre el punto más oscuro (WCAG AA)", () => {
+    const muted = tokens.match(/\$name == clay \{[^}]*--c-muted: oklch\(([\d.]+)% ([\d.]+) ([\d.]+)\)/);
+    expect(muted).not.toBeNull();
+    expect(ratio(luminance(token("tinta")), darkest)).toBeGreaterThanOrEqual(4.5);
+    expect(ratio(luminance([Number(muted![1]) / 100, Number(muted![2]), Number(muted![3])]), darkest)).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
 describe("paleta: oro y blanco", () => {
   it.each([
     ["tinta", "papel"], // texto

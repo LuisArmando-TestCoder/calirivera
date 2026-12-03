@@ -49,7 +49,7 @@ export default async function Taller() {
 
       {/* Ficha de visita fija a la izquierda; la historia corre a la derecha */}
       <div className={s.layout}>
-        <aside className={s.card} aria-label="Visitar el Taller">
+        <aside className={s.card} aria-label="Visitar el Taller" data-cloth="gold">
           {/* la dirección y el horario viven en los ajustes del sitio: se corrigen acá mismo, con el editor abierto */}
           {settings.address && <EditableText path="settings/site#address" value={settings.address} as="address" className={s.addr} />}
           {settings.hours && (

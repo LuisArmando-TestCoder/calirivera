@@ -11,6 +11,7 @@ import { PdfReaderRoot } from "@/components/pdf/PdfReaderRoot";
 import { SignatureMoments } from "@/components/brand/SignatureMoments";
 import { HeadingFit } from "@/components/fx/HeadingFit";
 import { TitlePlay } from "@/components/fx/TitlePlay";
+import { ClothLight } from "@/components/motion/ClothLight";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteGraph } from "@/lib/seo";
 import { Ambient } from "@/components/sound/Ambient";
@@ -62,6 +63,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <Ambient />
           <HeadingFit />
           <TitlePlay />
+          <ClothLight />
           <SignatureMoments />
         </Suspense>
         <VersionSync version={s.contentVersion} />

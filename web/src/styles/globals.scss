@@ -25,6 +25,19 @@ body {
 
 ::selection { background: var(--c-ocre); color: var(--c-tinta); }
 
+// ---------- telas de oro ----------
+// La luz se registra como porcentaje para que pueda deslizarse con una transición (llega detrás del puntero).
+@property --light-x { syntax: "<percentage>"; inherits: false; initial-value: 62%; }
+@property --light-y { syntax: "<percentage>"; inherits: false; initial-value: 28%; }
+// `html` delante: gana a los fondos lisos que cada componente trae en su hoja.
+html [data-cloth="gold"] {
+  @include gold-cloth;
+  @include motion { transition: --light-x 0.9s var(--ease-out), --light-y 0.9s var(--ease-out); }
+  // Con ratón, la luz (la primera capa) se ancla a la ventana: cae justo donde está el puntero aunque la tela
+  // sea una página entera. En pantallas táctiles no hay puntero que seguir y la luz queda fija en la tela.
+  @media (hover: hover) and (pointer: fine) { background-attachment: fixed, scroll, scroll, scroll, scroll; }
+}
+
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
 

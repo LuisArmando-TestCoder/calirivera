@@ -1,4 +1,5 @@
 import { EditableText } from "@/components/cms/editable";
+import { clothFor } from "@/lib/motion/cloth";
 import { ArtImage } from "@/components/media/ArtImage";
 import type { AnyBlock as Block, Section } from "@/lib/content/types";
 import { BlockView } from "./Blocks";
@@ -16,6 +17,7 @@ export function SectionRenderer({ section, base, index = 0 }: { section: Section
   const marks = !!section.marks;
   const blocksBase = `${base}.blocks`;
   const tone = section.tone ? s[`tone-${section.tone}`] : "";
+  const cloth = clothFor(section.tone);
   const all = section.blocks as Block[];
   const withIdx = all.map((block, i) => ({ block, i }));
   const render = (list: { block: Block; i: number }[], sizes?: string) =>
@@ -28,7 +30,7 @@ export function SectionRenderer({ section, base, index = 0 }: { section: Section
   switch (layout) {
     case "chronicle":
       return (
-        <section className={`${s.section} ${tone}`} id={section.id}>
+        <section className={`${s.section} ${tone}`} id={section.id} data-cloth={cloth}>
           <div className={s.wrap}>
             {title}
             <Chronicle items={withIdx} base={blocksBase} />
@@ -37,7 +39,7 @@ export function SectionRenderer({ section, base, index = 0 }: { section: Section
       );
     case "kinetic-statement": {
       return (
-        <section className={`${s.section} ${s.kinetic} ${tone}`} id={section.id}>
+        <section className={`${s.section} ${s.kinetic} ${tone}`} id={section.id} data-cloth={cloth}>
           <div className={s.wrap}>
             {title}
             {withIdx.map(({ block, i }) =>
@@ -55,7 +57,7 @@ export function SectionRenderer({ section, base, index = 0 }: { section: Section
     }
     case "poem-center":
       return (
-        <section className={`${s.section} ${s.poemCenter} ${tone}`} id={section.id}>
+        <section className={`${s.section} ${s.poemCenter} ${tone}`} id={section.id} data-cloth={cloth}>
           <div className={s.narrow}>{title}{render(withIdx)}</div>
         </section>
       );
@@ -63,7 +65,7 @@ export function SectionRenderer({ section, base, index = 0 }: { section: Section
       const imgIdx = withIdx.find((x) => x.block.type === "image");
       const rest = withIdx.filter((x) => x !== imgIdx);
       return (
-        <section className={`${s.section} ${s.fullbleed} ${tone}`} id={section.id}>
+        <section className={`${s.section} ${s.fullbleed} ${tone}`} id={section.id} data-cloth={cloth}>
           {imgIdx && imgIdx.block.type === "image" && (
             <div className={s.bleedMedia}>
               <div className={s.bleedInner} data-parallax="0.12">
@@ -80,7 +82,7 @@ export function SectionRenderer({ section, base, index = 0 }: { section: Section
       const text = withIdx.filter((x) => !media.includes(x));
       const flip = index % 2 === 1;
       return (
-        <section className={`${s.section} ${s.split} ${flip ? s.flip : ""} ${tone}`} id={section.id}>
+        <section className={`${s.section} ${s.split} ${flip ? s.flip : ""} ${tone}`} id={section.id} data-cloth={cloth}>
           <div className={s.splitMedia}>
             <div className={s.sticky}>{render(media, "(min-width: 60em) 42vw, 100vw")}</div>
           </div>
@@ -101,7 +103,7 @@ export function SectionRenderer({ section, base, index = 0 }: { section: Section
           : [<div key={i} className={`${s.trackCell} ${block.type === "video" ? s.trackWide : ""}`}><BlockView marks={marks} block={block} base={blocksBase} index={i} /></div>],
       );
       return (
-        <section className={`${s.section} ${s.trackSection} ${tone}`} id={section.id} data-pin-track>
+        <section className={`${s.section} ${s.trackSection} ${tone}`} id={section.id} data-cloth={cloth} data-pin-track>
           <div data-pin-frame>
             <div className={s.trackHead}>{title}{render(head)}</div>
             <div className={s.trackViewport}>
@@ -115,7 +117,7 @@ export function SectionRenderer({ section, base, index = 0 }: { section: Section
       const gal = withIdx.filter((x) => x.block.type === "gallery");
       const rest = withIdx.filter((x) => !gal.includes(x));
       return (
-        <section className={`${s.section} ${s.masonry} ${tone}`} id={section.id}>
+        <section className={`${s.section} ${s.masonry} ${tone}`} id={section.id} data-cloth={cloth}>
           <div className={s.wrap}>
             <div className={s.masonryHead}>{title}{render(rest)}</div>
             {render(gal)}
@@ -127,7 +129,7 @@ export function SectionRenderer({ section, base, index = 0 }: { section: Section
     default: {
       const long = textLength(all) > 900;
       return (
-        <section className={`${s.section} ${s.editorial} ${long ? s.long : ""} ${tone}`} id={section.id}>
+        <section className={`${s.section} ${s.editorial} ${long ? s.long : ""} ${tone}`} id={section.id} data-cloth={cloth}>
           <div className={s.wrap}>
             {heading && <div className={s.editorialHead}>{title}<BlockView marks={marks} block={heading.block} base={blocksBase} index={heading.i} /></div>}
             {!heading && title && <div className={s.editorialHead}>{title}</div>}

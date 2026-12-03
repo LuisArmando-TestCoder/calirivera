@@ -106,6 +106,29 @@
   @if $name == clay { --c-bg: var(--c-ocre); --c-fg: var(--c-tinta); --c-muted: oklch(32% 0.04 65); --c-accent: var(--c-tinta); --c-linea: oklch(from var(--c-tinta) l c h / 0.25); }
 }
 
+// Tela de oro: donde había oro liso ahora hay un paño tejido. De arriba hacia abajo:
+//  · la luz: un brillo redondo cuyo centro (--light-x, --light-y) sigue al puntero (ClothLight);
+//  · la trama: urdimbre, trama y la diagonal de la sarga, en hilos de 1 px;
+//  · el paño: un degradado de oro claro a oro añejo.
+// Para que el texto se siga leyendo, ningún punto del paño es más oscuro que el oro de la paleta (--c-ocre):
+// todos los degradados aclaran, y los hilos oscuros son casi transparentes. Lo comprueba tests/palette.test.ts.
+$cloth-lift: (0.075, 0.04, 0.025); // cuánto más claro que --c-ocre es cada parada del paño
+$cloth-thread: 0.05;               // opacidad de los hilos oscuros
+@mixin gold-cloth {
+  background-color: var(--c-ocre);
+  background-image:
+    radial-gradient(ellipse 58% 78% at var(--light-x) var(--light-y), oklch(95% 0.06 95 / 0.62), oklch(90% 0.085 92 / 0.24) 46%, transparent 74%),
+    repeating-linear-gradient(90deg, oklch(from var(--c-tinta) l c h / #{$cloth-thread}) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, oklch(100% 0 0 / 0.07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(135deg, oklch(from var(--c-tinta) l c h / #{$cloth-thread}) 0 1px, transparent 1px 7px),
+    linear-gradient(
+      155deg,
+      oklch(from var(--c-ocre) calc(l + #{nth($cloth-lift, 1)}) c h),
+      oklch(from var(--c-ocre) calc(l + #{nth($cloth-lift, 2)}) c h) 52%,
+      oklch(from var(--c-ocre) calc(l + #{nth($cloth-lift, 3)}) c h)
+    );
+}
+
 $bp-s: 40em;
 $bp-m: 60em;
 $bp-l: 84em;

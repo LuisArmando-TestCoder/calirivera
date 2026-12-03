@@ -5,6 +5,7 @@ import { NarrationSlot } from "@/components/narration/NarrationSlot";
 import { SearchableList } from "@/components/list/SearchableList";
 import { ArtImage } from "@/components/media/ArtImage";
 import type { Person, Post, Program } from "@/lib/content/types";
+import { clothFor } from "@/lib/motion/cloth";
 import { formatMonth } from "@/lib/format";
 import s from "./ProgramPage.module.scss";
 import { RevealLines } from "@/components/motion/RevealLines";
@@ -15,12 +16,14 @@ import { RevealLines } from "@/components/motion/RevealLines";
  *  - incubadora: papel; centrada como una página de libro, con poemas
  *  - jóvenes talentos: vino; ritmo de cartel
  */
+const TONE = { colaboracion: "clay", incubadora: "paper", jovenes: "wine" } as const; // los mismos de ProgramPage.module.scss
+
 export function ProgramPage({ program, people, posts, beat, variant }: {
   program: Program; people: Person[]; posts: Post[]; beat: string; variant: "colaboracion" | "incubadora" | "jovenes";
 }) {
   const path = `programs/${program.id}`;
   return (
-    <article className={`${s.page} ${s[variant]}`}>
+    <article className={`${s.page} ${s[variant]}`} data-cloth={clothFor(TONE[variant])}>
       <NarrationSlot beat={beat} />
       <header className={s.hero}>
         {program.schedule && <p className={s.day}>{program.schedule}</p>}
