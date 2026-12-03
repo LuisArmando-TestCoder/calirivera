@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { lightAt } from "@/lib/motion/cloth";
 
 /**
- * Mueve la luz de las telas de oro ([data-cloth="gold"], ver el mixin gold-cloth) con el puntero.
+ * Mueve la luz de las telas ([data-cloth], ver los mixins gold-cloth e ink-cloth) con el puntero.
  * Solo con ratón o trackpad: en pantallas táctiles la luz queda quieta en su lugar. No mide nada ni escucha el
  * scroll: un cuadro por movimiento, y solo toca las telas que haya en la página.
  */
@@ -15,7 +15,7 @@ export function ClothLight() {
     const paint = () => {
       frame = 0;
       const light = lightAt(pointer.x, pointer.y, innerWidth, innerHeight);
-      for (const cloth of document.querySelectorAll<HTMLElement>('[data-cloth="gold"]')) {
+      for (const cloth of document.querySelectorAll<HTMLElement>("[data-cloth]")) {
         cloth.style.setProperty("--light-x", light.x);
         cloth.style.setProperty("--light-y", light.y);
       }

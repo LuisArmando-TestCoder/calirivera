@@ -129,6 +129,21 @@ $cloth-thread: 0.05;               // opacidad de los hilos oscuros
     );
 }
 
+// Tela café: los fondos oscuros son algodón con bordados, y entre el café se deja ver el oro. El relieve sale de
+// mapas de normales de telas reales, horneados por tools/cloth-textures.py en un mosaico opaco y liviano.
+// Cada trama, con el ancho al que se repite:
+$weaves: (floral: 21rem, quatrefoil: 19rem, poplin: 20rem, waffle: 18rem);
+@mixin weave($name) {
+  --weave: url("/textures/cloth-#{$name}.webp");
+  --weave-size: #{map-get($weaves, $name)};
+}
+@mixin ink-cloth($name: poplin) {
+  @include weave($name);
+  background-color: var(--c-tinta);
+  background-image: var(--weave);
+  background-size: var(--weave-size) auto;
+}
+
 $bp-s: 40em;
 $bp-m: 60em;
 $bp-l: 84em;

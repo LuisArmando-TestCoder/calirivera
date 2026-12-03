@@ -14,7 +14,7 @@ export function VideotecaTeaser({ title, lead, library }: { title: string; lead?
   const withPoster = library.entries.flatMap(({ video }) => (video?.thumb ? [video] : [])).slice(0, PEEK);
   const total = library.videos.length;
   return (
-    <section className={s.teaser} aria-label="Videoteca">
+    <section className={s.teaser} aria-label="Videoteca" data-cloth="ink" data-weave="floral">
       <div className={s.text}>
         <EditableText path="pages/videoteca#title" value={title} as="h2" className={s.title} />
         {lead && <EditableText path="pages/videoteca#description" value={lead} as="p" multiline className={s.lead} />}

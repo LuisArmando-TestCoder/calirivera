@@ -18,3 +18,6 @@ netlify.env
 /legacy/cdx/
 /legacy/catalogos/
 /legacy/memoria/
+
+# mapas de normales que baja tools/cloth-textures.py
+tools/.cache/

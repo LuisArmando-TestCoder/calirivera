@@ -138,7 +138,7 @@ export function CartaWheel({ className, children }: { className?: string; childr
   }, []);
 
   return (
-    <div ref={stage} className={className}>
+    <div ref={stage} className={className} data-cloth="ink" data-weave="quatrefoil">
       {children}
     </div>
   );

@@ -71,6 +71,27 @@ describe("tela de oro", () => {
   });
 });
 
+// La tela café (mixin ink-cloth) deja ver el oro entre los hilos. El oro aclara el fondo, y sobre ese fondo hay
+// texto claro y texto de oro: lo que se vigila es cuánto oro hay junto, en una ventana del tamaño de un trazo
+// de letra (lo mide tools/cloth-textures.py al hornear cada trama y lo anota en el manifiesto).
+describe("tela café", () => {
+  const manifest = JSON.parse(readFileSync(join(SRC, "lib", "motion", "cloth-textures.json"), "utf8")) as {
+    weaves: Record<string, { goldLocal: number; goldPeak: number; bytes: number }>;
+  };
+  const mutedOnInk = tokens.match(/\$name == ink \{[^}]*--c-muted: oklch\(([\d.]+)% ([\d.]+) ([\d.]+)\)/);
+
+  it.each(Object.entries(manifest.weaves))("%s: el texto claro, el secundario y el de oro se leen donde más oro hay (WCAG AA)", (_, weave) => {
+    const brightest = over(luminance(token("ocre")), weave.goldLocal, luminance(token("tinta")));
+    expect(mutedOnInk).not.toBeNull();
+    const muted: Oklch = [Number(mutedOnInk![1]) / 100, Number(mutedOnInk![2]), Number(mutedOnInk![3])];
+    for (const text of [luminance(token("hilo")), luminance(muted), luminance(token("ocre"))]) expect(ratio(text, brightest)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(Object.entries(manifest.weaves))("%s: el mosaico es liviano", (_, weave) => {
+    expect(weave.bytes).toBeLessThan(60_000);
+  });
+});
+
 describe("paleta: oro y blanco", () => {
   it.each([
     ["tinta", "papel"], // texto

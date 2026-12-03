@@ -15,5 +15,13 @@ export const lightAt = (pointerX: number, pointerY: number, viewportWidth: numbe
   y: percent(pointerY, viewportHeight),
 });
 
-/** Qué tela lleva una superficie según su tono: el oro (tono «clay» de las secciones, «ocre» de los estandartes). */
-export const clothFor = (tone?: string): "gold" | undefined => (tone === "clay" || tone === "ocre" ? "gold" : undefined);
+/** gold: paño de oro · ink: algodón café con bordados que dejan ver el oro. */
+export type Cloth = "gold" | "ink";
+
+/** Las tramas de la tela café. Cada una sale de una tela real (ver tools/cloth-textures.py). */
+export type Weave = "floral" | "quatrefoil" | "poplin" | "waffle";
+
+const CLOTH_BY_TONE: Record<string, Cloth> = { clay: "gold", ocre: "gold", ink: "ink", tinta: "ink" };
+
+/** Qué tela lleva una superficie según su tono (los nombres de las secciones y los de los estandartes). */
+export const clothFor = (tone?: string): Cloth | undefined => (tone ? CLOTH_BY_TONE[tone] : undefined);

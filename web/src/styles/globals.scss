@@ -25,7 +25,7 @@ body {
 
 ::selection { background: var(--c-ocre); color: var(--c-tinta); }
 
-// ---------- telas de oro ----------
+// ---------- telas ----------
 // La luz se registra como porcentaje para que pueda deslizarse con una transición (llega detrás del puntero).
 @property --light-x { syntax: "<percentage>"; inherits: false; initial-value: 62%; }
 @property --light-y { syntax: "<percentage>"; inherits: false; initial-value: 28%; }
@@ -36,6 +36,23 @@ html [data-cloth="gold"] {
   // Con ratón, la luz (la primera capa) se ancla a la ventana: cae justo donde está el puntero aunque la tela
   // sea una página entera. En pantallas táctiles no hay puntero que seguir y la luz queda fija en la tela.
   @media (hover: hover) and (pointer: fine) { background-attachment: fixed, scroll, scroll, scroll, scroll; }
+}
+
+// La tela café. La trama se elige con data-weave; sin él, algodón liso.
+html [data-cloth="ink"] {
+  @include ink-cloth;
+  @each $name, $size in $weaves {
+    &[data-weave="#{$name}"] { @include weave($name); }
+  }
+  // Con ratón hay una luz: donde está el puntero la tela se ve entera, con todo su oro; lejos, el café la apaga.
+  @media (hover: hover) and (pointer: fine) {
+    background-image:
+      radial-gradient(ellipse 50% 70% at var(--light-x) var(--light-y), transparent 18%, oklch(from var(--c-tinta) l c h / 0.4) 62%, oklch(from var(--c-tinta) l c h / 0.6)),
+      var(--weave);
+    background-size: auto, var(--weave-size) auto;
+    background-attachment: fixed, scroll;
+    @include motion { transition: --light-x 0.9s var(--ease-out), --light-y 0.9s var(--ease-out); }
+  }
 }
 
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
