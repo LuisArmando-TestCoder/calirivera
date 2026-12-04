@@ -74,7 +74,7 @@ export default async function Trayectoria() {
           </div>
         </section>
       )}
-      <Link href="/puntos-de-vista" className={s.pv} data-cloth="ink" data-weave="poplin">
+      <Link href="/puntos-de-vista" className={s.pv} data-cloth="ink">
         <span className={s.pvKicker}>Crítica y prensa, 1995–2011</span>
         <span className={s.pvTitle}>Puntos de vista</span>
         <span className={s.pvGo} aria-hidden>→</span>

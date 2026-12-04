@@ -94,7 +94,7 @@ export default async function Home() {
       </section>
 
       {taller && (
-        <section className={s.taller} aria-labelledby="home-taller" data-cloth="ink" data-weave="poplin">
+        <section className={s.taller} aria-labelledby="home-taller" data-cloth="ink">
           <NarrationSlot beat="19" />
           <div className={s.tallerMedia}>
             {taller.hero?.image && (

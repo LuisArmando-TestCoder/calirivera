@@ -83,7 +83,7 @@ export async function MemoriaTeaser() {
       );
     });
   return (
-    <section className={s.teaser} aria-labelledby="home-memoria" id="memoria" data-cloth="ink" data-weave="waffle">
+    <section className={s.teaser} aria-labelledby="home-memoria" id="memoria" data-cloth="ink">
       <div className={s.head}>
         <p className={s.kicker}>Archivo visual · {first}–{last}</p>
         <h2 id="home-memoria" className={s.h2}>

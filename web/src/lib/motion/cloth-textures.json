@@ -3,24 +3,6 @@
  "localBudget": 0.075,
  "window": 13,
  "weaves": {
-  "floral": {
-   "file": "/textures/cloth-floral.webp",
-   "width": 512,
-   "height": 776,
-   "bytes": 30690,
-   "source": "https://polyhaven.com/a/floral_jacquard",
-   "goldPeak": 0.3928,
-   "goldLocal": 0.075
-  },
-  "quatrefoil": {
-   "file": "/textures/cloth-quatrefoil.webp",
-   "width": 512,
-   "height": 518,
-   "bytes": 32728,
-   "source": "https://polyhaven.com/a/quatrefoil_jacquard_fabric",
-   "goldPeak": 0.531,
-   "goldLocal": 0.075
-  },
   "poplin": {
    "file": "/textures/cloth-poplin.webp",
    "width": 512,
@@ -28,15 +10,6 @@
    "bytes": 39362,
    "source": "https://polyhaven.com/a/stretch_poplin",
    "goldPeak": 0.4154,
-   "goldLocal": 0.075
-  },
-  "waffle": {
-   "file": "/textures/cloth-waffle.webp",
-   "width": 512,
-   "height": 505,
-   "bytes": 33180,
-   "source": "https://polyhaven.com/a/waffle_pique_cotton",
-   "goldPeak": 0.4671,
    "goldLocal": 0.075
   }
  }

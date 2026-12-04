@@ -16,7 +16,7 @@ import s from "./videoteca.module.scss";
 export function Videoteca({ title, lead, titlePath, leadPath, library }: { title: string; lead?: string; titlePath: string; leadPath: string; library: Library }) {
   const total = library.videos.length;
   return (
-    <div className={s.room} data-cloth="ink" data-weave="floral">
+    <div className={s.room} data-cloth="ink">
       <header className={s.head}>
         <p className={s.kicker}>
           Taller del Artista · {total} {total === 1 ? "video" : "videos"}

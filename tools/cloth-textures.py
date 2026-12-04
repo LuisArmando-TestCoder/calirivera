@@ -28,12 +28,10 @@ MANIFEST = ROOT / "web/src/lib/motion/cloth-textures.json"
 SOURCE = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/{id}/{id}_nor_gl_1k.jpg"
 PAGE = "https://polyhaven.com/a/{id}"
 
-# nombre de la trama en el sitio → textura de Poly Haven
+# nombre de la trama en el sitio → textura de Poly Haven.
+# Quedó una sola: se probaron también dos jacquard bordados y un piqué, y la que gustó fue la popelina.
 WEAVES = {
-    "floral": "floral_jacquard",  # bordado de flores
-    "quatrefoil": "quatrefoil_jacquard_fabric",  # bordado de cuatro hojas
     "poplin": "stretch_poplin",  # algodón de trama apretada
-    "waffle": "waffle_pique_cotton",  # algodón en piqué
 }
 
 TILE_WIDTH = 512

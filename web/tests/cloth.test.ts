@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { clothFor, inView, lightIn } from "../src/lib/motion/cloth";
@@ -32,7 +32,7 @@ describe("la tela café solo se ve con la luz", () => {
 
   it("el café que tapa la trama es opaco con la luz apagada y termina opaco lejos de ella", () => {
     expect(inkCloth).toContain("calc(1 - var(--light-on))");
-    expect(inkCloth).toMatch(/var\(--c-tinta\)\s*\),\s*var\(--weave\)/);
+    expect(inkCloth).toMatch(/var\(--c-tinta\)\s*\),\s*url\("\/textures\/cloth-/);
   });
 });
 
@@ -63,10 +63,16 @@ describe("qué superficies llevan tela", () => {
     expect(readFileSync(path.resolve(__dirname, "../src", file), "utf8")).toContain("data-cloth=");
   });
 
-  it("cada trama que se pide existe: tiene su mosaico y su tamaño", () => {
+  it("la trama que usa el sitio es la que se horneó, y su mosaico existe", () => {
     const tokens = readFileSync(path.resolve(__dirname, "../src/styles/_tokens.scss"), "utf8");
-    const sized = [...(tokens.match(/\$weaves: \(([^)]+)\)/)?.[1] ?? "").matchAll(/(\w+):/g)].map((found) => found[1]).sort();
-    expect(sized).toEqual(Object.keys(textures.weaves).sort());
+    const used = tokens.match(/\$weave: "(\w+)";/)?.[1];
+    expect(Object.keys(textures.weaves)).toEqual([used]);
     for (const { file } of Object.values(textures.weaves)) expect(existsSync(path.resolve(__dirname, "../public", `.${file}`))).toBe(true);
+  });
+
+  it("nadie elige otra trama: todas las superficies café llevan la misma tela", () => {
+    const sources = readdirSync(path.resolve(__dirname, "../src"), { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".tsx"));
+    const choosing = sources.filter((file) => readFileSync(path.resolve(__dirname, "../src", file), "utf8").includes("data-weave"));
+    expect(choosing).toEqual([]);
   });
 });

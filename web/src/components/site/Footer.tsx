@@ -18,7 +18,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
   const wa = settings.whatsapp?.replace(/\D/g, "");
   let n = 0;
   return (
-    <footer data-site-chrome className={s.footer} data-cloth="ink" data-weave="poplin">
+    <footer data-site-chrome className={s.footer} data-cloth="ink">
       <section className={s.invite} aria-labelledby="pie-contacto">
         <h2 id="pie-contacto" className={s.kicker}>
           Hablemos

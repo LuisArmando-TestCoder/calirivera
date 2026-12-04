@@ -16,7 +16,7 @@ export function CollectionBanner({ c, index, priority = false }: { c: Collection
   const tone = tones[index % tones.length];
   return (
     <Link href={`/colecciones/${c.slug}`} className={`${s.banner} ${s[tone]}`} style={{ "--drop": (index % 3) } as React.CSSProperties}>
-      <span className={s.cloth} data-cloth={clothFor(tone)} data-weave="floral">
+      <span className={s.cloth} data-cloth={clothFor(tone)}>
         {c.cover && (
           <span className={s.media} style={{ "--ratio": ratioOf(c.cover) } as React.CSSProperties}>
             <ArtImage image={c.cover} path={`collections/${c.id}#cover`} sizes="(min-width: 60em) 22vw, 70vw" frame={false} priority={priority} />

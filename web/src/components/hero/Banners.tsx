@@ -43,7 +43,7 @@ export function Banners({
       <h1 id="hero-title" className={s.banners} data-fx="off">
         <span className="visually-hidden">{name}</span>
         <span className={`${s.banner} ${s.one}`} aria-hidden data-skew>
-          <span className={s.cloth} data-cloth="ink" data-weave="floral">{letters(first)}</span>
+          <span className={s.cloth} data-cloth="ink">{letters(first)}</span>
         </span>
         <span className={`${s.banner} ${s.two}`} aria-hidden data-skew>
           <span className={s.cloth}>{letters(last)}</span>

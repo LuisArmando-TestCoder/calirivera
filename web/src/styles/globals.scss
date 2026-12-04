@@ -37,12 +37,9 @@ html [data-cloth="gold"] {
   @include motion { transition: --light-x 0.9s var(--ease-out), --light-y 0.9s var(--ease-out); }
 }
 
-// La tela café: lisa hasta que pasa la luz. La trama se elige con data-weave; sin él, algodón liso.
+// La tela café: lisa hasta que pasa la luz. Una sola trama en todo el sitio, la popelina de algodón.
 html [data-cloth="ink"] {
   @include ink-cloth;
-  @each $name, $size in $weaves {
-    &[data-weave="#{$name}"] { @include weave($name); }
-  }
   // la luz se enciende rápido (data-lit lo pone ClothLight mientras el puntero se mueve) y se apaga despacio
   @include motion {
     transition: --light-x 0.5s var(--ease-out), --light-y 0.5s var(--ease-out), --light-on 1.6s var(--ease-out);

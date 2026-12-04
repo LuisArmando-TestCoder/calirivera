@@ -187,7 +187,7 @@ export function Header({
           <span className={s.toggleIcon} aria-hidden><i /><i /></span>
         </button>
       </div>
-      <div id="menu" ref={panel} className={s.panel} hidden={!open} data-lenis-prevent data-cloth="ink" data-weave="quatrefoil">
+      <div id="menu" ref={panel} className={s.panel} hidden={!open} data-lenis-prevent data-cloth="ink">
         <nav className={s.nav} aria-label="Principal" ref={navRef}>
           {groups.map((g, gi) => {
             const before = groups.slice(0, gi).reduce((n, x) => n + x.items.length, 0);

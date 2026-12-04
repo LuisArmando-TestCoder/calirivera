@@ -132,15 +132,11 @@ $cloth-thread: 0.05;               // opacidad de los hilos oscuros
 // Tela café: los fondos oscuros son algodón con bordados de oro, pero la trama no está siempre a la vista: el
 // fondo es café liso y la tela aparece solo donde pasa la luz del puntero (ClothLight), con el oro de sus hilos
 // como color del brillo. El relieve sale de mapas de normales de telas reales, horneados por
-// tools/cloth-textures.py en un mosaico opaco y liviano. Cada trama, con el ancho al que se repite:
-$weaves: (floral: 21rem, quatrefoil: 19rem, poplin: 20rem, waffle: 18rem);
-$cloth-light: 17rem; // radio de la luz que deja ver la tela
-@mixin weave($name) {
-  --weave: url("/textures/cloth-#{$name}.webp");
-  --weave-size: #{map-get($weaves, $name)};
-}
-@mixin ink-cloth($name: poplin) {
-  @include weave($name);
+// tools/cloth-textures.py en un mosaico opaco y liviano. Es una sola trama en todo el sitio: popelina de algodón.
+$weave: "poplin";      // el nombre del mosaico (web/public/textures/cloth-<nombre>.webp)
+$weave-size: 20rem;    // el ancho al que se repite
+$cloth-light: 17rem;   // radio de la luz que deja ver la tela
+@mixin ink-cloth {
   background-color: var(--c-tinta);
   // arriba, el café que tapa la tela: se abre en redondo donde está la luz, tanto como la luz esté encendida
   background-image:
@@ -150,8 +146,8 @@ $cloth-light: 17rem; // radio de la luz que deja ver la tela
       oklch(from var(--c-tinta) l c h / calc(1 - 0.6 * var(--light-on))) 50%,
       var(--c-tinta)
     ),
-    var(--weave);
-  background-size: auto, var(--weave-size) auto;
+    url("/textures/cloth-#{$weave}.webp");
+  background-size: auto, #{$weave-size} auto;
 }
 
 $bp-s: 40em;

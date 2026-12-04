@@ -87,7 +87,7 @@ export default async function PuntosDeVista() {
       </div>
 
       {rest.map(({ sec, i }) => (
-        <section key={sec.id} className={s.archive} data-cloth="ink" data-weave="waffle">
+        <section key={sec.id} className={s.archive} data-cloth="ink">
           {(sec.blocks as AnyBlock[]).map((b, k) => (
             <BlockView key={b.id ?? k} block={b} base={`pages/puntos-de-vista#sections.${i}.blocks`} index={k} />
           ))}
