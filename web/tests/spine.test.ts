@@ -1,0 +1,68 @@
+import { describe, expect, it } from "vitest";
+import { coverTexture, hash, spineOf } from "../src/lib/books/spine";
+
+const svgOf = (texture: string) => decodeURIComponent(texture.slice('url("data:image/svg+xml,'.length, -2));
+const grainOf = (texture: string) => svgOf(texture).match(/baseFrequency="([\d.]+) ([\d.]+)"/)!.slice(1).map(Number);
+
+describe("los lomos de la biblioteca", () => {
+  it("el mismo catálogo es siempre el mismo libro", () => {
+    expect(spineOf("plegaria", 3)).toEqual(spineOf("plegaria", 3));
+    expect(hash("plegaria")).toBe(hash("plegaria"));
+  });
+
+  it("el alto y el grosor salen del catálogo, no de su lugar en el estante", () => {
+    const here = spineOf("plegaria", 0);
+    const there = spineOf("plegaria", 7);
+    expect([there.height, there.thickness]).toEqual([here.height, here.thickness]);
+  });
+
+  it("los tamaños quedan dentro de lo que el estante aguanta", () => {
+    for (const id of ["prayer-flags", "identidad", "alquimia", "elementos", "corpus-christi", "plegaria", "revelaciones", "biomaster", "geometria-del-silencio"]) {
+      const { height, thickness } = spineOf(id, 0);
+      expect(height).toBeGreaterThanOrEqual(68);
+      expect(height).toBeLessThanOrEqual(98);
+      expect(thickness).toBeGreaterThanOrEqual(0.82);
+      expect(thickness).toBeLessThanOrEqual(1.32);
+    }
+  });
+
+  it("las tapas se alternan a lo largo del estante", () => {
+    expect([0, 1, 2, 3, 4].map((position) => spineOf("x", position).cover)).toEqual(["ink", "wine", "gold", "paper", "ink"]);
+  });
+});
+
+describe("la textura procedural de la tapa", () => {
+  const size = { height: 80, thickness: 1 };
+
+  it("es un SVG con ruido, listo para usar como fondo en CSS", () => {
+    const texture = coverTexture("wine", size, 42);
+    expect(texture.startsWith('url("data:image/svg+xml,')).toBe(true);
+    expect(svgOf(texture)).toContain("<feTurbulence");
+    expect(svgOf(texture)).toContain('stitchTiles="stitch"'); // se repite sin costuras
+  });
+
+  it("cambia con el color de la tapa: cada uno es otro material", () => {
+    const textures = (["ink", "wine", "gold", "paper"] as const).map((cover) => coverTexture(cover, size, 42));
+    expect(new Set(textures).size).toBe(4);
+    expect(svgOf(textures[0])).toContain("<feComposite"); // la tela es un tejido: ruido cruzado
+    expect(svgOf(textures[1])).not.toContain("<feComposite"); // el cuero, no
+  });
+
+  it("aclara las tapas oscuras y oscurece las claras", () => {
+    const veil = (cover: "ink" | "paper") => svgOf(coverTexture(cover, size, 42)).match(/values="0 0 0 0 (\d)/)![1];
+    expect(veil("ink")).toBe("1");
+    expect(veil("paper")).toBe("0");
+  });
+
+  it("cambia con el tamaño: más grueso, grano más grande; más alto, más detalle", () => {
+    const thin = grainOf(coverTexture("wine", { height: 80, thickness: 0.85 }, 42));
+    const thick = grainOf(coverTexture("wine", { height: 80, thickness: 1.3 }, 42));
+    expect(thick[0]).toBeLessThan(thin[0]);
+    const octaves = (height: number) => Number(svgOf(coverTexture("wine", { height, thickness: 1 }, 42)).match(/numOctaves="(\d)"/)![1]);
+    expect(octaves(95)).toBeGreaterThan(octaves(70));
+  });
+
+  it("cada libro tiene su propia semilla: no hay dos tapas iguales", () => {
+    expect(coverTexture("ink", size, 1)).not.toBe(coverTexture("ink", size, 2));
+  });
+});

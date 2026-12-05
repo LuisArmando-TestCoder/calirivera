@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EditableList, EditableText } from "@/components/cms/editable";
 import { SectionRenderer } from "@/components/layout-engine/SectionRenderer";
 import { NarrationSlot } from "@/components/narration/NarrationSlot";
+import { spineOf, WOOD_GRAIN } from "@/lib/books/spine";
 import { getPage, listCatalogs } from "@/lib/content/repo";
 import s from "./catalogos.module.scss";
 
@@ -28,23 +29,29 @@ export default async function Catalogos() {
       <section className={s.shelfSection} aria-labelledby="cat-biblioteca">
         <h2 id="cat-biblioteca" className="visually-hidden">Catálogos digitales</h2>
         <EditableList path="catalogs" itemType="catalog" className={s.shelf}>
-          {catalogs.map((c, i) => (
-            <a
-              key={c.id}
-              href={c.fileUrl}
-              data-pdf-title={c.title}
-              className={s.spine}
-              style={{ "--h": 70 + ((i * 37) % 30), "--t": i % 4 } as React.CSSProperties}
-            >
-              <span className={s.book}>
-                <EditableText path={`catalogs/${c.id}#title`} value={c.title} className={s.spineTitle} />
-                {c.year && <span className={s.spineYear}>{String(c.year)}</span>}
-              </span>
-              <span className="visually-hidden">, leer el catálogo{c.summary ? ` (${c.summary})` : ""}</span>
-            </a>
-          ))}
+          {catalogs.map((c, i) => {
+            const spine = spineOf(c.id, i);
+            return (
+              <a
+                key={c.id}
+                href={c.fileUrl}
+                data-pdf-title={c.title}
+                className={s.spine}
+                data-cover={spine.cover}
+                style={{ "--h": spine.height, "--thick": spine.thickness, "--texture": spine.texture } as React.CSSProperties}
+              >
+                <span className={s.book}>
+                  <span className={s.fillet} aria-hidden />
+                  <EditableText path={`catalogs/${c.id}#title`} value={c.title} className={s.spineTitle} />
+                  <span className={s.fillet} aria-hidden />
+                  {c.year && <span className={s.spineYear}>{String(c.year)}</span>}
+                </span>
+                <span className="visually-hidden">, leer el catálogo{c.summary ? ` (${c.summary})` : ""}</span>
+              </a>
+            );
+          })}
         </EditableList>
-        <div className={s.board} aria-hidden />
+        <div className={s.board} style={{ "--grain": WOOD_GRAIN } as React.CSSProperties} aria-hidden />
       </section>
 
       {projects.length > 0 && (

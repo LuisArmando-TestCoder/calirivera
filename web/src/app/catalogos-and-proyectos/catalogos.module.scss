@@ -10,9 +10,19 @@
 .lead { font-size: var(--step-1); line-height: 1.4; max-width: 30ch; }
 .h2 { @include display(64, 780); font-size: var(--step-4); line-height: 0.95; margin-bottom: var(--space-l); }
 
-.shelfSection { padding-top: var(--space-2xl); overflow-x: auto; scrollbar-width: thin; }
+// ---------- la biblioteca ----------
+// Cada catálogo es un libro de canto en un estante de madera. Lo que lo hace libro:
+//  · el lomo es redondo: una sombra a cada costado y la luz corrida hacia la izquierda, como en un cilindro,
+//    y el borde de arriba apenas curvo;
+//  · los cajos: los dos surcos donde la tapa se dobla;
+//  · la tapa tiene material: una textura procedural que depende de su color y de su tamaño (lib/books/spine.ts);
+//  · el título y el año van estampados, entre filetes;
+//  · y pesa: da sombra en la tabla, en la pared y en el libro de al lado.
+.shelfSection { padding-top: var(--space-2xl); padding-bottom: var(--space-l); overflow-x: auto; scrollbar-width: thin; }
 .shelf {
-  display: flex; align-items: flex-end; gap: 4px;
+  position: relative;
+  z-index: 1; // las sombras de los libros caen sobre la tabla
+  display: flex; align-items: flex-end; gap: 1px;
   padding-inline: var(--gutter);
   height: clamp(20rem, 52svh, 34rem);
   width: max-content;
@@ -21,39 +31,123 @@
 // El <a> es la zona de hover/clic y NO se mueve: si se moviera con el libro, el puntero quedaría fuera de la caja
 // en el borde, el hover se apagaría, el libro volvería, y así en bucle (el parpadeo). Lo que se inclina es el libro de adentro.
 .spine {
-  --c1: var(--c-tinta); --c2: var(--c-hilo);
+  --cover: var(--c-tinta); // el color de la tapa
+  --foil: var(--c-ocre);   // el estampado: oro sobre las tapas oscuras, tinta sobre las claras
+  --shade: 1;              // cuánto se marcan las sombras del lomo (menos en la tapa clara)
   position: relative;
   flex: none;
   display: block;
-  width: clamp(3rem, 5.4vw, 4.6rem);
+  width: calc(clamp(3rem, 5.4vw, 4.6rem) * var(--thick, 1));
   height: calc(var(--h) * 1%);
   text-decoration: none;
-  color: var(--c2);
-  &:nth-child(4n + 2) { --c1: var(--c-vino); }
-  &:nth-child(4n + 3) { --c1: var(--c-ocre); --c2: var(--c-tinta); }
-  &:nth-child(4n + 4) { --c1: var(--c-hilo); --c2: var(--c-tinta); --edge: inset 0 0 0 1px var(--c-linea), inset -6px 0 10px -6px oklch(0% 0 0 / 0.2); }
-  &:hover .book, &:focus-visible .book { transform: translateY(-1.2rem) rotate(-4deg); box-shadow: var(--edge, inset -6px 0 10px -6px oklch(0% 0 0 / 0.35), inset 3px 0 0 oklch(100% 0 0 / 0.08)), 0.6rem 1rem 1.6rem -0.6rem oklch(0% 0 0 / 0.35); }
+  color: var(--foil);
+  &[data-cover="wine"] { --cover: var(--c-vino); }
+  &[data-cover="gold"] { --cover: var(--c-ocre); --foil: var(--c-tinta); --shade: 0.8; }
+  &[data-cover="paper"] { --cover: var(--c-hilo); --foil: var(--c-vino); --shade: 0.5; }
+  &:hover .book, &:focus-visible .book {
+    transform: translateY(-1.2rem) rotate(-4deg);
+    box-shadow: 0.9rem 1.1rem 1.6rem -0.5rem oklch(0% 0 0 / 0.45), 0 0.2rem 0.3rem oklch(0% 0 0 / 0.25);
+  }
   &:focus-visible { outline: none; }
   &:focus-visible .book { outline: 2px solid var(--c-accent); outline-offset: 3px; }
 }
 .book {
+  --joint: 12%; // dónde cae cada cajo, medido desde su costado
   position: absolute;
   inset: 0;
-  display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-  padding: var(--space-s) 0;
-  background: var(--c1);
-  color: var(--c2);
+  display: flex; flex-direction: column; align-items: center;
+  padding: var(--space-m) 0 var(--space-s);
+  // el borde de arriba, apenas curvo: es un lomo redondo visto un poco desde arriba
+  border-radius: 50% 50% 0 0 / 0.42rem 0.42rem 0 0;
+  color: var(--foil);
+  background:
+    // el lomo redondo: sombra a los costados, la luz corrida a la izquierda
+    linear-gradient(
+      90deg,
+      oklch(0% 0 0 / calc(0.5 * var(--shade))),
+      oklch(0% 0 0 / calc(0.14 * var(--shade))) 11%,
+      oklch(100% 0 0 / 0.17) 29%,
+      oklch(100% 0 0 / 0) 52%,
+      oklch(0% 0 0 / calc(0.2 * var(--shade))) 84%,
+      oklch(0% 0 0 / calc(0.58 * var(--shade)))
+    ),
+    // los cajos: un surco oscuro y, pegado, su filo de luz
+    linear-gradient(
+      90deg,
+      transparent var(--joint),
+      oklch(0% 0 0 / calc(0.4 * var(--shade))) var(--joint) calc(var(--joint) + 1px),
+      oklch(100% 0 0 / 0.14) calc(var(--joint) + 1px) calc(var(--joint) + 2px),
+      transparent calc(var(--joint) + 2px) calc(100% - var(--joint) - 2px),
+      oklch(100% 0 0 / 0.1) calc(100% - var(--joint) - 2px) calc(100% - var(--joint) - 1px),
+      oklch(0% 0 0 / calc(0.4 * var(--shade))) calc(100% - var(--joint) - 1px) calc(100% - var(--joint)),
+      transparent calc(100% - var(--joint))
+    ),
+    // la luz viene de arriba: la cabeza clara, el pie en penumbra
+    linear-gradient(to bottom, oklch(100% 0 0 / 0.14), transparent 9%, transparent 72%, oklch(0% 0 0 / calc(0.3 * var(--shade)))),
+    var(--texture),
+    var(--cover);
   transform-origin: bottom left;
-  box-shadow: var(--edge, inset -6px 0 10px -6px oklch(0% 0 0 / 0.35), inset 3px 0 0 oklch(100% 0 0 / 0.08));
+  // el peso: la sombra en la tabla y la que da sobre la pared y el libro vecino
+  box-shadow: 0 0.3rem 0.3rem -0.12rem oklch(0% 0 0 / 0.55), 0.35rem -0.1rem 0.7rem -0.25rem oklch(0% 0 0 / 0.4);
   @include motion { transition: transform 600ms var(--ease-out), box-shadow 600ms var(--ease-out); }
+
+  // la cabezada: la cinta rayada que asoma arriba del lomo
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 22% auto;
+    height: 0.24rem;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: repeating-linear-gradient(90deg, var(--c-hilo) 0 2px, var(--c-vino) 2px 4px);
+    opacity: 0.75;
+    pointer-events: none;
+  }
+}
+// los filetes: un par de líneas estampadas arriba y abajo del título
+.fillet {
+  flex: none;
+  width: 64%;
+  height: 0.36rem;
+  border-block: 2px solid var(--foil);
+  border-block-end-width: 1px;
+  opacity: 0.8;
+  & ~ & { border-block-width: 1px 2px; }
 }
 .spineTitle {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
   writing-mode: vertical-rl; transform: rotate(180deg);
   @include display(70, 760); font-size: clamp(1rem, 1.6vw, 1.45rem); line-height: 1; white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis; max-height: 85%;
+  overflow: hidden; text-overflow: ellipsis;
+  text-align: center; // el título, centrado a lo largo del lomo
+  padding-block: var(--space-xs);
+  // estampado: el oro hundido en la tapa
+  text-shadow: 0 1px 0 oklch(0% 0 0 / calc(0.45 * var(--shade))), 0 -1px 0 oklch(100% 0 0 / 0.08);
 }
-.spineYear { @include label; font-size: var(--step--2); writing-mode: vertical-rl; transform: rotate(180deg); opacity: 0.8; }
-.board { height: 10px; margin-inline: var(--gutter); background: var(--c-tinta); width: auto; min-width: calc(100% - 2 * var(--gutter)); }
+.spineYear { position: relative; flex: none; margin-top: var(--space-2xs); @include label; font-size: var(--step--2); writing-mode: vertical-rl; transform: rotate(180deg); opacity: 0.85; }
+
+// La tabla: madera oscura con veta, vista apenas desde arriba (la cara de arriba, clara; el canto, en sombra).
+.board {
+  --top: 0.5rem; // lo que se ve de la cara de arriba
+  position: relative;
+  height: 1.55rem;
+  margin-inline: calc(var(--gutter) - 0.6rem);
+  min-width: calc(100% - 2 * var(--gutter) + 1.2rem);
+  width: auto;
+  border-radius: 1px 1px 2px 2px;
+  background:
+    linear-gradient(
+      to bottom,
+      oklch(100% 0 0 / 0.16) 0 var(--top),
+      oklch(100% 0 0 / 0.3) var(--top) calc(var(--top) + 1px),
+      oklch(0% 0 0 / 0.12) calc(var(--top) + 1px),
+      oklch(0% 0 0 / 0.42)
+    ),
+    var(--grain) 0 0 / 40rem 100%,
+    oklch(from var(--c-tinta) calc(l + 0.1) calc(c + 0.035) h);
+  box-shadow: 0 1.1rem 1.4rem -0.9rem oklch(0% 0 0 / 0.5), 0 0.15rem 0.2rem oklch(0% 0 0 / 0.3);
+}
 
 .projects { @include wrap; padding-block: var(--space-3xl); }
 .projectList { list-style: none; padding: 0; border-top: 2px solid var(--c-tinta); }
