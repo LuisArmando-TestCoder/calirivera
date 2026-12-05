@@ -129,12 +129,13 @@ export function Menu({ items, note, path }: { items: MenuItem[]; note?: string; 
       <ul className={s.menuList}>
         {items.map((it, i) => (
           <li key={i} className={s.menuItem}>
-            <div className={s.menuHead}>
-              <EditableText path={`${path}.items.${i}.name`} value={it.name} as="span" className={s.menuName} />
-              <span className={s.menuRule} aria-hidden />
-              {it.price && <EditableText path={`${path}.items.${i}.price`} value={it.price} as="span" className={s.menuPrice} />}
-            </div>
-            {it.text && <EditableText path={`${path}.items.${i}.text`} value={it.text} as="p" multiline className={s.menuText} />}
+            <EditableText path={`${path}.items.${i}.name`} value={it.name} as="span" className={s.menuName} />
+            {/* el precio cierra la descripción, con su misma letra: sin columna de precios */}
+            <p className={s.menuText}>
+              {it.text && <EditableText path={`${path}.items.${i}.text`} value={it.text} multiline />}
+              {it.text && it.price && " "}
+              {it.price && <EditableText path={`${path}.items.${i}.price`} value={it.price} />}
+            </p>
           </li>
         ))}
       </ul>

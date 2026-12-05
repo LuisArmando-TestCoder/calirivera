@@ -1,4 +1,5 @@
 import { EditableHidden, EditableText } from "@/components/cms/editable";
+import { Price } from "./Price";
 import type { Category, PlacedLink } from "@/lib/menu/carta";
 import { CartaWheel } from "./CartaWheel";
 import s from "./carta.module.scss";
@@ -53,11 +54,13 @@ export function Carta({ title, lead, titlePath, leadPath, categories, reviews, a
               <ul className={s.items}>
                 {category.items.map((item, k) => (
                   <li key={k} className={s.item} data-stop data-pos={`${k + 1} de ${category.items.length}`}>
-                    <div className={s.itemHead}>
-                      <EditableText path={`${category.path}.items.${k}.name`} value={item.name} as="span" className={s.name} />
-                      {item.price && <EditableText path={`${category.path}.items.${k}.price`} value={item.price} as="span" className={s.price} />}
-                    </div>
-                    {item.text && <EditableText path={`${category.path}.items.${k}.text`} value={item.text} as="p" multiline className={s.text} />}
+                    <EditableText path={`${category.path}.items.${k}.name`} value={item.name} as="span" className={s.name} />
+                    {/* el precio cierra la descripción, con su misma letra y sin signo de moneda (ver carta.module.scss) */}
+                    <p className={s.text}>
+                      {item.text && <EditableText path={`${category.path}.items.${k}.text`} value={item.text} multiline />}
+                      {item.text && item.price && " "}
+                      {item.price && <Price path={`${category.path}.items.${k}.price`} value={item.price} />}
+                    </p>
                   </li>
                 ))}
               </ul>

@@ -7,7 +7,7 @@ import type { Page } from "../src/lib/content/types";
 const page = {
   id: "menu",
   sections: [
-    { id: "postres", title: "Postres", layout: "auto", blocks: [{ type: "menu", id: "m1", items: [{ name: "Flan", price: "₡2.500" }] }] },
+    { id: "postres", title: "Postres", layout: "auto", blocks: [{ type: "menu", id: "m1", items: [{ name: "Flan", price: "2.500" }] }] },
     { id: "cafes", title: "Cafés", layout: "auto", blocks: [{ type: "paragraph", id: "p", text: "Cada café lleva un nombre." }, { type: "menu", id: "m2", items: [{ name: "Negro" }] }] },
     { id: "resenas", layout: "auto", blocks: [{ type: "links", id: "l", items: [{ label: "Reseñas en Google", href: "https://ejemplo.org/resenas", kind: "external" }] }] },
     { id: "arte", title: "Espacio de arte", layout: "auto", blocks: [{ type: "paragraph", id: "a", text: "Aquí el arte se siente." }] },
@@ -73,5 +73,27 @@ describe("la rueda y el juego de los títulos", () => {
     const carta = readFileSync(path.resolve(__dirname, "../src/components/menu/Carta.tsx"), "utf8");
     const wheel = carta.match(/<div[^>]*\bdata-wheel\b[^>]*>/)?.[0] ?? "";
     expect(wheel).toContain('data-fx="off"');
+  });
+});
+
+// Criterio de la carta: el precio se lee al final del plato, con la letra de la descripción y sin signo de moneda.
+describe("los precios de la carta", () => {
+  const page = JSON.parse(readFileSync(path.resolve(__dirname, "../../content/pages/menu.json"), "utf8")) as Page;
+  const prices = categoriesOf(page).flatMap((category) => category.items.flatMap((item) => (item.price ? [item.price] : [])));
+
+  it("van sin signo ni nombre de moneda", () => {
+    expect(prices.length).toBeGreaterThan(50);
+    expect(prices.filter((price) => /[₡$€]|colon|CRC|USD/i.test(price))).toEqual([]);
+  });
+
+  it("la moneda se dice una vez, al principio de la carta", () => {
+    expect(page.description).toMatch(/colones/);
+  });
+
+  it("no tienen columna ni estilo propio: van dentro del párrafo de la descripción", () => {
+    const carta = readFileSync(path.resolve(__dirname, "../src/components/menu/Carta.tsx"), "utf8");
+    const paragraph = carta.match(/<p className=\{s\.text\}>[\s\S]*?<\/p>/)?.[0] ?? "";
+    expect(paragraph).toContain("<Price ");
+    expect(readFileSync(path.resolve(__dirname, "../src/components/menu/carta.module.scss"), "utf8")).not.toMatch(/^\.price\b/m);
   });
 });
