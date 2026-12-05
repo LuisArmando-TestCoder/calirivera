@@ -38,6 +38,15 @@ describe("reglas de CSS", () => {
     expect(bad, "Con display: contents el elemento no tiene caja; ancla o apila en un elemento que sí la tenga.").toEqual([]);
   });
 
+  it("translate / rotate / scale sueltos no van en el mismo bloque que transform (el compilador los funde y se pierden sus tiempos)", () => {
+    const bad = scssFiles(SRC).flatMap((file) =>
+      blocks(readFileSync(file, "utf8"))
+        .filter(({ decls }) => /(^|[;\s])transform:/.test(decls) && /(^|[;\s])(translate|rotate|scale):/.test(decls))
+        .map(({ line }) => `${path.relative(SRC, file)}:${line}`),
+    );
+    expect(bad, "Juntá todo en un solo transform; si cada parte necesita su tiempo, usá variables registradas (@property).").toEqual([]);
+  });
+
   it("la nota de un enlace puede bajar de renglón (es texto libre: sin corte, una nota larga se encima con el nombre)", () => {
     const file = path.join(SRC, "components/layout-engine/Blocks.module.scss");
     const css = readFileSync(file, "utf8");

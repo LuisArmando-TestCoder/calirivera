@@ -38,13 +38,21 @@ export default async function Catalogos() {
                 data-pdf-title={c.title}
                 className={s.spine}
                 data-cover={spine.cover}
+                data-sfx-over="pull"
+                data-sfx-out="shelve"
+                data-sfx-rate={spine.pitch}
                 style={{ "--h": spine.height, "--thick": spine.thickness, "--texture": spine.texture } as React.CSSProperties}
               >
-                <span className={s.book}>
-                  <span className={s.fillet} aria-hidden />
-                  <EditableText path={`catalogs/${c.id}#title`} value={c.title} className={s.spineTitle} />
-                  <span className={s.fillet} aria-hidden />
-                  {c.year && <span className={s.spineYear}>{String(c.year)}</span>}
+                {/* el libro entero: el lomo (lo único que se ve en el estante), la tapa y el canto de las hojas */}
+                <span className={s.volume}>
+                  <span className={s.book}>
+                    <span className={s.fillet} aria-hidden />
+                    <EditableText path={`catalogs/${c.id}#title`} value={c.title} className={s.spineTitle} />
+                    <span className={s.fillet} aria-hidden />
+                    {c.year && <span className={s.spineYear}>{String(c.year)}</span>}
+                  </span>
+                  <span className={s.cover} aria-hidden />
+                  <span className={s.pages} aria-hidden />
                 </span>
                 <span className="visually-hidden">, leer el catálogo{c.summary ? ` (${c.summary})` : ""}</span>
               </a>

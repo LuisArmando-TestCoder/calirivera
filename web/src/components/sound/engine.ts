@@ -8,7 +8,10 @@
  *  - Un solo AudioContext, un solo volumen general bajo; se suspende con la pestaña oculta.
  *  - El sitio funciona idéntico en silencio: el sonido nunca es la única señal de nada.
  */
-export type Sfx = "hover" | "tap" | "open" | "close" | "bloom" | "fold" | "tick" | "page";
+export const SFX = ["hover", "tap", "open", "close", "bloom", "fold", "tick", "page", "pull", "shelve"] as const;
+export type Sfx = (typeof SFX)[number];
+/** ¿Es el nombre de un sonido? (los nombres también llegan escritos en la página, en data-sfx-*) */
+export const isSfx = (name: unknown): name is Sfx => SFX.includes(name as Sfx);
 
 const KEY = "sonido";
 export const SOUND_EVENT = "sfx:estado";
@@ -104,6 +107,34 @@ function build(c: AudioContext) {
     highpass(d, sr, 900);
     lowpass(d, sr, (t) => 7000 - 4500 * (t / 0.22));
   });
+  // Sacar un libro del estante: la tela de las tapas rozando a las vecinas, a los tirones (el roce de verdad
+  // no es parejo: agarra y suelta), con el filtro abriéndose a medida que el libro sale.
+  const PULL = 0.46;
+  const drag = (t: number, length: number, grip: number) => {
+    const body = Math.sin(Math.PI * Math.min(1, t / length)) ** 1.3; // entra, crece y se va
+    const stickSlip = 0.55 + 0.45 * Math.sin(TAU * grip * t + 4 * Math.sin(TAU * 7 * t)) ** 2;
+    return noise() * body * stickSlip;
+  };
+  buffers.pull = render(c, PULL, (t) => {
+    // el pie del libro que se despega de la madera, al empezar
+    const scrape = Math.sin(TAU * (210 - 500 * t) * t) * Math.exp(-t / 0.018) * 0.5;
+    return drag(t, PULL, 46) * 0.9 + scrape;
+  }, (d, sr) => {
+    highpass(d, sr, 420);
+    lowpass(d, sr, (t) => 900 + 3600 * (t / PULL) ** 1.6);
+  });
+  // Devolverlo: el mismo roce, más corto y cerrándose, y al final el golpe sordo contra el fondo del estante.
+  const SHELVE = 0.4;
+  const HIT = 0.21;
+  buffers.shelve = render(c, SHELVE, (t) => {
+    const slide = t < HIT + 0.03 ? drag(t, HIT + 0.03, 58) * 0.8 : 0;
+    const since = t - HIT;
+    const thud = since < 0 ? 0 : Math.sin(TAU * (64 + 46 * Math.exp(-since / 0.02)) * since) * Math.exp(-since / 0.055) * 0.95 + noise() * Math.exp(-since / 0.004) * 0.35;
+    return slide + thud;
+  }, (d, sr) => {
+    highpass(d, sr, 55);
+    lowpass(d, sr, (t) => (t < HIT ? 3800 - 2600 * (t / HIT) : 1500));
+  });
 }
 
 /** Se llama en el primer gesto del visitante. */
@@ -122,9 +153,9 @@ export function unlock() {
   if (ctx.state === "suspended" && !document.hidden) void ctx.resume();
 }
 
-const LEVEL: Record<Sfx, number> = { hover: 0.22, tap: 0.5, open: 0.5, close: 0.42, bloom: 0.55, fold: 0.4, tick: 0.3, page: 0.4 };
+const LEVEL: Record<Sfx, number> = { hover: 0.22, tap: 0.5, open: 0.5, close: 0.42, bloom: 0.55, fold: 0.4, tick: 0.3, page: 0.4, pull: 0.5, shelve: 0.55 };
 /** separación mínima entre dos disparos del mismo sonido (ms) */
-const GAP: Partial<Record<Sfx, number>> = { hover: 70, tick: 60, tap: 40 };
+const GAP: Partial<Record<Sfx, number>> = { hover: 70, tick: 60, tap: 40, pull: 90, shelve: 90 };
 
 export function play(name: Sfx, opts: { volume?: number; rate?: number } = {}) {
   if (!ctx || !master || !soundOn() || document.hidden) return;

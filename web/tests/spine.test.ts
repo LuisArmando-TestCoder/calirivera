@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coverTexture, hash, spineOf } from "../src/lib/books/spine";
+import { coverTexture, hash, pitchOf, spineOf } from "../src/lib/books/spine";
 
 const svgOf = (texture: string) => decodeURIComponent(texture.slice('url("data:image/svg+xml,'.length, -2));
 const grainOf = (texture: string) => svgOf(texture).match(/baseFrequency="([\d.]+) ([\d.]+)"/)!.slice(1).map(Number);
@@ -64,5 +64,20 @@ describe("la textura procedural de la tapa", () => {
 
   it("cada libro tiene su propia semilla: no hay dos tapas iguales", () => {
     expect(coverTexture("ink", size, 1)).not.toBe(coverTexture("ink", size, 2));
+  });
+});
+
+describe("cómo suena un libro al sacarlo", () => {
+  it("más grave cuanto más grande", () => {
+    const small = pitchOf({ height: 68, thickness: 0.82 });
+    const large = pitchOf({ height: 98, thickness: 1.32 });
+    expect(small).toBeGreaterThan(1);
+    expect(large).toBeLessThan(1);
+    expect(pitchOf({ height: 83, thickness: 1.07 })).toBeGreaterThan(large);
+  });
+
+  it("cada libro lleva su tono", () => {
+    const { height, thickness, pitch } = spineOf("plegaria", 0);
+    expect(pitch).toBe(pitchOf({ height, thickness }));
   });
 });

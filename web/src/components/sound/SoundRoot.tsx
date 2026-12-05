@@ -2,7 +2,7 @@
 import { embedded } from "@/lib/embed";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { _state, fireSet, play, setSound, SOUND_EVENT, soundOn, suspend, unlock, type Sfx } from "./engine";
+import { _state, fireSet, isSfx, play, setSound, SOUND_EVENT, soundOn, suspend, unlock, type Sfx } from "./engine";
 import { fireNow } from "@/components/fx/fire-bus";
 import s from "./sound.module.scss";
 
@@ -14,6 +14,8 @@ export function sfx(name: Sfx) {
 /**
  * Montado una vez en el layout. Escucha por delegación (un puñado de listeners pasivos en window):
  *  - pasar por enlaces, botones y fotos → roce;  tocar → golpecito
+ *  - lo que tiene sonido propio lo dice en la página: data-sfx-over al llegar, data-sfx-out al irse y
+ *    data-sfx-rate para el tono (los libros del estante: sacar y devolver, más grave cuanto más grande)
  *  - eventos "sfx" del sitio (menú, visor, año de Memoria)
  *  - cambio de página → papel
  *  - el fuego: un instrumento que toca lo que hace el fluido, solo donde y cuando se ve (fire-bus)
@@ -33,9 +35,19 @@ export function SoundRoot() {
     const fine = matchMedia("(pointer: fine)").matches;
     const INTERACTIVE = "a[href], button, [role=button], summary, select, [data-mem]";
     let lastHover: Element | null = null;
+    /** El sonido que un elemento pide para un momento («over» al llegar, «out» al irse), si pide alguno. */
+    const own = (el: Element | null, moment: "over" | "out") => {
+      const name = el?.getAttribute(`data-sfx-${moment}`);
+      return isSfx(name) ? { name, rate: Number(el?.getAttribute("data-sfx-rate")) || 1 } : null;
+    };
     const onDown = (e: PointerEvent) => {
       unlock();
-      if ((e.target as Element).closest?.(INTERACTIVE)) play("tap");
+      const el = (e.target as Element).closest?.(INTERACTIVE) ?? null;
+      if (!el) return;
+      // con el dedo no hay «pasar por encima»: lo que suena al llegar, suena al tocar
+      const touched = e.pointerType === "mouse" ? null : own(el, "over");
+      if (touched) play(touched.name, { rate: touched.rate });
+      else play("tap");
     };
     const onKey = (e: KeyboardEvent) => {
       unlock();
@@ -44,7 +56,12 @@ export function SoundRoot() {
     const onOver = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" || performance.now() - scrolledAt < 180) return;
       const el = (e.target as Element).closest?.(INTERACTIVE) ?? null;
-      if (el && el !== lastHover) play("hover", { rate: el.matches("[data-mem]") ? 0.8 : 1 });
+      if (el === lastHover) return;
+      const leaving = own(lastHover, "out");
+      if (leaving) play(leaving.name, { rate: leaving.rate });
+      const arriving = own(el, "over");
+      if (arriving) play(arriving.name, { rate: arriving.rate });
+      else if (el) play("hover", { rate: el.matches("[data-mem]") ? 0.8 : 1 });
       lastHover = el;
     };
     const onSfx = (e: Event) => play((e as CustomEvent<Sfx>).detail);

@@ -18,22 +18,27 @@
 //  · la tapa tiene material: una textura procedural que depende de su color y de su tamaño (lib/books/spine.ts);
 //  · el título y el año van estampados, entre filetes;
 //  · y pesa: da sombra en la tabla, en la pared y en el libro de al lado.
+// Al pasar el puntero se lo saca del estante, como con la mano: primero se inclina, después sale hacia uno y gira
+// apenas, y se le ven la tapa y el canto de las hojas. Suena a tela rozando; al soltarlo vuelve y golpea el fondo
+// (los sonidos los pide el propio enlace: data-sfx-over / data-sfx-out, ver SoundRoot).
 .shelfSection { padding-top: var(--space-2xl); padding-bottom: var(--space-l); overflow-x: auto; scrollbar-width: thin; }
 .shelf {
+  --shelf-h: clamp(20rem, 52svh, 34rem);
   position: relative;
   z-index: 1; // las sombras de los libros caen sobre la tabla
   display: flex; align-items: flex-end; gap: 1px;
   padding-inline: var(--gutter);
-  height: clamp(20rem, 52svh, 34rem);
+  height: var(--shelf-h);
   width: max-content;
   min-width: 100%;
 }
 // El <a> es la zona de hover/clic y NO se mueve: si se moviera con el libro, el puntero quedaría fuera de la caja
-// en el borde, el hover se apagaría, el libro volvería, y así en bucle (el parpadeo). Lo que se inclina es el libro de adentro.
+// en el borde, el hover se apagaría, el libro volvería, y así en bucle (el parpadeo). Lo que se mueve es el libro de adentro.
 .spine {
   --cover: var(--c-tinta); // el color de la tapa
   --foil: var(--c-ocre);   // el estampado: oro sobre las tapas oscuras, tinta sobre las claras
   --shade: 1;              // cuánto se marcan las sombras del lomo (menos en la tapa clara)
+  --depth: calc(var(--shelf-h) * var(--h) / 100 * 0.66); // el fondo del libro: lo ancho de la tapa
   position: relative;
   flex: none;
   display: block;
@@ -41,15 +46,113 @@
   height: calc(var(--h) * 1%);
   text-decoration: none;
   color: var(--foil);
+  // cada libro se mira desde su propio frente y un poco desde arriba: por eso al salir se le ve el canto
+  perspective: 62rem;
+  perspective-origin: 50% -18%;
   &[data-cover="wine"] { --cover: var(--c-vino); }
   &[data-cover="gold"] { --cover: var(--c-ocre); --foil: var(--c-tinta); --shade: 0.8; }
   &[data-cover="paper"] { --cover: var(--c-hilo); --foil: var(--c-vino); --shade: 0.5; }
-  &:hover .book, &:focus-visible .book {
-    transform: translateY(-1.2rem) rotate(-4deg);
-    box-shadow: 0.9rem 1.1rem 1.6rem -0.5rem oklch(0% 0 0 / 0.45), 0 0.2rem 0.3rem oklch(0% 0 0 / 0.25);
-  }
+  &:hover, &:focus-visible { z-index: 2; } // el libro que sale pasa por delante de los vecinos
   &:focus-visible { outline: none; }
   &:focus-visible .book { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+
+  // la sombra que deja en la tabla al salir
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto -45% -0.5rem -10%;
+    height: 1rem;
+    background: radial-gradient(closest-side, oklch(0% 0 0 / 0.55), transparent);
+    opacity: 0;
+    pointer-events: none;
+    @include motion { transition: opacity 500ms var(--ease-out); }
+  }
+  &:hover::after, &:focus-visible::after { opacity: 1; }
+
+  // sin movimiento (quien lo pidió así): el libro solo se levanta un poco
+  &:hover .volume, &:focus-visible .volume { --book-lift: -0.8rem; }
+  @include motion {
+    // sacarlo, como con la mano: un dedo en la cabeza lo inclina hacia uno, después sale, y recién entonces gira
+    &:hover .volume, &:focus-visible .volume {
+      --book-tilt: -4deg;
+      --book-lift: -0.3rem;
+      --book-pull: 5.4rem;
+      --book-turn: -27deg;
+      transition:
+        --book-tilt 260ms var(--ease-out),
+        --book-lift 620ms var(--ease-out) 70ms,
+        --book-pull 620ms cubic-bezier(0.2, 0.9, 0.25, 1.08) 70ms,
+        --book-turn 680ms cubic-bezier(0.2, 0.9, 0.25, 1.05) 150ms;
+    }
+    &:hover .cover, &:hover .pages, &:focus-visible .cover, &:focus-visible .pages { visibility: visible; transition-delay: 0s; }
+    &:hover .book, &:focus-visible .book { box-shadow: none; }
+  }
+}
+// El libro entero. En el estante solo se ve el lomo (la cara de frente); la tapa y el canto de las hojas están
+// de perfil, y aparecen cuando el libro sale y gira.
+// Cada parte del movimiento es una variable registrada (ver @property en globals.scss), con su propio tiempo, y
+// todas entran en UN solo transform. No se usan translate / rotate sueltos junto a transform: el compilador de
+// CSS los funde en uno y se pierden los tiempos de cada uno (tests/css-rules lo vigila).
+.volume {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  transform: translate3d(0, var(--book-lift), var(--book-pull)) rotateY(var(--book-turn)) rotateX(var(--book-tilt));
+  @include motion {
+    // devolverlo: primero se endereza, después entra, y al final apoya
+    transition:
+      --book-turn 420ms var(--ease-out),
+      --book-pull 460ms cubic-bezier(0.5, 0, 0.3, 1) 90ms,
+      --book-lift 460ms cubic-bezier(0.5, 0, 0.3, 1) 90ms,
+      --book-tilt 300ms var(--ease-out) 260ms;
+  }
+}
+// la tapa: sale hacia atrás desde el costado derecho del lomo, con el mismo material
+.cover {
+  position: absolute;
+  inset: 0 auto 0 100%;
+  width: var(--depth);
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+  visibility: hidden;
+  border-radius: 0 3px 3px 0;
+  background:
+    // de costado recibe menos luz que el lomo, y se oscurece hacia el canto
+    linear-gradient(90deg, oklch(0% 0 0 / calc(0.42 * var(--shade))), oklch(0% 0 0 / calc(0.16 * var(--shade))) 12%, oklch(0% 0 0 / calc(0.22 * var(--shade))) 70%, oklch(0% 0 0 / calc(0.4 * var(--shade)))),
+    var(--texture),
+    var(--cover);
+  box-shadow: inset 0 0 0 1px oklch(0% 0 0 / 0.25);
+  // un recuadro estampado, como los filetes del lomo
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 9% 11%;
+    border: 1px solid var(--foil);
+    outline: 1px solid var(--foil);
+    outline-offset: 3px;
+    opacity: 0.55;
+  }
+  @include motion { transition: visibility 0s 480ms; } // se esconde recién cuando el libro volvió a su lugar
+}
+// el canto de arriba: las hojas entre las dos tapas, saliendo hacia atrás desde el borde de arriba del lomo
+.pages {
+  --board: 7%; // el grosor de cada tapa, visto desde arriba
+  position: absolute;
+  inset: auto 0 100% 0;
+  height: var(--depth);
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
+  visibility: hidden;
+  background:
+    // las dos tapas a los costados y, entre ellas, el papel
+    linear-gradient(90deg, var(--cover) var(--board), transparent var(--board) calc(100% - var(--board)), var(--cover) calc(100% - var(--board))),
+    // las hojas: rayas finísimas a lo largo
+    repeating-linear-gradient(90deg, oklch(0% 0 0 / 0.1) 0 1px, transparent 1px 3px),
+    // más sombra hacia el fondo
+    linear-gradient(to bottom, oklch(0% 0 0 / 0.35), transparent 60%),
+    oklch(from var(--c-papel) calc(l - 0.04) c h);
+  @include motion { transition: visibility 0s 480ms; }
 }
 .book {
   --joint: 12%; // dónde cae cada cajo, medido desde su costado
@@ -86,10 +189,9 @@
     linear-gradient(to bottom, oklch(100% 0 0 / 0.14), transparent 9%, transparent 72%, oklch(0% 0 0 / calc(0.3 * var(--shade)))),
     var(--texture),
     var(--cover);
-  transform-origin: bottom left;
   // el peso: la sombra en la tabla y la que da sobre la pared y el libro vecino
   box-shadow: 0 0.3rem 0.3rem -0.12rem oklch(0% 0 0 / 0.55), 0.35rem -0.1rem 0.7rem -0.25rem oklch(0% 0 0 / 0.4);
-  @include motion { transition: transform 600ms var(--ease-out), box-shadow 600ms var(--ease-out); }
+  @include motion { transition: box-shadow 400ms var(--ease-out); }
 }
 // los filetes: un par de líneas estampadas arriba y abajo del título
 .fillet {

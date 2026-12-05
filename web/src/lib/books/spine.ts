@@ -20,6 +20,8 @@ export interface Spine {
   thickness: number;
   /** La textura de la tapa, lista para usar como imagen de fondo en CSS. */
   texture: string;
+  /** Con qué tono suena al sacarlo del estante: más grave cuanto más grande es el libro. */
+  pitch: number;
 }
 
 interface Material {
@@ -80,13 +82,20 @@ export function coverTexture(cover: Cover, size: { height: number; thickness: nu
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
+/** El tono de un libro: el más chico suena un poco más agudo que lo normal (1); el más grande, más grave. */
+export function pitchOf(size: { height: number; thickness: number }): number {
+  const tall = (size.height - HEIGHT.min) / (HEIGHT.range - 1);
+  const thick = (size.thickness - THICKNESS.min) / THICKNESS.range;
+  return round(1.14 - 0.3 * (0.5 * tall + 0.5 * thick));
+}
+
 /** El libro de un catálogo, según quién es y en qué lugar del estante quedó. */
 export function spineOf(id: string, position: number): Spine {
   const seed = hash(id);
   const cover = COVERS[position % COVERS.length];
   const height = HEIGHT.min + (seed % HEIGHT.range);
   const thickness = round(THICKNESS.min + (((seed >>> 8) % 100) / 100) * THICKNESS.range);
-  return { cover, height, thickness, texture: coverTexture(cover, { height, thickness }, seed) };
+  return { cover, height, thickness, texture: coverTexture(cover, { height, thickness }, seed), pitch: pitchOf({ height, thickness }) };
 }
 
 /** La madera del estante: el mismo ruido, estirado a lo largo como la veta. */

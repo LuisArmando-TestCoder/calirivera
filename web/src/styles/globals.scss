@@ -31,6 +31,12 @@ body {
 @property --light-x { syntax: "<length-percentage>"; inherits: false; initial-value: 62%; }
 @property --light-y { syntax: "<length-percentage>"; inherits: false; initial-value: 28%; }
 @property --light-on { syntax: "<number>"; inherits: false; initial-value: 0; }
+// Sacar un libro del estante (catálogos): cuánto se inclina, cuánto se levanta, cuánto sale y cuánto gira.
+// Registradas, cada una se anima con su propio tiempo dentro de un solo transform.
+@property --book-tilt { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --book-lift { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --book-pull { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --book-turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 // Las dos telas son lisas hasta que pasa la luz, y llevan la misma trama: una sobre el café, otra sobre el oro.
 // `html` delante: gana a los fondos lisos que cada componente trae en su hoja.
 html [data-cloth="ink"] { @include cloth(var(--c-tinta), $weave); }
