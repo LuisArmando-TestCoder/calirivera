@@ -47,6 +47,14 @@ describe("reglas de CSS", () => {
     expect(bad, "Juntá todo en un solo transform; si cada parte necesita su tiempo, usá variables registradas (@property).").toEqual([]);
   });
 
+  it("en el estante nada se pinta después del libro (un ::after de .spine queda encima y lo cruza como una raya)", () => {
+    const css = readFileSync(path.join(SRC, "app/catalogos-and-proyectos/catalogos.module.scss"), "utf8");
+    const start = css.indexOf("\n.spine {");
+    const spine = css.slice(start, css.indexOf("\n}\n", start));
+    expect(start).toBeGreaterThan(-1);
+    expect(spine, "Las sombras del estante van en ::before, que se pinta debajo del libro.").not.toMatch(/&(:[\w-]+)*::after/);
+  });
+
   it("la nota de un enlace puede bajar de renglón (es texto libre: sin corte, una nota larga se encima con el nombre)", () => {
     const file = path.join(SRC, "components/layout-engine/Blocks.module.scss");
     const css = readFileSync(file, "utf8");
