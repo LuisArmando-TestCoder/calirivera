@@ -90,18 +90,6 @@
   // el peso: la sombra en la tabla y la que da sobre la pared y el libro vecino
   box-shadow: 0 0.3rem 0.3rem -0.12rem oklch(0% 0 0 / 0.55), 0.35rem -0.1rem 0.7rem -0.25rem oklch(0% 0 0 / 0.4);
   @include motion { transition: transform 600ms var(--ease-out), box-shadow 600ms var(--ease-out); }
-
-  // la cabezada: la cinta rayada que asoma arriba del lomo
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0 22% auto;
-    height: 0.24rem;
-    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-    background: repeating-linear-gradient(90deg, var(--c-hilo) 0 2px, var(--c-vino) 2px 4px);
-    opacity: 0.75;
-    pointer-events: none;
-  }
 }
 // los filetes: un par de líneas estampadas arriba y abajo del título
 .fillet {
