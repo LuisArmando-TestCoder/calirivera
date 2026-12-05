@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { coverTexture, hash, pitchOf, spineOf } from "../src/lib/books/spine";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { COVER_LAYOUTS, coverLayoutOf, coverTexture, hash, pitchOf, spineOf } from "../src/lib/books/spine";
 
 const svgOf = (texture: string) => decodeURIComponent(texture.slice('url("data:image/svg+xml,'.length, -2));
 const grainOf = (texture: string) => svgOf(texture).match(/baseFrequency="([\d.]+) ([\d.]+)"/)!.slice(1).map(Number);
@@ -79,5 +81,28 @@ describe("cómo suena un libro al sacarlo", () => {
   it("cada libro lleva su tono", () => {
     const { height, thickness, pitch } = spineOf("plegaria", 0);
     expect(pitch).toBe(pitchOf({ height, thickness }));
+  });
+});
+
+describe("la tapa: cómo se componen el título, el autor, el año y la editorial", () => {
+  const shelf = Array.from({ length: 16 }, (_, position) => spineOf(`libro-${position}`, position));
+
+  it("dos libros vecinos nunca repiten la composición", () => {
+    shelf.slice(1).forEach((book, i) => expect(book.layout, `lugares ${i} y ${i + 1}`).not.toBe(shelf[i].layout));
+  });
+
+  it("se ven todas, desde los primeros libros", () => {
+    expect(new Set(shelf.slice(0, COVER_LAYOUTS.length).map((book) => book.layout)).size).toBe(COVER_LAYOUTS.length);
+  });
+
+  it("un mismo color de tapa no cae siempre con la misma composición", () => {
+    const ink = shelf.filter((book) => book.cover === "ink").map((book) => book.layout);
+    expect(new Set(ink).size).toBeGreaterThan(1);
+  });
+
+  it("cada composición tiene su estilo (sin él, la tapa saldría sin componer)", () => {
+    const css = readFileSync(path.resolve(__dirname, "../src/app/catalogos-and-proyectos/catalogos.module.scss"), "utf8");
+    for (const layout of COVER_LAYOUTS) expect(css, layout).toContain(`&[data-layout="${layout}"]`);
+    expect(COVER_LAYOUTS).toContain(coverLayoutOf(0));
   });
 });

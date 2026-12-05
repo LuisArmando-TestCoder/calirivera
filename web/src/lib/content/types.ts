@@ -158,6 +158,10 @@ export interface CatalogProject extends Publishable {
   kind: "catalog" | "project" | "exhibition";
   title: string;
   year?: number | string;
+  /** Quién firma el catálogo; si falta, el artista del sitio. */
+  author?: string;
+  /** Editorial o pie de imprenta («Edición del autor», un museo, una galería…). */
+  publisher?: string;
   summary?: string;
   cover?: ImageAsset;
   /** PDF or external link of the catalog. */

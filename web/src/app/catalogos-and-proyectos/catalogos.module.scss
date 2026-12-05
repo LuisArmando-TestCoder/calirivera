@@ -77,8 +77,8 @@
     &:hover .volume, &:focus-visible .volume {
       --book-tilt: -4deg;
       --book-lift: -0.3rem;
-      --book-pull: 5.4rem;
-      --book-turn: -27deg;
+      --book-pull: 6rem;
+      --book-turn: -50deg; // lo bastante de frente como para leer la tapa
       transition:
         --book-tilt 260ms var(--ease-out),
         --book-lift 620ms var(--ease-out) 70ms,
@@ -126,18 +126,81 @@
     var(--texture),
     var(--cover);
   box-shadow: inset 0 0 0 1px oklch(0% 0 0 / 0.25);
-  // un recuadro estampado, como los filetes del lomo
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 9% 11%;
-    border: 1px solid var(--foil);
-    outline: 1px solid var(--foil);
-    outline-offset: 3px;
-    opacity: 0.55;
-  }
+  // La tapa mide según el libro: lo de adentro se mide contra ella (cqi), no contra la pantalla.
+  // Ojo: en este mismo bloque cqi NO es la tapa (un contenedor no se mide contra sí mismo); por eso los
+  // márgenes van en los hijos y lo que es de la tapa va en porcentajes (tests/css-rules lo vigila).
+  container-type: size;
+  display: flex; flex-direction: column;
+  color: var(--foil);
+  text-align: center;
   @include motion { transition: visibility 0s 480ms; } // se esconde recién cuando el libro volvió a su lugar
+
+  // ----- las composiciones (lib/books/spine.ts: COVER_LAYOUTS); los libros vecinos no la repiten -----
+  // classic: centrada, dentro de un recuadro estampado como los filetes del lomo
+  &[data-layout="classic"] {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 4% 7%;
+      border: 1px solid var(--foil);
+      outline: 1px solid var(--foil);
+      outline-offset: 3px;
+      opacity: 0.55;
+    }
+    .coverHead { margin-top: 32cqi; gap: 9cqi; }
+    .coverTitle::after { content: ""; display: block; width: 22cqi; height: 1px; margin: 8cqi auto 0; background: currentColor; opacity: 0.7; }
+    .coverFoot { margin-bottom: 16cqi; }
+  }
+  // plate: una cartela de papel pegada en la tapa, con el título y el autor en tinta
+  &[data-layout="plate"] {
+    .coverHead {
+      flex-direction: column-reverse;
+      margin-top: 22cqi;
+      padding: 8cqi 6cqi;
+      gap: 5cqi;
+      color: var(--c-tinta);
+      background: var(--c-papel);
+      outline: 1px solid oklch(from var(--c-tinta) l c h / 0.5);
+      outline-offset: -3px;
+      box-shadow: 0 1px 2px oklch(0% 0 0 / 0.4);
+    }
+    .coverTitle { font-size: 11cqi; text-shadow: none; }
+  }
+  // band: una faja del color del estampado cruza la tapa de lado a lado, con el título calado
+  &[data-layout="band"] {
+    .coverHead { margin-block: auto; gap: 7cqi; }
+    .coverTitle {
+      margin-inline: -11cqi;
+      padding: 7cqi 9cqi;
+      color: var(--cover);
+      background: var(--foil);
+      text-shadow: none;
+    }
+    .coverFoot { margin-top: 0; }
+  }
+  // foot: moderna; todo a la izquierda, con un filo del color del estampado: el pie de imprenta arriba y el título grande abajo
+  &[data-layout="foot"] {
+    text-align: left;
+    &::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3%; background: var(--foil); }
+    .coverFoot { order: -1; margin-block: 12cqi 0; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; }
+    .coverHead { flex-direction: column-reverse; margin-block: auto 12cqi; gap: 5cqi; }
+    .coverTitle { font-size: 15cqi; }
+  }
 }
+.coverHead, .coverFoot { position: relative; display: flex; flex-direction: column; margin-inline: 11cqi; }
+.coverHead { margin-top: 12cqi; }
+.coverFoot { margin-block: auto 12cqi; gap: 2.5cqi; }
+.coverTitle {
+  @include display(60, 800);
+  font-size: 13cqi;
+  line-height: 0.95;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  // estampado, como en el lomo
+  text-shadow: 0 1px 0 oklch(0% 0 0 / calc(0.45 * var(--shade))), 0 -1px 0 oklch(100% 0 0 / 0.08);
+}
+.coverAuthor, .coverImprint, .coverYear { @include label; font-size: max(5.2cqi, 0.5rem); line-height: 1.25; letter-spacing: 0.12em; }
+.coverImprint, .coverYear { opacity: 0.85; }
 // el canto de arriba: las hojas entre las dos tapas, saliendo hacia atrás desde el borde de arriba del lomo
 .pages {
   --board: 7%; // el grosor de cada tapa, visto desde arriba

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EditableList, EditableText } from "@/components/cms/editable";
+import { EditableHidden, EditableList, EditableText } from "@/components/cms/editable";
 import { SectionRenderer } from "@/components/layout-engine/SectionRenderer";
 import { NarrationSlot } from "@/components/narration/NarrationSlot";
 import { spineOf, WOOD_GRAIN } from "@/lib/books/spine";
-import { getPage, listCatalogs } from "@/lib/content/repo";
+import { getPage, getSettings, listCatalogs } from "@/lib/content/repo";
 import s from "./catalogos.module.scss";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Catalogos() {
-  const [page, all] = await Promise.all([getPage("catalogos-and-proyectos"), listCatalogs()]);
+  const [page, all, site] = await Promise.all([getPage("catalogos-and-proyectos"), listCatalogs(), getSettings()]);
   const catalogs = all.filter((c) => c.kind === "catalog");
   const projects = all.filter((c) => c.kind !== "catalog");
   const intro = page?.sections.find((x) => x.id === "intro");
@@ -31,6 +31,7 @@ export default async function Catalogos() {
         <EditableList path="catalogs" itemType="catalog" className={s.shelf}>
           {catalogs.map((c, i) => {
             const spine = spineOf(c.id, i);
+            const author = c.author || site.siteName;
             return (
               <a
                 key={c.id}
@@ -49,12 +50,26 @@ export default async function Catalogos() {
                     <span className={s.fillet} aria-hidden />
                     <EditableText path={`catalogs/${c.id}#title`} value={c.title} className={s.spineTitle} />
                     <span className={s.fillet} aria-hidden />
-                    {c.year && <span className={s.spineYear}>{String(c.year)}</span>}
+                    {c.year && <EditableText path={`catalogs/${c.id}#year`} value={String(c.year)} className={s.spineYear} />}
                   </span>
-                  <span className={s.cover} aria-hidden />
+                  {/* La tapa: lo que se ve al sacar el libro. El título y el año se editan en el lomo; acá, el autor y la editorial. */}
+                  <span className={s.cover} data-layout={spine.layout} aria-hidden>
+                    <span className={s.coverHead}>
+                      <EditableText path={`catalogs/${c.id}#author`} value={author} className={s.coverAuthor} />
+                      <span className={s.coverTitle}>{c.title}</span>
+                    </span>
+                    <span className={s.coverFoot}>
+                      {c.publisher ? (
+                        <EditableText path={`catalogs/${c.id}#publisher`} value={c.publisher} className={s.coverImprint} />
+                      ) : (
+                        <EditableHidden path={`catalogs/${c.id}#publisher`} value="" label="Editorial" />
+                      )}
+                      {c.year && <span className={s.coverYear}>{String(c.year)}</span>}
+                    </span>
+                  </span>
                   <span className={s.pages} aria-hidden />
                 </span>
-                <span className="visually-hidden">, leer el catálogo{c.summary ? ` (${c.summary})` : ""}</span>
+                <span className="visually-hidden">, de {author}{c.publisher ? `, ${c.publisher}` : ""}: leer el catálogo{c.summary ? ` (${c.summary})` : ""}</span>
               </a>
             );
           })}

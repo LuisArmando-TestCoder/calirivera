@@ -313,6 +313,8 @@ export const COLLECTION_DEFS: Record<ContentCollection, CollectionDef> = {
         ],
       },
       { name: "year", label: "Año", type: "text", max: 20, quick: true },
+      { name: "author", label: "Autor (en la tapa del libro)", type: "text", max: 80, placeholder: "Cali Rivera" },
+      { name: "publisher", label: "Editorial (en la tapa del libro)", type: "text", max: 80, placeholder: "Edición del autor, un museo, una galería…" },
       { name: "summary", label: "Resumen", type: "textarea", max: 600, rows: 3, quick: true },
       { name: "cover", label: "Portada", type: "image" },
       { name: "fileUrl", label: "Enlace al PDF", type: "url", placeholder: "https://…" },

@@ -47,6 +47,15 @@ describe("reglas de CSS", () => {
     expect(bad, "Juntá todo en un solo transform; si cada parte necesita su tiempo, usá variables registradas (@property).").toEqual([]);
   });
 
+  it("un contenedor no usa unidades cq en su propio bloque (ahí no se miden contra él, sino contra la pantalla)", () => {
+    const bad = scssFiles(SRC).flatMap((file) =>
+      blocks(readFileSync(file, "utf8"))
+        .filter(({ decls }) => /(^|[;\s])container-type:/.test(decls) && /\d(cqw|cqh|cqi|cqb|cqmin|cqmax)\b/.test(decls))
+        .map(({ line }) => `${path.relative(SRC, file)}:${line}`),
+    );
+    expect(bad, "Poné esas medidas en los hijos, o usá porcentajes en el contenedor.").toEqual([]);
+  });
+
   it("en el estante nada se pinta después del libro (un ::after de .spine queda encima y lo cruza como una raya)", () => {
     const css = readFileSync(path.join(SRC, "app/catalogos-and-proyectos/catalogos.module.scss"), "utf8");
     const start = css.indexOf("\n.spine {");

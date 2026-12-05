@@ -12,6 +12,25 @@ export type Cover = "ink" | "wine" | "gold" | "paper";
 /** El orden en que se alternan las tapas a lo largo del estante. */
 const COVERS: Cover[] = ["ink", "wine", "gold", "paper"];
 
+/**
+ * Cómo se compone la tapa (lo que se ve al sacar el libro): título, autor, año y editorial.
+ *  · classic: centrada, dentro de un recuadro estampado; el autor arriba, el pie de imprenta abajo
+ *  · plate:   una cartela de papel pegada, con el título y el autor; el resto estampado al pie
+ *  · band:    una faja del color del estampado cruza la tapa con el título
+ *  · foot:    moderna: todo a la izquierda, el título grande abajo y el pie de imprenta arriba
+ */
+export const COVER_LAYOUTS = ["classic", "plate", "band", "foot"] as const;
+export type CoverLayout = (typeof COVER_LAYOUTS)[number];
+/**
+ * La composición de la tapa según el lugar del libro en el estante. Las composiciones se turnan, así dos
+ * vecinos nunca la repiten; y en cada vuelta el turno se corre uno, así un mismo color de tapa (que también
+ * va por turnos) no cae siempre con la misma composición.
+ */
+export function coverLayoutOf(position: number): CoverLayout {
+  const round = Math.floor(position / COVER_LAYOUTS.length);
+  return COVER_LAYOUTS[(position + round) % COVER_LAYOUTS.length];
+}
+
 export interface Spine {
   cover: Cover;
   /** Alto, en porcentaje del alto del estante. */
@@ -22,6 +41,8 @@ export interface Spine {
   texture: string;
   /** Con qué tono suena al sacarlo del estante: más grave cuanto más grande es el libro. */
   pitch: number;
+  /** Cómo se compone la tapa. */
+  layout: CoverLayout;
 }
 
 interface Material {
@@ -95,7 +116,8 @@ export function spineOf(id: string, position: number): Spine {
   const cover = COVERS[position % COVERS.length];
   const height = HEIGHT.min + (seed % HEIGHT.range);
   const thickness = round(THICKNESS.min + (((seed >>> 8) % 100) / 100) * THICKNESS.range);
-  return { cover, height, thickness, texture: coverTexture(cover, { height, thickness }, seed), pitch: pitchOf({ height, thickness }) };
+  const size = { height, thickness };
+  return { cover, ...size, texture: coverTexture(cover, size, seed), pitch: pitchOf(size), layout: coverLayoutOf(position) };
 }
 
 /** La madera del estante: el mismo ruido, estirado a lo largo como la veta. */
