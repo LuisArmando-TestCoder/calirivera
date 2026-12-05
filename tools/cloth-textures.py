@@ -39,7 +39,8 @@ TEXTURE = "stretch_poplin"
 INK = (38, 26, 14)  # --c-tinta
 GOLD = (199, 160, 77)  # --c-ocre
 BRONZE = (118, 84, 18)  # --c-bronce
-PALE_GOLD = (243, 226, 172)  # el oro, aclarado
+LIT_INK = (112, 86, 52)  # el café con luz: algodón tibio, no metal
+LIT_GOLD = (224, 192, 116)  # el oro con luz
 DEEP_INK = (14, 9, 4)  # más oscuro que --c-tinta
 
 
@@ -53,20 +54,22 @@ class Cloth:
     shade: tuple[int, int, int]  # el hilo que le da la espalda
     guarded: str  # "light" o "shade": el tono que le quita contraste al texto de esa superficie
     budget: float  # promedio máximo de ese tono en una ventana de WINDOW px
-    sharpness: float  # cuánto se concentra el brillo en los hilos que más miran a la luz
+    sharpness: float  # 1: la luz se reparte pareja; más alto, se concentra en los hilos que más la miran
 
 
+# La luz es mate, como la de una lámpara sobre una tela: se reparte por todo el hilo que mira hacia ella y
+# queda dentro de la trama. (Antes era un brillo de oro concentrado en pocos hilos, y se veía metálico.)
 CLOTHS = (
-    # sobre el café, pocos hilos de oro que brillan (ahí hay texto claro y texto de oro)
-    Cloth(WEAVE, base=INK, light=GOLD, shade=DEEP_INK, guarded="light", budget=0.075, sharpness=5.0),
-    # sobre el oro la luz tiene que aclarar: brillo ancho y poca sombra (ahí hay texto oscuro)
-    Cloth(f"{WEAVE}-gold", base=GOLD, light=PALE_GOLD, shade=BRONZE, guarded="shade", budget=0.07, sharpness=1.6),
+    # sobre el café se cuida cuánta luz hay junta: ahí hay texto claro y texto de oro
+    Cloth(WEAVE, base=INK, light=LIT_INK, shade=DEEP_INK, guarded="light", budget=0.3, sharpness=1.15),
+    # sobre el oro se cuida la sombra: ahí hay texto oscuro
+    Cloth(f"{WEAVE}-gold", base=GOLD, light=LIT_GOLD, shade=BRONZE, guarded="shade", budget=0.07, sharpness=1.15),
 )
 
 TILE_WIDTH = 512
 LIGHT = np.array([-1.0, 1.0, 0.9])  # desde arriba a la izquierda (en GL, +y es arriba)
 RELIEF = 1.1  # pendiente a la que se lleva el relieve más marcado (es un mapa muy suave)
-LIGHT_PEAK = 0.95  # opacidad máxima de un hilo claro
+LIGHT_PEAK = 0.85  # opacidad máxima de un hilo claro
 SHADE_PEAK = 0.5
 WINDOW = 13
 QUALITY = 60  # es tela: el ruido de la compresión se pierde en la trama
@@ -108,11 +111,9 @@ def box_mean(values: np.ndarray, size: int) -> np.ndarray:
 def lighting(n: np.ndarray) -> dict[str, np.ndarray]:
     """Cuánto mira a la luz y cuánto le da la espalda cada punto de la trama (0 a 1)."""
     light = unit(LIGHT)
-    half = unit(light + np.array([0.0, 0.0, 1.0]))
-    relief = n @ light - light[2]  # 0 en la tela plana
-    glint = np.clip(n @ half, 0, 1) ** 28
+    relief = n @ light - light[2]  # 0 en la tela plana; es luz difusa: sin reflejo especular
     return {
-        "light": np.clip(np.clip(relief, 0, None) * 1.7 + glint * 0.6, 0, 1),
+        "light": np.clip(relief * 2.2, 0, 1),
         "shade": np.clip(-relief * 1.5, 0, 1) * SHADE_PEAK,
     }
 
@@ -144,7 +145,7 @@ def main() -> None:
         Image.fromarray(painted, "RGB").save(target, "WEBP", quality=QUALITY, method=6)
         manifest["cloths"][cloth.name] = {
             "file": f"/textures/{target.name}", "width": painted.shape[1], "height": painted.shape[0], "bytes": target.stat().st_size,
-            "budget": cloth.budget, **measured,
+            "budget": cloth.budget, "thread": list(getattr(cloth, cloth.guarded)), **measured,
         }
         print(cloth.name, painted.shape[1], "x", painted.shape[0], target.stat().st_size, "bytes", measured)
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

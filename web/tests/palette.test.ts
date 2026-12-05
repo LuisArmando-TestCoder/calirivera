@@ -50,23 +50,28 @@ const over = (top: number, alpha: number, bottom: number) => top * alpha + botto
 const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 
 // Las telas (mixin cloth) dejan ver su trama bajo la luz del puntero. La trama cambia el fondo sobre el que hay
-// texto: sobre el café lo aclara con hilos de oro (y ahí hay texto claro y texto de oro); sobre el oro lo
-// oscurece con hilos de bronce (y ahí hay texto oscuro). Lo que se vigila es cuánto de ese tono hay junto, en
-// una ventana del tamaño de un trazo de letra: lo mide tools/cloth-textures.py al hornear y lo anota en el
-// manifiesto.
+// texto: sobre el café lo aclara (y ahí hay texto claro y texto de oro); sobre el oro lo oscurece (y ahí hay
+// texto oscuro). Lo que se vigila es cuánto de ese tono hay junto, en una ventana del tamaño de un trazo de
+// letra: tools/cloth-textures.py lo mide al hornear y anota en el manifiesto cuánto es y de qué color.
 describe("telas: el texto se lee bajo la luz", () => {
+  type Rgb = [number, number, number];
   const manifest = JSON.parse(readFileSync(join(SRC, "lib", "motion", "cloth-textures.json"), "utf8")) as {
-    cloths: Record<string, { guarded: "light" | "shade"; guardedLocal: number; budget: number; bytes: number }>;
+    cloths: Record<string, { guarded: "light" | "shade"; guardedLocal: number; budget: number; thread: Rgb; bytes: number }>;
+  };
+  /** Luminancia relativa (WCAG) de un color sRGB de 0 a 255. */
+  const luminanceOfRgb = (rgb: Rgb) => {
+    const [r, g, b] = rgb.map((channel) => channel / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   };
   const mutedOf = (tone: string): Oklch => {
     const found = tokens.match(new RegExp(`\\$name == ${tone} \\{[^}]*--c-muted: oklch\\(([\\d.]+)% ([\\d.]+) ([\\d.]+)\\)`));
     if (!found) throw new Error(`No encontré el texto secundario del tono ${tone}`);
     return [Number(found[1]) / 100, Number(found[2]), Number(found[3])];
   };
-  // de cada fondo: su color liso, el hilo que se cuida y los textos que lleva encima
+  // de cada fondo: su color liso y los textos que lleva encima
   const SURFACE = {
-    light: { base: token("tinta"), thread: token("ocre"), texts: [token("hilo"), mutedOf("ink"), token("ocre")] },
-    shade: { base: token("ocre"), thread: token("bronce"), texts: [token("tinta"), mutedOf("clay")] },
+    light: { base: token("tinta"), texts: [token("hilo"), mutedOf("ink"), token("ocre")] },
+    shade: { base: token("ocre"), texts: [token("tinta"), mutedOf("clay")] },
   };
 
   it("hay una tela para el café y otra para el oro", () => {
@@ -74,8 +79,8 @@ describe("telas: el texto se lee bajo la luz", () => {
   });
 
   it.each(Object.entries(manifest.cloths))("%s: todo su texto cumple WCAG AA donde la trama más lo complica", (_, cloth) => {
-    const { base, thread, texts } = SURFACE[cloth.guarded];
-    const worst = over(luminance(thread), cloth.guardedLocal, luminance(base));
+    const { base, texts } = SURFACE[cloth.guarded];
+    const worst = over(luminanceOfRgb(cloth.thread), cloth.guardedLocal, luminance(base));
     expect(cloth.guardedLocal).toBeLessThanOrEqual(cloth.budget);
     for (const text of texts) expect(ratio(luminance(text), worst)).toBeGreaterThanOrEqual(4.5);
   });
