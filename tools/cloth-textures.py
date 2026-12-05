@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
-"""Telas café: hornea, a partir de mapas de normales de telas reales, las texturas que dejan ver el oro.
+"""Telas del sitio: hornea, a partir del mapa de normales de una tela real, la trama que aparece bajo la luz.
 
-Los fondos café del sitio ([data-cloth="ink"], ver globals.scss) son tela de algodón con bordados, que solo
-se deja ver donde pasa la luz del puntero. El relieve no está dibujado a mano: sale de mapas de normales de telas fotografiadas (Poly Haven, licencia CC0).
-Acá se los ilumina una vez, desde arriba a la izquierda, y se guarda el resultado como un mosaico sobre el café
-del sitio: oro donde el hilo mira a la luz, sombra donde le da la espalda. El navegador solo repite una imagen
-chica (opaca: así se comprime como una foto y pesa una fracción de lo que pesaría con transparencia).
+Los fondos café ([data-cloth="ink"]) y los de oro ([data-cloth="gold"]) son lisos; la tela solo se deja ver
+donde pasa la luz del puntero (ver globals.scss y ClothLight). El relieve no está dibujado a mano: sale del mapa
+de normales de una popelina de algodón fotografiada (Poly Haven, licencia CC0). Acá se lo ilumina una vez,
+desde arriba a la izquierda, y se guarda un mosaico por fondo: sobre cada color liso, un tono claro donde el
+hilo mira a la luz y uno oscuro donde le da la espalda. El navegador solo repite una imagen chica (opaca: así
+se comprime como una foto y pesa una fracción de lo que pesaría con transparencia).
 
-Para que el texto se siga leyendo, el oro tiene un presupuesto: su promedio en cualquier ventana del tamaño de
-un trazo de letra no pasa de LOCAL_BUDGET. Lo que quedó se anota en el manifiesto y lo vigila
-web/tests/palette.test.ts.
+Para que el texto se siga leyendo, en cada fondo se cuida el tono que le quita contraste al texto: sobre el
+café, el claro (el texto es claro); sobre el oro, el oscuro (el texto es oscuro). Su promedio en cualquier
+ventana del tamaño de un trazo de letra no pasa del presupuesto de esa tela. Lo que quedó se anota en el
+manifiesto y lo vigila web/tests/palette.test.ts.
 
 Uso:  python3 -I tools/cloth-textures.py [--cache DIR]
-      (baja los mapas a DIR si no están; por defecto tools/.cache/normals, que no se versiona)
+      (baja el mapa a DIR si no está; por defecto tools/.cache/normals, que no se versiona)
 """
 import argparse
 import json
 import urllib.request
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -28,24 +31,45 @@ MANIFEST = ROOT / "web/src/lib/motion/cloth-textures.json"
 SOURCE = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/{id}/{id}_nor_gl_1k.jpg"
 PAGE = "https://polyhaven.com/a/{id}"
 
-# nombre de la trama en el sitio → textura de Poly Haven.
-# Quedó una sola: se probaron también dos jacquard bordados y un piqué, y la que gustó fue la popelina.
-WEAVES = {
-    "poplin": "stretch_poplin",  # algodón de trama apretada
-}
+# La trama del sitio y la textura de Poly Haven de la que sale.
+# Se probaron también dos jacquard bordados y un piqué; la que gustó fue la popelina.
+WEAVE = "poplin"
+TEXTURE = "stretch_poplin"
+
+INK = (38, 26, 14)  # --c-tinta
+GOLD = (199, 160, 77)  # --c-ocre
+BRONZE = (118, 84, 18)  # --c-bronce
+PALE_GOLD = (243, 226, 172)  # el oro, aclarado
+DEEP_INK = (14, 9, 4)  # más oscuro que --c-tinta
+
+
+@dataclass(frozen=True)
+class Cloth:
+    """La trama sobre un fondo: con qué colores se pinta y qué tono hay que cuidar para que el texto se lea."""
+
+    name: str  # el mosaico queda en cloth-<name>.webp
+    base: tuple[int, int, int]  # el color liso de la superficie
+    light: tuple[int, int, int]  # el hilo que mira a la luz
+    shade: tuple[int, int, int]  # el hilo que le da la espalda
+    guarded: str  # "light" o "shade": el tono que le quita contraste al texto de esa superficie
+    budget: float  # promedio máximo de ese tono en una ventana de WINDOW px
+    sharpness: float  # cuánto se concentra el brillo en los hilos que más miran a la luz
+
+
+CLOTHS = (
+    # sobre el café, pocos hilos de oro que brillan (ahí hay texto claro y texto de oro)
+    Cloth(WEAVE, base=INK, light=GOLD, shade=DEEP_INK, guarded="light", budget=0.075, sharpness=5.0),
+    # sobre el oro la luz tiene que aclarar: brillo ancho y poca sombra (ahí hay texto oscuro)
+    Cloth(f"{WEAVE}-gold", base=GOLD, light=PALE_GOLD, shade=BRONZE, guarded="shade", budget=0.07, sharpness=1.6),
+)
 
 TILE_WIDTH = 512
-INK = np.array([38, 26, 14], dtype=np.float64)  # --c-tinta: el café de fondo
-GOLD = np.array([199, 160, 77], dtype=np.float64)  # --c-ocre
-SHADOW = np.array([14, 9, 4], dtype=np.float64)  # más oscuro que --c-tinta
 LIGHT = np.array([-1.0, 1.0, 0.9])  # desde arriba a la izquierda (en GL, +y es arriba)
-RELIEF = 1.1  # pendiente a la que se lleva el relieve más marcado de cada tela (son mapas muy suaves)
-PEAK = 0.95  # opacidad máxima de un hilo de oro: pocos hilos, pero que brillen
-SHARPNESS = 5.0  # cuánto se concentra el oro en los hilos que más miran a la luz
-LOCAL_BUDGET = 0.075  # promedio máximo de oro en una ventana de WINDOW px
+RELIEF = 1.1  # pendiente a la que se lleva el relieve más marcado (es un mapa muy suave)
+LIGHT_PEAK = 0.95  # opacidad máxima de un hilo claro
+SHADE_PEAK = 0.5
 WINDOW = 13
-SHADOW_MAX = 0.5
-QUALITY = 68  # es tela: el ruido de la compresión se pierde en la trama
+QUALITY = 60  # es tela: el ruido de la compresión se pierde en la trama
 
 
 def unit(v: np.ndarray) -> np.ndarray:
@@ -81,21 +105,30 @@ def box_mean(values: np.ndarray, size: int) -> np.ndarray:
     return out
 
 
-def bake(n: np.ndarray) -> tuple[np.ndarray, dict]:
-    """La tela iluminada, sobre el café del sitio, y cuánto oro quedó."""
+def lighting(n: np.ndarray) -> dict[str, np.ndarray]:
+    """Cuánto mira a la luz y cuánto le da la espalda cada punto de la trama (0 a 1)."""
     light = unit(LIGHT)
     half = unit(light + np.array([0.0, 0.0, 1.0]))
     relief = n @ light - light[2]  # 0 en la tela plana
     glint = np.clip(n @ half, 0, 1) ** 28
-    gold = np.clip(np.clip(relief, 0, None) * 1.7 + glint * 0.6, 0, 1) ** SHARPNESS * PEAK
-    shadow = np.clip(-relief * 1.5, 0, 1) * SHADOW_MAX
-    # el presupuesto de legibilidad: si en algún lugar hay demasiado oro junto, se baja todo el oro
-    local = box_mean(gold, WINDOW).max()
-    gold *= min(1.0, LOCAL_BUDGET / max(local, 1e-9))
-    shaded = INK + (SHADOW - INK) * shadow[..., None]
-    cloth = shaded + (GOLD - shaded) * gold[..., None]
-    measured = {"goldPeak": round(float(gold.max()), 4), "goldLocal": round(float(box_mean(gold, WINDOW).max()), 4)}
-    return cloth.round().clip(0, 255).astype(np.uint8), measured
+    return {
+        "light": np.clip(np.clip(relief, 0, None) * 1.7 + glint * 0.6, 0, 1),
+        "shade": np.clip(-relief * 1.5, 0, 1) * SHADE_PEAK,
+    }
+
+
+def paint(tones: dict[str, np.ndarray], cloth: Cloth) -> tuple[np.ndarray, dict]:
+    """La trama pintada sobre el color liso de una superficie, y cuánto quedó del tono que se cuida."""
+    tones = {"light": tones["light"] ** cloth.sharpness * LIGHT_PEAK, "shade": tones["shade"]}
+    # el presupuesto de legibilidad: si en algún lugar hay demasiado de ese tono junto, se lo baja entero
+    local = box_mean(tones[cloth.guarded], WINDOW).max()
+    tones[cloth.guarded] = tones[cloth.guarded] * min(1.0, cloth.budget / max(local, 1e-9))
+    base, light, shade = (np.array(colour, dtype=np.float64) for colour in (cloth.base, cloth.light, cloth.shade))
+    shaded = base + (shade - base) * tones["shade"][..., None]
+    painted = shaded + (light - shaded) * tones["light"][..., None]
+    guarded = tones[cloth.guarded]
+    measured = {"guarded": cloth.guarded, "guardedLocal": round(float(box_mean(guarded, WINDOW).max()), 4), "guardedPeak": round(float(guarded.max()), 4)}
+    return painted.round().clip(0, 255).astype(np.uint8), measured
 
 
 def main() -> None:
@@ -103,16 +136,17 @@ def main() -> None:
     parser.add_argument("--cache", type=Path, default=ROOT / "tools/.cache/normals")
     cache = parser.parse_args().cache
     OUT.mkdir(parents=True, exist_ok=True)
-    manifest = {"license": "CC0 1.0 (Poly Haven)", "localBudget": LOCAL_BUDGET, "window": WINDOW, "weaves": {}}
-    for weave, texture in WEAVES.items():
-        cloth, measured = bake(normals(fetch(texture, cache)))
-        target = OUT / f"cloth-{weave}.webp"
-        Image.fromarray(cloth, "RGB").save(target, "WEBP", quality=QUALITY, method=6)
-        manifest["weaves"][weave] = {
-            "file": f"/textures/{target.name}", "width": cloth.shape[1], "height": cloth.shape[0], "bytes": target.stat().st_size,
-            "source": PAGE.format(id=texture), **measured,
+    tones = lighting(normals(fetch(TEXTURE, cache)))
+    manifest = {"license": "CC0 1.0 (Poly Haven)", "source": PAGE.format(id=TEXTURE), "window": WINDOW, "cloths": {}}
+    for cloth in CLOTHS:
+        painted, measured = paint(tones, cloth)
+        target = OUT / f"cloth-{cloth.name}.webp"
+        Image.fromarray(painted, "RGB").save(target, "WEBP", quality=QUALITY, method=6)
+        manifest["cloths"][cloth.name] = {
+            "file": f"/textures/{target.name}", "width": painted.shape[1], "height": painted.shape[0], "bytes": target.stat().st_size,
+            "budget": cloth.budget, **measured,
         }
-        print(weave, cloth.shape[1], "x", cloth.shape[0], target.stat().st_size, "bytes", measured)
+        print(cloth.name, painted.shape[1], "x", painted.shape[0], target.stat().st_size, "bytes", measured)
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 

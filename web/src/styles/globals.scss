@@ -31,16 +31,12 @@ body {
 @property --light-x { syntax: "<length-percentage>"; inherits: false; initial-value: 62%; }
 @property --light-y { syntax: "<length-percentage>"; inherits: false; initial-value: 28%; }
 @property --light-on { syntax: "<number>"; inherits: false; initial-value: 0; }
+// Las dos telas son lisas hasta que pasa la luz, y llevan la misma trama: una sobre el café, otra sobre el oro.
 // `html` delante: gana a los fondos lisos que cada componente trae en su hoja.
-html [data-cloth="gold"] {
-  @include gold-cloth;
-  @include motion { transition: --light-x 0.9s var(--ease-out), --light-y 0.9s var(--ease-out); }
-}
-
-// La tela café: lisa hasta que pasa la luz. Una sola trama en todo el sitio, la popelina de algodón.
-html [data-cloth="ink"] {
-  @include ink-cloth;
-  // la luz se enciende rápido (data-lit lo pone ClothLight mientras el puntero se mueve) y se apaga despacio
+html [data-cloth="ink"] { @include cloth(var(--c-tinta), $weave); }
+html [data-cloth="gold"] { @include cloth(var(--c-ocre), "#{$weave}-gold"); }
+// la luz se enciende rápido (data-lit lo pone ClothLight mientras el puntero se mueve) y se apaga despacio
+html [data-cloth] {
   @include motion {
     transition: --light-x 0.5s var(--ease-out), --light-y 0.5s var(--ease-out), --light-on 1.6s var(--ease-out);
     &[data-lit] { transition-duration: 0.5s, 0.5s, 0.35s; }

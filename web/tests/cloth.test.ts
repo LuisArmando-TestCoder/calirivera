@@ -20,19 +20,25 @@ describe("la luz de las telas sigue al puntero", () => {
   });
 });
 
-// La trama del café no está siempre a la vista: sin luz (--light-on en 0, su valor inicial) el fondo es liso.
-describe("la tela café solo se ve con la luz", () => {
+// La trama no está siempre a la vista, ni en el café ni en el oro: sin luz (--light-on en 0, su valor inicial)
+// el fondo es liso.
+describe("las telas solo se ven con la luz", () => {
   const tokens = readFileSync(path.resolve(__dirname, "../src/styles/_tokens.scss"), "utf8");
   const globals = readFileSync(path.resolve(__dirname, "../src/styles/globals.scss"), "utf8");
-  const inkCloth = tokens.slice(tokens.indexOf("@mixin ink-cloth"), tokens.indexOf("$bp-s"));
+  const cloth = tokens.slice(tokens.indexOf("@mixin cloth"), tokens.indexOf("$bp-s"));
 
   it("la luz arranca apagada", () => {
     expect(globals).toMatch(/@property --light-on \{[^}]*initial-value: 0;/);
   });
 
-  it("el café que tapa la trama es opaco con la luz apagada y termina opaco lejos de ella", () => {
-    expect(inkCloth).toContain("calc(1 - var(--light-on))");
-    expect(inkCloth).toMatch(/var\(--c-tinta\)\s*\),\s*url\("\/textures\/cloth-/);
+  it("el color liso que tapa la trama es opaco con la luz apagada y termina opaco lejos de ella", () => {
+    expect(cloth).toContain("calc(1 - var(--light-on))");
+    expect(cloth).toMatch(/#\{\$colour\}\s*\),\s*url\("\/textures\/cloth-/);
+  });
+
+  it("el café y el oro usan ese mismo mecanismo, cada uno con su mosaico de la misma trama", () => {
+    expect(globals).toMatch(/\[data-cloth="ink"\] \{ @include cloth\(var\(--c-tinta\), \$weave\); \}/);
+    expect(globals).toMatch(/\[data-cloth="gold"\] \{ @include cloth\(var\(--c-ocre\), "#\{\$weave\}-gold"\); \}/);
   });
 });
 
@@ -66,8 +72,8 @@ describe("qué superficies llevan tela", () => {
   it("la trama que usa el sitio es la que se horneó, y su mosaico existe", () => {
     const tokens = readFileSync(path.resolve(__dirname, "../src/styles/_tokens.scss"), "utf8");
     const used = tokens.match(/\$weave: "(\w+)";/)?.[1];
-    expect(Object.keys(textures.weaves)).toEqual([used]);
-    for (const { file } of Object.values(textures.weaves)) expect(existsSync(path.resolve(__dirname, "../public", `.${file}`))).toBe(true);
+    expect(Object.keys(textures.cloths)).toEqual([used, `${used}-gold`]);
+    for (const { file } of Object.values(textures.cloths)) expect(existsSync(path.resolve(__dirname, "../public", `.${file}`))).toBe(true);
   });
 
   it("nadie elige otra trama: todas las superficies café llevan la misma tela", () => {

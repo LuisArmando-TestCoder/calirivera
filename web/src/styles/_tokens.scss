@@ -106,47 +106,25 @@
   @if $name == clay { --c-bg: var(--c-ocre); --c-fg: var(--c-tinta); --c-muted: oklch(32% 0.04 65); --c-accent: var(--c-tinta); --c-linea: oklch(from var(--c-tinta) l c h / 0.25); }
 }
 
-// Tela de oro: donde había oro liso ahora hay un paño tejido. De arriba hacia abajo:
-//  · la luz: un brillo redondo cuyo centro (--light-x, --light-y) sigue al puntero (ClothLight);
-//  · la trama: urdimbre, trama y la diagonal de la sarga, en hilos de 1 px;
-//  · el paño: un degradado de oro claro a oro añejo.
-// Para que el texto se siga leyendo, ningún punto del paño es más oscuro que el oro de la paleta (--c-ocre):
-// todos los degradados aclaran, y los hilos oscuros son casi transparentes. Lo comprueba tests/palette.test.ts.
-$cloth-lift: (0.075, 0.04, 0.025); // cuánto más claro que --c-ocre es cada parada del paño
-$cloth-thread: 0.05;               // opacidad de los hilos oscuros
-@mixin gold-cloth {
-  background-color: var(--c-ocre);
-  background-image:
-    radial-gradient(ellipse 38rem 30rem at var(--light-x) var(--light-y), oklch(95% 0.06 95 / 0.62), oklch(90% 0.085 92 / 0.24) 46%, transparent 74%),
-    repeating-linear-gradient(90deg, oklch(from var(--c-tinta) l c h / #{$cloth-thread}) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(0deg, oklch(100% 0 0 / 0.07) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(135deg, oklch(from var(--c-tinta) l c h / #{$cloth-thread}) 0 1px, transparent 1px 7px),
-    linear-gradient(
-      155deg,
-      oklch(from var(--c-ocre) calc(l + #{nth($cloth-lift, 1)}) c h),
-      oklch(from var(--c-ocre) calc(l + #{nth($cloth-lift, 2)}) c h) 52%,
-      oklch(from var(--c-ocre) calc(l + #{nth($cloth-lift, 3)}) c h)
-    );
-}
-
-// Tela café: los fondos oscuros son algodón con bordados de oro, pero la trama no está siempre a la vista: el
-// fondo es café liso y la tela aparece solo donde pasa la luz del puntero (ClothLight), con el oro de sus hilos
-// como color del brillo. El relieve sale de mapas de normales de telas reales, horneados por
-// tools/cloth-textures.py en un mosaico opaco y liviano. Es una sola trama en todo el sitio: popelina de algodón.
-$weave: "poplin";      // el nombre del mosaico (web/public/textures/cloth-<nombre>.webp)
+// Telas: los fondos café y los de oro son lisos, y son tela solo donde pasa la luz del puntero (ClothLight).
+// Ahí se abre, en redondo, el color liso que la tapa y aparece la trama: una popelina de algodón, la misma en
+// todo el sitio, con hilos claros donde mira a la luz y oscuros donde le da la espalda. El relieve sale del
+// mapa de normales de una tela real, horneado por tools/cloth-textures.py en un mosaico por fondo
+// (web/public/textures/cloth-<trama>.webp sobre el café, cloth-<trama>-gold.webp sobre el oro).
+$weave: "poplin";      // la trama
 $weave-size: 20rem;    // el ancho al que se repite
 $cloth-light: 17rem;   // radio de la luz que deja ver la tela
-@mixin ink-cloth {
-  background-color: var(--c-tinta);
-  // arriba, el café que tapa la tela: se abre en redondo donde está la luz, tanto como la luz esté encendida
+@mixin cloth($colour, $tile) {
+  background-color: $colour;
+  // arriba, el color liso que tapa la tela: se abre donde está la luz, tanto como la luz esté encendida
   background-image:
     radial-gradient(
       circle #{$cloth-light} at var(--light-x) var(--light-y),
-      oklch(from var(--c-tinta) l c h / calc(1 - var(--light-on))),
-      oklch(from var(--c-tinta) l c h / calc(1 - 0.6 * var(--light-on))) 50%,
-      var(--c-tinta)
+      oklch(from #{$colour} l c h / calc(1 - var(--light-on))),
+      oklch(from #{$colour} l c h / calc(1 - 0.6 * var(--light-on))) 50%,
+      #{$colour}
     ),
-    url("/textures/cloth-#{$weave}.webp");
+    url("/textures/cloth-#{$tile}.webp");
   background-size: auto, #{$weave-size} auto;
 }
 

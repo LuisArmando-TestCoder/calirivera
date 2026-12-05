@@ -49,46 +49,39 @@ function stylesheets(dir: string): string[] {
 const over = (top: number, alpha: number, bottom: number) => top * alpha + bottom * (1 - alpha);
 const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 
-// La tela de oro (mixin gold-cloth) reemplaza al oro liso: su punto más oscuro tiene que leerse igual de bien.
-describe("tela de oro", () => {
-  const lifts = tokens.match(/\$cloth-lift: \(([^)]+)\)/)?.[1].split(",").map(Number) ?? [];
-  const thread = Number(tokens.match(/\$cloth-thread: ([\d.]+)/)?.[1]);
-  const [l, c, h] = token("ocre");
-  // el peor caso: la parada menos clara del paño, bajo dos hilos oscuros cruzados y sin nada de brillo
-  const darkest = over(luminance(token("tinta")), thread, over(luminance(token("tinta")), thread, luminance([l + Math.min(...lifts), c, h])));
-
-  it("el paño nunca es más oscuro que el oro de la paleta", () => {
-    expect(lifts.length).toBe(3);
-    expect(Math.min(...lifts)).toBeGreaterThan(0);
-    expect(darkest).toBeGreaterThanOrEqual(luminance(token("ocre")));
-  });
-
-  it("el texto y el texto secundario se leen sobre el punto más oscuro (WCAG AA)", () => {
-    const muted = tokens.match(/\$name == clay \{[^}]*--c-muted: oklch\(([\d.]+)% ([\d.]+) ([\d.]+)\)/);
-    expect(muted).not.toBeNull();
-    expect(ratio(luminance(token("tinta")), darkest)).toBeGreaterThanOrEqual(4.5);
-    expect(ratio(luminance([Number(muted![1]) / 100, Number(muted![2]), Number(muted![3])]), darkest)).toBeGreaterThanOrEqual(4.5);
-  });
-});
-
-// La tela café (mixin ink-cloth) deja ver el oro entre los hilos. El oro aclara el fondo, y sobre ese fondo hay
-// texto claro y texto de oro: lo que se vigila es cuánto oro hay junto, en una ventana del tamaño de un trazo
-// de letra (lo mide tools/cloth-textures.py al hornear cada trama y lo anota en el manifiesto).
-describe("tela café", () => {
+// Las telas (mixin cloth) dejan ver su trama bajo la luz del puntero. La trama cambia el fondo sobre el que hay
+// texto: sobre el café lo aclara con hilos de oro (y ahí hay texto claro y texto de oro); sobre el oro lo
+// oscurece con hilos de bronce (y ahí hay texto oscuro). Lo que se vigila es cuánto de ese tono hay junto, en
+// una ventana del tamaño de un trazo de letra: lo mide tools/cloth-textures.py al hornear y lo anota en el
+// manifiesto.
+describe("telas: el texto se lee bajo la luz", () => {
   const manifest = JSON.parse(readFileSync(join(SRC, "lib", "motion", "cloth-textures.json"), "utf8")) as {
-    weaves: Record<string, { goldLocal: number; goldPeak: number; bytes: number }>;
+    cloths: Record<string, { guarded: "light" | "shade"; guardedLocal: number; budget: number; bytes: number }>;
   };
-  const mutedOnInk = tokens.match(/\$name == ink \{[^}]*--c-muted: oklch\(([\d.]+)% ([\d.]+) ([\d.]+)\)/);
+  const mutedOf = (tone: string): Oklch => {
+    const found = tokens.match(new RegExp(`\\$name == ${tone} \\{[^}]*--c-muted: oklch\\(([\\d.]+)% ([\\d.]+) ([\\d.]+)\\)`));
+    if (!found) throw new Error(`No encontré el texto secundario del tono ${tone}`);
+    return [Number(found[1]) / 100, Number(found[2]), Number(found[3])];
+  };
+  // de cada fondo: su color liso, el hilo que se cuida y los textos que lleva encima
+  const SURFACE = {
+    light: { base: token("tinta"), thread: token("ocre"), texts: [token("hilo"), mutedOf("ink"), token("ocre")] },
+    shade: { base: token("ocre"), thread: token("bronce"), texts: [token("tinta"), mutedOf("clay")] },
+  };
 
-  it.each(Object.entries(manifest.weaves))("%s: el texto claro, el secundario y el de oro se leen donde más oro hay (WCAG AA)", (_, weave) => {
-    const brightest = over(luminance(token("ocre")), weave.goldLocal, luminance(token("tinta")));
-    expect(mutedOnInk).not.toBeNull();
-    const muted: Oklch = [Number(mutedOnInk![1]) / 100, Number(mutedOnInk![2]), Number(mutedOnInk![3])];
-    for (const text of [luminance(token("hilo")), luminance(muted), luminance(token("ocre"))]) expect(ratio(text, brightest)).toBeGreaterThanOrEqual(4.5);
+  it("hay una tela para el café y otra para el oro", () => {
+    expect(Object.values(manifest.cloths).map((cloth) => cloth.guarded).sort()).toEqual(["light", "shade"]);
   });
 
-  it.each(Object.entries(manifest.weaves))("%s: el mosaico es liviano", (_, weave) => {
-    expect(weave.bytes).toBeLessThan(60_000);
+  it.each(Object.entries(manifest.cloths))("%s: todo su texto cumple WCAG AA donde la trama más lo complica", (_, cloth) => {
+    const { base, thread, texts } = SURFACE[cloth.guarded];
+    const worst = over(luminance(thread), cloth.guardedLocal, luminance(base));
+    expect(cloth.guardedLocal).toBeLessThanOrEqual(cloth.budget);
+    for (const text of texts) expect(ratio(luminance(text), worst)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(Object.entries(manifest.cloths))("%s: el mosaico es liviano", (_, cloth) => {
+    expect(cloth.bytes).toBeLessThan(60_000);
   });
 });
 
