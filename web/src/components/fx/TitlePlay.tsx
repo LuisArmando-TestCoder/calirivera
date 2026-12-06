@@ -64,10 +64,12 @@ export function TitlePlay() {
     // mueve una animación atada al scroll, o si vive en una lista que se desliza por dentro: en cualquiera de
     // esos casos la copia quedaría quieta en el lugar viejo, así que se retira apenas el título se mueve.
     // Y aunque nada se mueva, pasada media pantalla el lienzo ya no cubre lo que se ve.
+    // Una copia que nació cortada (el título no entraba entero en el lienzo) se retira al primer movimiento:
+    // quieta no se nota, pero al desplazar la página el título aparecería por la mitad.
     let y0 = scrollY;
     const onScroll = () => {
       if (!fx) return void (y0 = scrollY);
-      if (fx.moved() || Math.abs(scrollY - y0) > innerHeight * 0.5) stop();
+      if (fx.moved() || fx.partial() || Math.abs(scrollY - y0) > innerHeight * 0.5) stop();
     };
     // en captura: los scrolls de las listas de adentro no burbujean hasta la ventana
     addEventListener("scroll", onScroll, { passive: true, capture: true });

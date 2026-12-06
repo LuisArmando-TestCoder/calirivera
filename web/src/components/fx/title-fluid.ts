@@ -13,6 +13,7 @@ import * as THREE from "three/webgpu";
 import { clamp, float, max, mix, mx_noise_float, screenUV, sin, texture, time, uniform, vec2, vec3, vec4 } from "three/tsl";
 import { clearFire, reportFire } from "./fire-bus";
 import { createFluid } from "./fluid";
+import { frameShift, whole } from "./frame";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type N = any;
@@ -68,6 +69,8 @@ export type TitleFx = {
   stop: (soft?: boolean) => void;
   /** ¿algún título del lienzo se movió o cambió de tamaño desde que entró? (la copia ya no calza) */
   moved: () => boolean;
+  /** ¿la copia de algún título nació cortada? (no entraba entero en el lienzo: al desplazar la página se vería por la mitad) */
+  partial: () => boolean;
   poke: (e: PointerEvent) => void;
   /** suma un título al lienzo (si ya está, no hace nada) */
   add: (el: HTMLElement) => void;
@@ -76,9 +79,13 @@ export type TitleFx = {
 };
 
 export async function startTitleFluid(first: HTMLElement, onIdle: () => void): Promise<TitleFx> {
-  // el lienzo cubre la pantalla tal como está ahora, y viaja con la página al desplazarse
+  // El lienzo mide lo que la pantalla y viaja con la página al desplazarse. Va sobre la pantalla, salvo que el
+  // título asome a medias: entonces se corre lo justo para que entre entero (ver frame.ts).
   const box = new DOMRect(0, 0, document.documentElement.clientWidth, innerHeight);
-  const origin = { x: scrollX, y: scrollY };
+  const shift = frameShift(box, first.getBoundingClientRect());
+  const page = document.documentElement;
+  // sin salirse del final de la página: un lienzo más abajo la alargaría
+  const origin = { x: scrollX + shift.x, y: Math.min(scrollY + shift.y, Math.max(scrollY, page.scrollHeight - box.height)) };
   const dpr = Math.min(devicePixelRatio || 1, 2);
   const blend = blendOf(first);
 
@@ -135,12 +142,14 @@ export async function startTitleFluid(first: HTMLElement, onIdle: () => void): P
     if (held.has(el)) return true;
     const r = el.getBoundingClientRect();
     const b = here();
-    return blendOf(el) === blend && r.left >= b.left - 1 && r.right <= b.right + 1 && r.top >= b.top - 1 && r.bottom <= b.bottom + 1;
+    return blendOf(el) === blend && whole(r, b);
   };
+  let cut = false;
   const add = (el: HTMLElement) => {
     if (held.has(el)) return;
     held.set(el, [el.style.getPropertyValue("opacity"), el.style.getPropertyPriority("opacity")]);
     spots.set(el, docRect(el));
+    if (!whole(el.getBoundingClientRect(), here())) cut = true;
     rasterize(g, el, here());
     tex.needsUpdate = true;
     pending.push(el);
@@ -243,6 +252,7 @@ export async function startTitleFluid(first: HTMLElement, onIdle: () => void): P
     add,
     fits,
     moved,
+    partial: () => cut,
     stop(soft = false) {
       if (stopped) return;
       if (soft && !fading) {
