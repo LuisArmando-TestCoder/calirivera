@@ -6207,5 +6207,18 @@
   "color": "rgb(8 8 8)",
   "lowRes": true,
   "aiAltered": false
+ },
+ "legacy/assets/plegaria-de-las-aves-2026.jpg": {
+  "src": "/media/plegaria/plegaria-de-las-aves-1122.jpg",
+  "widths": [
+   640,
+   1122
+  ],
+  "width": 1122,
+  "height": 1402,
+  "placeholder": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JagCdMoMYJn/FruFI6hKf7KgoAAD2rY75TS56hqWFN28Fvd5fyPyySi+5tJHzaQyHpiW9HSELUCQNMOwH+zMFtblg1tNGOdEbmhNIT53NXUvu68pCO0WT3LXX0okV5ekUZFUKlK4Or78sfVakff3Q4G/K57fKCopJd+8nV90nWgbosQbn/uyqPC6zHpUC96TbZo7sMzvPnunS8AA=",
+  "color": "rgb(216 200 184)",
+  "lowRes": false,
+  "aiAltered": false
  }
 }

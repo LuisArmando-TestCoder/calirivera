@@ -6,17 +6,16 @@
  "collectionId": "plegaria",
  "images": [
   {
-   "src": "/media/memoria/2001-plegaria-de-las-aves-589.jpg",
+   "src": "/media/plegaria/plegaria-de-las-aves-1122.jpg",
    "alt": "Plegaria de las aves — Plegaria, el fuego como elemento, 2001",
-   "width": 589,
-   "height": 783,
+   "width": 1122,
+   "height": 1402,
    "widths": [
-    480,
-    589
+    640,
+    1122
    ],
-   "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdAA39Ax1/Wg0qwAD7BC+corZAhQE3ykJxduKe2TZuyrzHjPk0U87lEiis4lZPXGYBTgUAWOnACLrrYAA2IjBi0bt6g+S7dXfo/SRda0wTDZ00X0jdle07oNIYfo+/sSkoU+vvciEojez/onAA",
-   "color": "rgb(120 152 232)",
-   "lowRes": true
+   "placeholder": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JagCdMoMYJn/FruFI6hKf7KgoAAD2rY75TS56hqWFN28Fvd5fyPyySi+5tJHzaQyHpiW9HSELUCQNMOwH+zMFtblg1tNGOdEbmhNIT53NXUvu68pCO0WT3LXX0okV5ekUZFUKlK4Or78sfVakff3Q4G/K57fKCopJd+8nV90nWgbosQbn/uyqPC6zHpUC96TbZo7sMzvPnunS8AA=",
+   "color": "rgb(216 200 184)"
   }
  ],
  "aiAltered": false,
@@ -24,8 +23,7 @@
  "year": 2001,
  "technique": "Técnica mixta sobre tela",
  "dimensions": "200 × 150 cm",
- "notes": "De «Plegaria, el fuego como elemento», Galería Nacional de Costa Rica, 2001. Expuesta en «Arte por los niños», Fundación Paniamor, Costa Rica, 2002.\n\nEn Plegaria de las aves, Cali Rivera construye una atmósfera de profunda sensibilidad poética, donde el predominio del azul, las formas orgánicas y las sutiles líneas verticales establecen un diálogo entre la libertad, la fragilidad y la espiritualidad de la existencia.\n\nLas aves, insinuadas entre transparencias y gestos pictóricos, parecen habitar un espacio suspendido entre lo terrenal y lo trascendente, convirtiendo la composición en una plegaria visual.\n\nEn 2002, esta obra formó parte de «Arte por los niños», exposición-subasta organizada por la Fundación Paniamor, que reunió a doce artistas invitados de reconocida trayectoria nacional e internacional con el propósito de recaudar fondos en beneficio de la niñez costarricense en condiciones de vulnerabilidad.\n\nLa participación de Rivera, entonces un artista relativamente joven, constituyó uno de los primeros reconocimientos significativos de su trayectoria dentro de un grupo de figuras consolidadas de las artes visuales.\n\nEsta obra representa también un testimonio temprano de su compromiso con el arte como instrumento de sensibilización, solidaridad y transformación social: una vocación que ha acompañado su quehacer artístico y cultural a lo largo de los años.\n\nFoto rescatada del sitio anterior (Internet Archive).",
- "sourceUrl": "https://web.archive.org/web/20161206210206id_/http://calirivera.com/images/obras-galeria/plegaria_fuego_elemento_2001/plegaria_de_las_aves.jpg",
+ "notes": "De «Plegaria, el fuego como elemento», Galería Nacional de Costa Rica, 2001. Expuesta en «Arte por los niños», Fundación Paniamor, Costa Rica, 2002.\n\nEn Plegaria de las aves, Cali Rivera construye una atmósfera de profunda sensibilidad poética, donde el predominio del azul, las formas orgánicas y las sutiles líneas verticales establecen un diálogo entre la libertad, la fragilidad y la espiritualidad de la existencia.\n\nLas aves, insinuadas entre transparencias y gestos pictóricos, parecen habitar un espacio suspendido entre lo terrenal y lo trascendente, convirtiendo la composición en una plegaria visual.\n\nEn 2002, esta obra formó parte de «Arte por los niños», exposición-subasta organizada por la Fundación Paniamor, que reunió a doce artistas invitados de reconocida trayectoria nacional e internacional con el propósito de recaudar fondos en beneficio de la niñez costarricense en condiciones de vulnerabilidad.\n\nLa participación de Rivera, entonces un artista relativamente joven, constituyó uno de los primeros reconocimientos significativos de su trayectoria dentro de un grupo de figuras consolidadas de las artes visuales.\n\nEsta obra representa también un testimonio temprano de su compromiso con el arte como instrumento de sensibilización, solidaridad y transformación social: una vocación que ha acompañado su quehacer artístico y cultural a lo largo de los años.",
  "createdAt": "2026-11-11T18:00:00Z",
- "updatedAt": "2026-12-06T00:50:00Z"
+ "updatedAt": "2026-12-06T01:20:00Z"
 }

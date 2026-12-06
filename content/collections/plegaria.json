@@ -106,17 +106,16 @@
   }
  ],
  "cover": {
-  "src": "/media/memoria/2001-plegaria-de-las-aves-589.jpg",
+  "src": "/media/plegaria/plegaria-de-las-aves-1122.jpg",
   "alt": "Plegaria de las aves — Plegaria, 2001",
-  "width": 589,
-  "height": 783,
+  "width": 1122,
+  "height": 1402,
   "widths": [
-   480,
-   589
+   640,
+   1122
   ],
-  "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdAA39Ax1/Wg0qwAD7BC+corZAhQE3ykJxduKe2TZuyrzHjPk0U87lEiis4lZPXGYBTgUAWOnACLrrYAA2IjBi0bt6g+S7dXfo/SRda0wTDZ00X0jdle07oNIYfo+/sSkoU+vvciEojez/onAA",
-  "color": "rgb(120 152 232)",
-  "lowRes": true,
+  "placeholder": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JagCdMoMYJn/FruFI6hKf7KgoAAD2rY75TS56hqWFN28Fvd5fyPyySi+5tJHzaQyHpiW9HSELUCQNMOwH+zMFtblg1tNGOdEbmhNIT53NXUvu68pCO0WT3LXX0okV5ekUZFUKlK4Or78sfVakff3Q4G/K57fKCopJd+8nV90nWgbosQbn/uyqPC6zHpUC96TbZo7sMzvPnunS8AA=",
+  "color": "rgb(216 200 184)",
   "focal": {
    "x": 0.5,
    "y": 0.5
