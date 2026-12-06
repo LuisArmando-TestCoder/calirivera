@@ -3,7 +3,7 @@
  "slug": "one-sky-flags-berna-2026",
  "status": "published",
  "createdAt": "2026-12-02T21:00:00Z",
- "updatedAt": "2026-12-02T21:00:00Z",
+ "updatedAt": "2026-12-06T16:10:00Z",
  "title": "One Sky Flags: Costa Rica bajo un mismo cielo, en Berna",
  "excerpt": "Cali Rivera participa por Costa Rica en One Sky Flags, el proyecto de la artista Yvonne Lee Schultz que reunió aportes de casi 90 países en el casco antiguo de Berna, con un mensaje común de paz y libertad.",
  "body": [
@@ -12,6 +12,24 @@
    "id": "sky-1",
    "lead": true,
    "text": "Del 1 al 22 de setiembre de 2026, el casco antiguo de Berna, Patrimonio Mundial de la UNESCO, tuvo un horizonte de cielo de más de 500 metros, formado con aportes de casi 90 países. Costa Rica está en él con el nombre de Cali Rivera."
+  },
+  {
+   "type": "image",
+   "id": "sky-foto",
+   "image": {
+    "src": "/media/taller-del-artista/one-sky-flags-cielo-costa-rica-1500.jpg",
+    "alt": "El cielo de Costa Rica en One Sky Flags: nubes grises atravesadas por la luz naranja del atardecer, fotografiadas por Cali Rivera desde el balcón del tercer nivel del Taller del Artista, en Tres Ríos",
+    "width": 1500,
+    "height": 2000,
+    "widths": [
+     640,
+     1280,
+     1500
+    ],
+    "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoQABUAPu1qrU8ppiQiMAgBMB2JQBb3C4am/V33Rz6JAAD+cSMhX/MzCmtAs6VA+5Zef1zLs1xl0eyp9mirE+K2cdKN1eZctiOrIZiM1i7W+jlp6kDXG+JmlMPmAAAA",
+    "color": "rgb(120 120 120)"
+   },
+   "caption": "El cielo de Costa Rica en One Sky Flags. Fotografía de Cali Rivera, desde el Taller del Artista, Tres Ríos."
   },
   {
    "type": "paragraph",
@@ -34,6 +52,107 @@
    "text": "No es la primera vez que Cali Rivera habla de paz con banderas. En 2003 presentó «Prayer Flags», nueve banderas de seis metros inspiradas en la Carta de la Tierra, como un llamado a la paz y a la libertad de las naciones."
   },
   {
+   "type": "heading",
+   "id": "sky-cali",
+   "level": 2,
+   "text": "Costa Rica bajo un mismo cielo"
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-1",
+   "text": "Con profunda alegría comparto mi primera participación expositiva de 2026."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-2",
+   "text": "A partir del 1.º de septiembre, mi obra formará parte de ONE SKY FLAGS, un proyecto artístico internacional que reunirá en Berna, Suiza, las voces y miradas de participantes provenientes de 86 países."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-3",
+   "text": "La instalación se extenderá por más de 500 metros, a ambos lados de Kramgasse y Gerechtigkeitsgasse, en el corazón del casco antiguo de Berna."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-4",
+   "text": "Hay algo especialmente significativo para mí en esta participación: la fotografía con la que represento a Costa Rica fue tomada desde el balcón del tercer nivel del TALLER del Artista, en Tres Ríos."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-5",
+   "text": "Una tarde levanté la mirada y encontré un cielo cubierto de nubes, atravesado por la luz del atardecer. Aquella imagen terminó convirtiéndose en una reflexión sobre el mundo que habitamos:"
+  },
+  {
+   "type": "quote",
+   "id": "sky-cali-6",
+   "text": "Un cielo cubierto de nubes, como el mundo: incierto, pesado. Sin embargo, incluso entre las sombras, se abre paso una grieta de luz. El atardecer persiste, como la esperanza."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-7",
+   "text": "Gracias por permitirme compartir esta imagen de lo que somos: un planeta herido… todavía capaz de belleza."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-8",
+   "text": "Hoy existe además una circunstancia que le concede a aquella fotografía un significado que no tenía cuando la tomé."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-9",
+   "text": "Ese tercer nivel del TALLER del Artista permanece actualmente clausurado al público por disposición del Ministerio de Salud de Costa Rica."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-10",
+   "text": "No puedo evitar encontrar una profunda paradoja en ello."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-11",
+   "text": "De un espacio al que hoy nuestros visitantes no pueden subir, nació una mirada que logró atravesar fronteras y que ahora llegará hasta Berna para encontrarse con las miradas de personas de 86 países."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-12",
+   "text": "Quizás por eso aquella grieta de luz entre las nubes significa hoy para mí mucho más que cuando hice la fotografía."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-13",
+   "text": "Hay espacios a los que se les puede cerrar una puerta, pero no se les puede impedir seguir creando, soñando ni encontrando caminos para llevar su luz más allá de sus propias fronteras."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-14",
+   "text": "Quiero expresar también mi especial agradecimiento a Ana Gabriela Massey Machado, quien fuera Embajadora de Costa Rica en Suiza, gracias a quien tuve la oportunidad de acercarme y participar en esta iniciativa internacional."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-15",
+   "text": "Mi agradecimiento también a Yvonne y a todo el equipo de ONE SKY FLAGS por hacer posible este extraordinario encuentro a través del arte."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-16",
+   "text": "Me resulta profundamente simbólico pensar que aquel cielo que contemplé desde el TALLER del Artista viajará ahora hasta las calles de Berna."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-17",
+   "text": "Quizás eso sea también el arte: descubrir que, aunque nos separen miles de kilómetros, fronteras, idiomas y culturas, todos seguimos viviendo bajo un mismo cielo."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-18",
+   "text": "Desde Tres Ríos, Costa Rica, hasta Berna, Suiza. Bajo un mismo cielo."
+  },
+  {
+   "type": "paragraph",
+   "id": "sky-cali-firma",
+   "text": "Cali Rivera, Costa Rica"
+  },
+  {
    "type": "links",
    "id": "sky-enlaces",
    "title": "El proyecto",
@@ -49,6 +168,12 @@
      "href": "https://www.oneskyflags.com",
      "kind": "external",
      "note": "Cielos y voces de los participantes"
+    },
+    {
+     "label": "El texto de Cali Rivera, en Facebook",
+     "href": "https://www.facebook.com/story.php?story_fbid=1737673867858897&id=100048489018587",
+     "kind": "external",
+     "note": "Costa Rica bajo un mismo cielo"
     }
    ]
   },
@@ -81,5 +206,18 @@
  "publishedAt": "2026-12-02T12:00:00Z",
  "tags": [
   "exposición"
- ]
+ ],
+ "cover": {
+  "src": "/media/taller-del-artista/one-sky-flags-cielo-costa-rica-1500.jpg",
+  "alt": "El cielo de Costa Rica en One Sky Flags: nubes grises atravesadas por la luz naranja del atardecer, fotografiadas por Cali Rivera desde el balcón del tercer nivel del Taller del Artista, en Tres Ríos",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   640,
+   1280,
+   1500
+  ],
+  "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoQABUAPu1qrU8ppiQiMAgBMB2JQBb3C4am/V33Rz6JAAD+cSMhX/MzCmtAs6VA+5Zef1zLs1xl0eyp9mirE+K2cdKN1eZctiOrIZiM1i7W+jlp6kDXG+JmlMPmAAAA",
+  "color": "rgb(120 120 120)"
+ }
 }

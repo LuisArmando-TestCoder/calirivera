@@ -6220,5 +6220,67 @@
   "color": "rgb(216 200 184)",
   "lowRes": false,
   "aiAltered": false
+ },
+ "legacy/assets/one-sky-flags-cielo-costa-rica.png": {
+  "src": "/media/taller-del-artista/one-sky-flags-cielo-costa-rica-1500.jpg",
+  "widths": [
+   640,
+   1280,
+   1500
+  ],
+  "width": 1500,
+  "height": 2000,
+  "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoQABUAPu1qrU8ppiQiMAgBMB2JQBb3C4am/V33Rz6JAAD+cSMhX/MzCmtAs6VA+5Zef1zLs1xl0eyp9mirE+K2cdKN1eZctiOrIZiM1i7W+jlp6kDXG+JmlMPmAAAA",
+  "color": "rgb(120 120 120)",
+  "lowRes": false,
+  "aiAltered": false
+ },
+ "legacy/assets/luto-frente-2026.png": {
+  "src": "/media/obras/luto-frente-640.jpg",
+  "widths": [
+   640
+  ],
+  "width": 640,
+  "height": 1920,
+  "placeholder": "data:image/webp;base64,UklGRggBAABXRUJQVlA4IPwAAAAQBwCdASoQADAAPu1eqE2ppSOiNVgIATAdiWwAnTlBOvtw7QQYDbAc7zujvUAE6xaO4gH8DMmAx4iPgCFTwQEYwAD2u8T4jLHQH4L4qJQarjkMFL2D4N1BWq96RNZ6Yly1lwghMPXBcqM71VAAY59WuydIZ58CEzZ28ZWU8GcLqNVVafA1/rCo+Xduo5ryIFCJwcxHh24awUYGRO9PAQLlnsjL44yWUQ+xywuWYbu8HZ4nVfsR1t+iWtIIzKUFUWrE9U0U69aIxLwnLxrRhEnIESsuHuG7SGx9DC8ecCOHylkFO8s7/h5DTxnhImeoVwe2gw1fN8yS5rMMAAA=",
+  "color": "rgb(200 200 200)",
+  "lowRes": false,
+  "aiAltered": false
+ },
+ "legacy/assets/luto-reverso-2026.png": {
+  "src": "/media/obras/luto-reverso-640.jpg",
+  "widths": [
+   640
+  ],
+  "width": 640,
+  "height": 1920,
+  "placeholder": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAAAwBQCdASoQADAAPu1irE2ppaSiKqwBMB2JZQAjytQADOwD9Og3g+gp3/HOAWVHmzNYoAD+Tz7rZzLBmj07EJPClCvNqrbJHeRYMatsCeahUJMU/ifZo7fU6lNm97om5dq/WOUKWia/jesyN+8cGBSJJK+VM+6rwFtx9SLDbclnjvkHL1eKiqStGY4NlGsB6EhhR6DX1JK2TSqGnk6s57jRdiJYGuPf7E34MxL7K/txxp0NH1c0ixYBCtRmhPTgZCY34CiO7Kk4PgAA",
+  "color": "rgb(184 184 184)",
+  "lowRes": false,
+  "aiAltered": false
+ },
+ "legacy/assets/el-santo-de-los-imposibles-frente-2026.png": {
+  "src": "/media/obras/el-santo-de-los-imposibles-frente-640.jpg",
+  "widths": [
+   640
+  ],
+  "width": 640,
+  "height": 1914,
+  "placeholder": "data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAAAwBQCdASoQADAAPt1cpU2opSOiNUgBEBuJaACdMoKOqKpKQnc+7+eeZgr6dR5NdnJbqAD838GNDh0s01bSgwLdDG6mh0DdoGq96MMe5LB0gHOP4iH7z1GXpxzEQBVxAYDXMpeBfh0N8qrNuxb6xae6mpHf0znsWsuOiMb9G+jPO8jVX6JmmcHefsWdRpvAjIhH2ng3icoItb3U3Dniprf1ToGw3rNmDnnpQWmR4ZEW3XxhvjNJTEr9rFtv2v/rh9qYL3woHactn0M0yYUn4BmSJxQRlN5xwMW5+5uu2PXKYz69Yrr0XavRXAAAAA==",
+  "color": "rgb(200 200 200)",
+  "lowRes": false,
+  "aiAltered": false
+ },
+ "legacy/assets/el-santo-de-los-imposibles-reverso-2026.png": {
+  "src": "/media/obras/el-santo-de-los-imposibles-reverso-640.jpg",
+  "widths": [
+   640
+  ],
+  "width": 640,
+  "height": 1920,
+  "placeholder": "data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAABwBQCdASoQADAAPu1aqU2ppKQiNVgIATAdiWYAnQ7AD/AEjDsoh/xOZKS58AiGYxev3AwwAPa+JGrr+qT1NCn0EfEHLd4GN/tV9LTnJAO/zXuhyjg4yBaIoBMYUu7zH0XTpAo1nrrB6rQPE8i7Ws+0BFuW1NLajdvaCurhgcbHXNmX0/ampoDQm5x1/G9rmj5B18uUGf2BFa1Dg9x255aLbGP6Hc4NjMtBtkC+gPaNCNfsBdls+p6fNnv38BJiTyn8Iz3fA5IBsPmCUZYB0R3jZZF58MHrkBL0cAAA",
+  "color": "rgb(200 200 216)",
+  "lowRes": false,
+  "aiAltered": false
  }
 }

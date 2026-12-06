@@ -3,7 +3,7 @@
  "slug": "inteligencia-artificial-la-no-bienal-2026",
  "status": "published",
  "createdAt": "2026-12-02T21:00:00Z",
- "updatedAt": "2026-12-02T21:00:00Z",
+ "updatedAt": "2026-12-06T16:10:00Z",
  "title": "Inteligencia artificial",
  "excerpt": "Una instalación de Cali Rivera con obras de 2017 a 2026, exposición satélite de La No Bienal. Inauguración: martes 15 de diciembre de 2026, 7:00 p. m., en el Taller del Artista.",
  "body": [
@@ -110,6 +110,17 @@
    "type": "paragraph",
    "id": "ia-15",
    "text": "La tecnología evoluciona. El arte interroga. La libertad de crear permanece."
+  },
+  {
+   "type": "heading",
+   "id": "ia-diptico-titulo",
+   "level": 2,
+   "text": "El díptico del incendio"
+  },
+  {
+   "type": "paragraph",
+   "id": "ia-diptico",
+   "text": "Entre las obras de la instalación está «El santo de los imposibles» (2018), uno de los dos estandartes que nacieron después del incendio de 2017. Su pareja, «Luto», fue escogida por el jurado de La No Bienal y se expone a partir del 16 de diciembre en Casa Gaspar, sede principal. Ocho años después de su confección, las dos se muestran por primera vez."
   },
   {
    "type": "links",
