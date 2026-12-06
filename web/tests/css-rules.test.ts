@@ -74,6 +74,14 @@ describe("reglas de CSS", () => {
     expect(bad, "Poné esas medidas en los hijos, o usá porcentajes en el contenedor.").toEqual([]);
   });
 
+  it("el libro que vuelve al estante sigue por delante de los vecinos hasta que entró (z-index baja con demora)", () => {
+    const css = readFileSync(path.join(SRC, "app/catalogos-and-proyectos/catalogos.module.scss"), "utf8");
+    const start = css.indexOf("\n.spine {");
+    const spine = css.slice(start, css.indexOf("\n}\n", start));
+    expect(spine).toMatch(/transition: z-index \d+ms steps\(2, jump-start\)/);
+    expect(spine).toMatch(/&:hover, &:focus-visible \{ z-index: 4; transition: z-index 0s; \}/);
+  });
+
   it("en el estante nada se pinta después del libro (un ::after de .spine queda encima y lo cruza como una raya)", () => {
     const css = readFileSync(path.join(SRC, "app/catalogos-and-proyectos/catalogos.module.scss"), "utf8");
     const start = css.indexOf("\n.spine {");

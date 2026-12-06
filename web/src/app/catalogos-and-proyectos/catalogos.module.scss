@@ -52,7 +52,11 @@
   &[data-cover="wine"] { --cover: var(--c-vino); }
   &[data-cover="gold"] { --cover: var(--c-ocre); --foil: var(--c-tinta); --shade: 0.8; }
   &[data-cover="paper"] { --cover: var(--c-hilo); --foil: var(--c-vino); --shade: 0.5; }
-  &:hover, &:focus-visible { z-index: 2; } // el libro que sale pasa por delante de los vecinos
+  // El libro que sale pasa por delante de los vecinos (4), y el que vuelve SIGUE por delante hasta que terminó
+  // de entrar: baja a 2 mientras vuelve (700 ms) y recién después a 0. Sin esto, al soltarlo el vecino lo cruzaba.
+  z-index: 0;
+  @include motion { transition: z-index 1400ms steps(2, jump-start); }
+  &:hover, &:focus-visible { z-index: 4; transition: z-index 0s; }
   &:focus-visible { outline: none; }
   &:focus-visible .book { outline: 2px solid var(--c-accent); outline-offset: 3px; }
 
