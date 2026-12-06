@@ -22,9 +22,34 @@
      "id": "tray-4",
      "items": [
       {
+       "year": "1993",
+       "title": "Atmósfera",
+       "detail": "Exposición individual de pintura en técnica pastel. Bar La Taberna, San José, Costa Rica."
+      },
+      {
+       "year": "1994",
+       "title": "América Descubierta",
+       "detail": "Óleo. Participación en el primer concurso internacional de pintura de la cadena Barceló."
+      },
+      {
+       "year": "1996",
+       "title": "Musas del cántaro",
+       "detail": "Exposición individual de pintura en técnica mixta. Café Mundo, Costa Rica. Julio."
+      },
+      {
        "year": "1996",
        "title": "Sueños en Azul",
        "detail": "Exposición individual de pintura al óleo. Centro Costarricense de la Ciencia y la Cultura, sede del Museo de los Niños, Costa Rica. Octubre."
+      },
+      {
+       "year": "1996",
+       "title": "Mural de niños de la calle",
+       "detail": "Proyecto realizado por invitación de la revista Hacer Familia. Oratorio Don Bosco, parqueo del Centro Costarricense de la Ciencia y la Cultura (Museo de los Niños)."
+      },
+      {
+       "year": "1998",
+       "title": "Veladuras",
+       "detail": "Invitado por el maestro Arvid Röström a su exposición."
       },
       {
        "year": "2000",
@@ -36,9 +61,39 @@
        "detail": "Exposición individual de pintura al óleo e inauguración de su estudio como espacio alternativo: Taller del Artista. 7 de marzo."
       },
       {
+       "year": "2000",
+       "title": "Zoo-Lógico abierto",
+       "detail": "Exposición colectiva. Taller del Artista. 18 de marzo."
+      },
+      {
        "year": "2001",
        "title": "Primera Bienal Nacional de Artes Visuales: a 2000 años de cristiandad",
        "detail": "Tribunal Supremo de Elecciones, Costa Rica. 11 de mayo."
+      },
+      {
+       "year": "2001",
+       "title": "Milano Si Accende",
+       "detail": "Exposición colectiva. Barrio Amón. 16 de junio."
+      },
+      {
+       "year": "2001",
+       "title": "Azul",
+       "detail": "Exposición colectiva. Vestíbulo del Auditorio del Edificio de Ciencias Médicas, Universidad Latina de Costa Rica. 11 al 24 de julio."
+      },
+      {
+       "year": "2001",
+       "title": "¿Con qué objeto?",
+       "detail": "Exposición colectiva. Esquina noreste del edificio Ricardo Saprissa, Universidad de Costa Rica. 11 de agosto al 10 de septiembre."
+      },
+      {
+       "year": "2001",
+       "title": "Extremos",
+       "detail": "Primera exposición individual de arte con motivo de la inauguración del casino del Hotel Barceló Playa Tambor. Agosto y septiembre."
+      },
+      {
+       "year": "2001",
+       "title": "Octubre 3",
+       "detail": "Exposición colectiva en el Taller del Artista. 3 de octubre."
       },
       {
        "year": "2001",
@@ -60,6 +115,11 @@
       },
       {
        "year": "2002",
+       "title": "Harmony",
+       "detail": "Exposición individual de resinas y acrílicos. Café Loft, Barrio Amón, Costa Rica. Julio."
+      },
+      {
+       "year": "2002",
        "title": "Arte por los niños",
        "detail": "Subasta y exposición de la Fundación Paniamor en el Museo de Arte Costarricense, y exposición colectiva en el Museo del Diseño – Euromobilia, Pavas, San José. Doce artistas invitados, a beneficio de la niñez costarricense en condiciones de vulnerabilidad. Calendario de arte 2003 de la Fundación Paniamor. Participó con «Plegaria de las aves» (2001). Noviembre."
       },
@@ -76,6 +136,11 @@
        "year": "2003",
        "title": "Prayer Flags",
        "detail": "Exposición individual e instalación presentada por la Galería Nacional. Marzo."
+      },
+      {
+       "year": "2003",
+       "title": "Transmutación – Ambiance",
+       "detail": "Exposición individual: intervención del espacio e instalación. Taller del Artista, en la inauguración del Café Arte Costa Rica. Octubre."
       },
       {
        "year": "2004",
@@ -136,6 +201,11 @@
        "detail": "Exposición individual. Galería Kandinsky, San Pedro, Costa Rica. Junio."
       },
       {
+       "year": "2008",
+       "title": "Camino de luz",
+       "detail": "Instalación en exposición colectiva. Alianza Francesa, Costa Rica. 2 de diciembre."
+      },
+      {
        "year": "2009",
        "title": "El Beso – Es el tiempo del Abrazo",
        "detail": "Exposición individual con artistas invitados. Taller del Artista, Tres Ríos, Costa Rica. Febrero."
@@ -148,6 +218,11 @@
        "year": "2009",
        "title": "La Cruz de San Pedro",
        "detail": "Exposición individual e instalaciones. Universidad de San Carlos de Guatemala (USAC), Facultad de Arquitectura. Septiembre."
+      },
+      {
+       "year": "2009",
+       "title": "Prayer Flags",
+       "detail": "Exposición colectiva. Escuela Central de Tres Ríos, Costa Rica. Septiembre."
       },
       {
        "year": "2010",
