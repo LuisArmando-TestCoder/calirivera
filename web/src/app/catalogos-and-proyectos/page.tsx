@@ -30,7 +30,7 @@ export default async function Catalogos() {
         <h2 id="cat-biblioteca" className="visually-hidden">Catálogos digitales</h2>
         <EditableList path="catalogs" itemType="catalog" className={s.shelf}>
           {catalogs.map((c, i) => {
-            const spine = spineOf(c.id, i);
+            const spine = spineOf(c.id, i, c.title);
             const author = c.author || site.siteName;
             return (
               <a

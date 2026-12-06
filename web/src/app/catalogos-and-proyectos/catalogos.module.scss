@@ -287,8 +287,10 @@ $shelved: 480ms;
   flex: 1 1 auto;
   min-height: 0;
   writing-mode: vertical-rl; transform: rotate(180deg);
-  @include display(70, 760); font-size: clamp(1rem, 1.6vw, 1.45rem); line-height: 1; white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis;
+  // La letra no pasa del 5 % del alto del estante: así el título entra a lo largo del lomo también en pantallas
+  // anchas y bajas (el libro se hace tan alto como pide su título: heightFor en lib/books/spine.ts).
+  @include display(70, 760); font-size: min(clamp(1rem, 1.6vw, 1.45rem), calc(var(--shelf-h) * 0.05)); line-height: 1; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; // último recurso, para un título larguísimo
   text-align: center; // el título, centrado a lo largo del lomo
   padding-block: var(--space-xs);
   // estampado: el oro hundido en la tapa

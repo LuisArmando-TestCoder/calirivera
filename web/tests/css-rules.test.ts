@@ -47,6 +47,30 @@ describe("reglas de CSS", () => {
     expect(bad, "Juntá todo en un solo transform; si cada parte necesita su tiempo, usá variables registradas (@property).").toEqual([]);
   });
 
+  it("los títulos no se abrevian: ni puntos suspensivos ni tope de renglones en la letra de título", () => {
+    // el lomo de un libro es la única excepción: mide lo que mide, y su alto ya se ajusta al título (heightFor)
+    const ALLOWED = ["app/catalogos-and-proyectos/catalogos.module.scss"];
+    const bad = scssFiles(SRC).flatMap((file) =>
+      blocks(readFileSync(file, "utf8"))
+        .filter(({ decls }) => /@include display\b/.test(decls) && /text-overflow:\s*ellipsis|line-clamp:/.test(decls))
+        .map(({ line }) => `${path.relative(SRC, file)}:${line}`),
+    );
+    expect(bad.filter((at) => !ALLOWED.some((file) => at.startsWith(file))), "Dejá que el título use los renglones que necesite.").toEqual([]);
+  });
+
+  it("lo que se abrevia con puntos suspensivos pide un solo renglón en su mismo bloque (display trae text-wrap: balance, que lo deshace)", () => {
+    const bad = scssFiles(SRC).flatMap((file) =>
+      blocks(readFileSync(file, "utf8"))
+        .filter(({ decls }) => /text-overflow:\s*ellipsis/.test(decls) && /@include display\b/.test(decls))
+        .filter(({ decls }) => {
+          const after = decls.slice(decls.indexOf("@include display"));
+          return !/(white-space|text-wrap):\s*nowrap/.test(after);
+        })
+        .map(({ line }) => `${path.relative(SRC, file)}:${line}`),
+    );
+    expect(bad, "Agregá text-wrap: nowrap después del @include display.").toEqual([]);
+  });
+
   it("los títulos no se parten con guion automático (si una palabra no entra, se achica: ver HeadingFit)", () => {
     const bad = scssFiles(SRC).flatMap((file) =>
       blocks(readFileSync(file, "utf8"))

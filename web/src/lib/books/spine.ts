@@ -110,11 +110,21 @@ export function pitchOf(size: { height: number; thickness: number }): number {
   return round(1.14 - 0.3 * (0.5 * tall + 0.5 * thick));
 }
 
-/** El libro de un catálogo, según quién es y en qué lugar del estante quedó. */
-export function spineOf(id: string, position: number): Spine {
+/**
+ * Lo más bajo que puede ser un libro para que su título entre entero a lo largo del lomo. La letra del lomo
+ * se mide contra el alto del estante (ver .spineTitle), así que la cuenta vale en cualquier pantalla: cada letra
+ * ocupa ~2,6 % del estante, y el año con sus filetes, ~30 %.
+ */
+export function heightFor(title: string): number {
+  const tallest = HEIGHT.min + HEIGHT.range - 1;
+  return Math.min(tallest, Math.ceil([...title].length * 2.6 + 30));
+}
+
+/** El libro de un catálogo, según quién es, en qué lugar del estante quedó y cuánto mide su título. */
+export function spineOf(id: string, position: number, title = ""): Spine {
   const seed = hash(id);
   const cover = COVERS[position % COVERS.length];
-  const height = HEIGHT.min + (seed % HEIGHT.range);
+  const height = Math.max(HEIGHT.min + (seed % HEIGHT.range), heightFor(title));
   const thickness = round(THICKNESS.min + (((seed >>> 8) % 100) / 100) * THICKNESS.range);
   const size = { height, thickness };
   return { cover, ...size, texture: coverTexture(cover, size, seed), pitch: pitchOf(size), layout: coverLayoutOf(position) };

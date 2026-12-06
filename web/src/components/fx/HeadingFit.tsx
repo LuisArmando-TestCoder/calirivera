@@ -2,7 +2,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-import { FLOOR, shrunk } from "./shrink";
+import { fitsIn, FLOOR, shrunk } from "./shrink";
 
 const SEL = "main h1, main h2, main h3, footer h2, [data-fit]";
 
@@ -14,15 +14,26 @@ export function fitHeading(el: HTMLElement) {
   // se mide sin permitir partir palabras: primero achicar, partir es el último recurso (CSS)
   el.style.overflowWrap = "normal";
   el.style.hyphens = "manual";
+  const width = el.style.width;
+  let cap = ""; // el ancho máximo, fijo en px desde que se empieza a achicar
   for (let i = 0; i < 3; i++) {
-    const over = el.scrollWidth - el.clientWidth;
-    if (over <= 1) break;
+    // Se mide con decimales: la caja que tiene, y lo que pide su palabra más larga (min-content, sin tope de
+    // ancho). Con medidas enteras (scrollWidth) una palabra que se pasaba por un píxel no se notaba, y el CSS
+    // la partía igual.
+    const box = el.getBoundingClientRect().width;
     const style = getComputedStyle(el);
+    const size = parseFloat(style.fontSize);
+    const limit = style.maxWidth;
+    el.style.width = "min-content";
+    el.style.maxWidth = "none";
+    const word = el.getBoundingClientRect().width;
+    el.style.width = width;
+    el.style.maxWidth = cap;
+    if (fitsIn(box, word)) break;
     // Un ancho máximo en ch o em se achica junto con la letra, y la palabra nunca termina de entrar
     // («Globalización» en una caja de 9ch): antes de achicar se lo deja fijo, como estaba a tamaño completo.
-    if (i === 0 && style.maxWidth.endsWith("px")) el.style.maxWidth = style.maxWidth;
-    const size = parseFloat(style.fontSize);
-    const next = shrunk(size, el.clientWidth, el.scrollWidth);
+    if (i === 0 && limit.endsWith("px")) el.style.maxWidth = cap = limit;
+    const next = shrunk(size, box, word);
     el.style.fontSize = `${next.toFixed(2)}px`;
     if (next <= size * (FLOOR + 0.001)) break;
   }

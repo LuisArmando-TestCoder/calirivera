@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { COVER_LAYOUTS, coverLayoutOf, coverTexture, hash, pitchOf, spineOf } from "../src/lib/books/spine";
+import { COVER_LAYOUTS, coverLayoutOf, coverTexture, hash, heightFor, pitchOf, spineOf } from "../src/lib/books/spine";
 
 const svgOf = (texture: string) => decodeURIComponent(texture.slice('url("data:image/svg+xml,'.length, -2));
 const grainOf = (texture: string) => svgOf(texture).match(/baseFrequency="([\d.]+) ([\d.]+)"/)!.slice(1).map(Number);
@@ -104,5 +104,20 @@ describe("la tapa: cómo se componen el título, el autor, el año y la editoria
     const css = readFileSync(path.resolve(__dirname, "../src/app/catalogos-and-proyectos/catalogos.module.scss"), "utf8");
     for (const layout of COVER_LAYOUTS) expect(css, layout).toContain(`&[data-layout="${layout}"]`);
     expect(COVER_LAYOUTS).toContain(coverLayoutOf(0));
+  });
+});
+
+describe("el título entra entero a lo largo del lomo", () => {
+  it("un libro nunca es más bajo de lo que pide su título", () => {
+    const title = "Sincretismo religioso";
+    for (let position = 0; position < 12; position++) expect(spineOf(`libro-${position}`, position, title).height).toBeGreaterThanOrEqual(heightFor(title));
+  });
+
+  it("un título corto no cambia el alto del libro", () => {
+    expect(spineOf("plegaria", 0, "Plegaria").height).toBe(spineOf("plegaria", 0).height);
+  });
+
+  it("ningún libro pasa del más alto del estante", () => {
+    expect(heightFor("x".repeat(80))).toBe(98);
   });
 });

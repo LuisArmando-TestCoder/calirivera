@@ -159,10 +159,9 @@
   @include display(66, 760);
   font-size: var(--step-0);
   line-height: 1.15;
-  // en el teléfono, un solo renglón: la pantalla pegada no puede comerse la lista
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  // el título va entero, en los renglones que necesite (antes se abreviaba con puntos suspensivos)
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 .controls { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-s); }
 .step {
@@ -271,7 +270,7 @@
   }
   .screen { margin-inline: 0; border-radius: 4px; }
   .caption { width: auto; margin: 0; padding-block: var(--space-s) 0; gap: var(--space-2xs) var(--space-s); }
-  .now { font-size: var(--step-2); line-height: 1; white-space: normal; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .now { font-size: var(--step-2); line-height: 1; }
   .controls { padding-top: var(--space-2xs); }
   .programme { width: auto; margin: 0; padding-top: 0; }
   .rowLink { grid-template-columns: clamp(5.5rem, 9vw, 8rem) auto minmax(0, 1fr); }

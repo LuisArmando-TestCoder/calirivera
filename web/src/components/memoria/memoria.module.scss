@@ -436,28 +436,40 @@
 .cell[data-fire] .frame { box-shadow: inset 0 0 0 2px oklch(56% 0.19 34 / 0.75), inset 0 0 2.2rem oklch(56% 0.19 34 / 0.45); }
 
 // pie: el número de archivo debajo, en el canal entre filas
+// El título va entero o no va: nunca cortado. El pie mide un renglón justo; si el título no entra al lado del
+// número, baja al renglón siguiente, que queda fuera del pie (y de la vista). El título completo está en la foto.
 .caption {
   position: absolute;
   left: 0;
   right: 0;
   top: 100%;
+  box-sizing: content-box;
   padding-top: 0.25rem;
+  font-size: var(--step--2);
+  line-height: 1.3;
+  height: 1.3em;
   display: flex;
-  gap: 0.6em;
+  flex-wrap: wrap;
+  gap: 1.3em 0.6em; // el renglón de abajo empieza recién después de un renglón entero de aire
   align-items: baseline;
+  align-content: flex-start;
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   pointer-events: none;
+  // al editar se ve siempre (abreviado si hace falta), para poder corregirlo
+  :global(html.cms-editing) & { flex-wrap: nowrap; }
 }
 .capTitle {
   @include display(80, 560);
   font-size: var(--step--2);
-  line-height: 1.15;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: inherit;
+  // un solo renglón (display pide text-wrap: balance, que vuelve a permitir el corte de renglón: acá no)
+  text-wrap: nowrap;
   order: 2;
-  min-width: 0;
+  flex: none;
+  max-width: 100%;
+  :global(html.cms-editing) & { flex: 0 1 auto; min-width: 0; overflow: hidden; }
 }
 .capMeta {
   @include label;
