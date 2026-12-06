@@ -3,7 +3,7 @@
  "slug": "menu",
  "status": "published",
  "createdAt": "2026-11-22T12:00:00Z",
- "updatedAt": "2026-11-22T12:00:00Z",
+ "updatedAt": "2026-12-06T05:55:00Z",
  "title": "Menú",
  "description": "Explora, saborea, inspírate. La carta del Taller del Artista; los precios están en colones e incluyen todos los impuestos.",
  "menu": "taller",
@@ -277,7 +277,7 @@
      "items": [
       {
        "name": "Buñuelos",
-       "price": "6.000",
+       "price": "7.000",
        "text": "5 unidades de crujientes saquitos de trigo fritos, rellenos de suculento pollo y hongos frescos, acompañados de una suave y cremosa salsa de queso."
       },
       {
@@ -292,17 +292,17 @@
       },
       {
        "name": "Tabla Mixta del Taller",
-       "price": "21.650",
+       "price": "23.650",
        "text": "Una celebración de sabores para 3 personas que incluye jugosas fajitas mixtas, crujientes papas bravas, hongos al ajillo, exclusivos patés de la casa, una selección de antipasto gourmet y tostadas recién horneadas. Perfecta para compartir y transformar cualquier reunión en una experiencia memorable."
       },
       {
        "name": "Tabla de Mariscos Deluxe",
-       "price": "30.000",
+       "price": "34.000",
        "text": "Ideal para tres personas. Saborea canastas de plátano rellenas de ceviche fresco, tacos de pescado frito crujiente, papas bravas, tiradito de atún y pulpo al ajillo. Cada bocado es un viaje a la costa, perfecto para los amantes del mar."
       },
       {
        "name": "Tabla de Appetizers",
-       "price": "2 personas 16.000 · 3 personas 22.000 · 4 personas 28.000",
+       "price": "2 personas 19.000 · 3 personas 25.000 · 4 personas 32.000",
        "text": "Una selección perfecta para quienes quieren probar de todo. Incluye crujientes papas bravas, buñuelos de pollo con salsa de queso, camarones empanizados al coco, hongos empanizados y nuestros exclusivos patés con tostadas."
       }
      ]
@@ -334,9 +334,14 @@
        "text": "Una deliciosa variación de la crêpe suzette de Francia. Arepa de harina al estilo costarricense rellena de helado con salsa de naranja flambeada con cointreau."
       },
       {
-       "name": "Selva negra",
+       "name": "Queque de chocolate",
        "price": "4.500",
-       "text": "De la cocina de Baden, torta fría de bizcochuelo con chocolate y el toque especial de la casa."
+       "text": "Una deliciosa torta de chocolate artesanal, de textura suave y húmeda, que combina la intensidad del cacao con el equilibrio perfecto de dulzura."
+      },
+      {
+       "name": "Pie de Pecanas",
+       "price": "4.500",
+       "text": "Un clásico de la repostería estadounidense. Crujiente base de masa con un delicado relleno de pecanas caramelizadas, que combina notas dulces y tostadas en cada bocado."
       }
      ]
     }
@@ -358,82 +363,82 @@
      "items": [
       {
        "name": "Chocolate Café Arte",
-       "price": "4.000",
+       "price": "4.500",
        "text": "Con licores de naranja, café y violeta."
       },
       {
        "name": "Chocolate Caliente",
-       "price": "3.500",
+       "price": "3.900",
        "text": "Clásico con marshmallows y chantilly."
       },
       {
        "name": "Juan Manuel Sánchez",
-       "price": "2.000",
+       "price": "2.500",
        "text": "Expresso, leche espumada y canela."
       },
       {
        "name": "Mario Maffioli",
-       "price": "2.500",
+       "price": "3.500",
        "text": "Capuccino con chocolate líquido y canela."
       },
       {
        "name": "Juan Ramón Bonilla",
-       "price": "2.500",
+       "price": "3.000",
        "text": "Capuccino con licor de anís."
       },
       {
        "name": "Rafael «Felo» García",
-       "price": "2.500",
+       "price": "3.000",
        "text": "Capuccino con licor de café."
       },
       {
        "name": "Luis Dael",
-       "price": "2.500",
+       "price": "3.000",
        "text": "Capuccino con crema irlandesa."
       },
       {
        "name": "Adrián Arguedas",
-       "price": "2.500",
+       "price": "3.000",
        "text": "Capuccino con crema irlandesa."
       },
       {
        "name": "Cali Rivera",
-       "price": "2.700",
+       "price": "3.000",
        "text": "Capuccino con sirope a elegir."
       },
       {
        "name": "Fabio Herrera",
-       "price": "4.000",
+       "price": "4.500",
        "text": "Capuccino con Baileys."
       },
       {
        "name": "Macedonio Quesada",
-       "price": "1.200",
+       "price": "1.500",
        "text": "Café negro clásico."
       },
       {
        "name": "Jorge Gallardo",
-       "price": "1.500",
+       "price": "2.000",
        "text": "Café con leche clásico."
       },
       {
        "name": "Mireya Barboza",
-       "price": "1.000",
+       "price": "1.500",
        "text": "Expresso regular."
       },
       {
        "name": "Carlos Salazar",
-       "price": "1.500",
+       "price": "2.000",
        "text": "Expresso doble."
       },
       {
        "name": "Néstor Zeledón",
-       "price": "1.500",
+       "price": "2.000",
        "text": "Expresso cortado."
       },
       {
        "name": "Zulay Soto",
-       "price": "2.500",
+       "price": "3.000",
        "text": "Expresso con brandy."
       },
       {
@@ -443,7 +448,7 @@
       },
       {
        "name": "Lola Fernández",
-       "price": "2.500",
+       "price": "3.000",
        "text": "Expresso con Baileys."
       }
      ]
@@ -461,7 +466,7 @@
      "items": [
       {
        "name": "Rafa Fernández",
-       "price": "4.500",
+       "price": "5.500",
        "text": "Con helado de vainilla, chocolate y chantilly."
       },
       {
@@ -471,32 +476,32 @@
       },
       {
        "name": "Mélico Salazar",
-       "price": "4.500",
+       "price": "5.500",
        "text": "Licor de café y chantilly."
       },
       {
        "name": "Emilia Cersosimo",
-       "price": "4.000",
+       "price": "4.500",
        "text": "Jugo de cerezas y chantilly."
       },
       {
        "name": "César Valverde",
-       "price": "3.600",
+       "price": "4.000",
        "text": "Licor de naranja y chantilly."
       },
       {
        "name": "Carmen Lyra",
-       "price": "4.000",
+       "price": "4.500",
        "text": "Licor de melocotón y chantilly."
       },
       {
        "name": "Graciela Moreno",
-       "price": "3.000",
+       "price": "4.000",
        "text": "Helado de vainilla con expresso y chantilly."
       },
       {
        "name": "Roxana Campos",
-       "price": "4.000",
+       "price": "4.500",
        "text": "Licor de chocolate, amaretto y chantilly."
       }
      ]
@@ -518,11 +523,11 @@
       },
       {
        "name": "Tequila Sunrise",
-       "price": "4.500"
+       "price": "5.500"
       },
       {
        "name": "Frozen Daiquirí",
-       "price": "5.000"
+       "price": "5.500"
       },
       {
        "name": "Long Island Ice Tea",
@@ -538,7 +543,7 @@
       },
       {
        "name": "Negroni",
-       "price": "6.500"
+       "price": "5.500"
       },
       {
        "name": "Orgasmo",
@@ -554,7 +559,7 @@
       },
       {
        "name": "Aperol Spritz",
-       "price": "7.500"
+       "price": "6.500"
       },
       {
        "name": "Moscow Mule",
@@ -582,15 +587,15 @@
       },
       {
        "name": "Mojito Clásico",
-       "price": "5.000"
+       "price": "5.500"
       },
       {
        "name": "Mojito de Fresa",
-       "price": "5.000"
+       "price": "5.500"
       },
       {
        "name": "Mojito de Maracuyá",
-       "price": "5.000"
+       "price": "5.500"
       },
       {
        "name": "Gin Tonic de Lima Limón",
@@ -706,7 +711,7 @@
       {
        "label": "El menú en PDF, como se entrega en la mesa",
        "href": "/files/menu-taller-del-artista.pdf",
-       "note": "PDF · 32 MB",
+       "note": "PDF · 5,6 MB",
        "kind": "pdf"
       },
       {
