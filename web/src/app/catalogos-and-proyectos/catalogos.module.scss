@@ -32,6 +32,9 @@
   width: max-content;
   min-width: 100%;
 }
+// Cuánto tarda el libro en volver a su lugar: hasta entonces se le ven la tapa y el canto, y el lomo sigue recto.
+$shelved: 480ms;
+
 // El <a> es la zona de hover/clic y NO se mueve: si se moviera con el libro, el puntero quedaría fuera de la caja
 // en el borde, el hover se apagaría, el libro volvería, y así en bucle (el parpadeo). Lo que se mueve es el libro de adentro.
 .spine {
@@ -92,7 +95,7 @@
     &:hover .cover, &:hover .pages, &:focus-visible .cover, &:focus-visible .pages { visibility: visible; transition-delay: 0s; }
     // afuera el libro es una caja: la cabeza del lomo se endereza para calzar con el canto de las hojas
     // (curva, dejaba dos esquinas vacías por donde se veía el papel)
-    &:hover .book, &:focus-visible .book { box-shadow: none; border-radius: 0; }
+    &:hover .book, &:focus-visible .book { box-shadow: none; border-radius: 0; transition: box-shadow 400ms var(--ease-out), border-radius 0s; }
   }
 }
 // El libro entero. En el estante solo se ve el lomo (la cara de frente); la tapa y el canto de las hojas están
@@ -137,7 +140,7 @@
   display: flex; flex-direction: column;
   color: var(--foil);
   text-align: center;
-  @include motion { transition: visibility 0s 480ms; } // se esconde recién cuando el libro volvió a su lugar
+  @include motion { transition: visibility 0s $shelved; } // se esconde recién cuando el libro volvió a su lugar
 
   // ----- las composiciones (lib/books/spine.ts: COVER_LAYOUTS); los libros vecinos no la repiten -----
   // classic: centrada, dentro de un recuadro estampado como los filetes del lomo
@@ -226,7 +229,7 @@
     // más sombra hacia el fondo
     linear-gradient(to bottom, oklch(0% 0 0 / 0.35), transparent 60%),
     oklch(from var(--c-papel) calc(l - 0.04) c h);
-  @include motion { transition: visibility 0s 480ms; }
+  @include motion { transition: visibility 0s $shelved; }
 }
 .book {
   --joint: 12%; // dónde cae cada cajo, medido desde su costado
@@ -265,7 +268,9 @@
     var(--cover);
   // el peso: la sombra en la tabla y la que da sobre la pared y el libro vecino
   box-shadow: 0 0.3rem 0.3rem -0.12rem oklch(0% 0 0 / 0.55), 0.35rem -0.1rem 0.7rem -0.25rem oklch(0% 0 0 / 0.4);
-  @include motion { transition: box-shadow 400ms var(--ease-out), border-radius 160ms var(--ease-out); }
+  // la cabeza curva vuelve recién cuando la tapa y el canto ya se escondieron: mientras se ven, el lomo es recto
+  // (curvo, deja dos esquinas vacías entre el lomo y las otras caras)
+  @include motion { transition: box-shadow 400ms var(--ease-out), border-radius 160ms var(--ease-out) $shelved; }
 }
 // los filetes: un par de líneas estampadas arriba y abajo del título
 .fillet {

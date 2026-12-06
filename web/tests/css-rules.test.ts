@@ -82,6 +82,14 @@ describe("reglas de CSS", () => {
     expect(spine).toMatch(/&:hover, &:focus-visible \{ z-index: 4; transition: z-index 0s; \}/);
   });
 
+  it("el lomo es recto mientras se ven la tapa y el canto: se endereza de inmediato y recupera la curva recién al guardarse", () => {
+    const css = readFileSync(path.join(SRC, "app/catalogos-and-proyectos/catalogos.module.scss"), "utf8");
+    // la tapa, el canto y la curva del lomo esperan lo mismo
+    expect(css.match(/transition: visibility 0s \$shelved;/g)).toHaveLength(2);
+    expect(css).toMatch(/border-radius 160ms var\(--ease-out\) \$shelved;/);
+    expect(css).toMatch(/&:hover \.book, &:focus-visible \.book \{[^}]*border-radius: 0;[^}]*border-radius 0s;/);
+  });
+
   it("en el estante nada se pinta después del libro (un ::after de .spine queda encima y lo cruza como una raya)", () => {
     const css = readFileSync(path.join(SRC, "app/catalogos-and-proyectos/catalogos.module.scss"), "utf8");
     const start = css.indexOf("\n.spine {");
