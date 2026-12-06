@@ -22,7 +22,7 @@ export function CollectionBanner({ c, index, priority = false }: { c: Collection
             <ArtImage image={c.cover} path={`collections/${c.id}#cover`} sizes="(min-width: 60em) 22vw, 70vw" frame={false} priority={priority} />
           </span>
         )}
-        <EditableText path={`collections/${c.id}#title`} value={c.title} className={s.title} />
+        <EditableText path={`collections/${c.id}#title`} value={c.title} className={s.title} fit />
         {c.period && <span className={s.period}>{c.period}</span>}
       </span>
     </Link>

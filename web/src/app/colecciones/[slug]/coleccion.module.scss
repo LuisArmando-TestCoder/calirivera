@@ -8,7 +8,7 @@
   gap: var(--space-s);
 }
 .period { @include display(120, 300); font-size: var(--step-2); color: var(--c-accent); }
-.title { @include display(52, 880); font-size: min(clamp(3.6rem, 13vw, 14rem), var(--title-cap)); line-height: 0.82; letter-spacing: -0.025em; max-width: 9ch; }
+.title { @include display(52, 880); font-size: min(clamp(3.6rem, 13vw, 14rem), var(--title-cap)); line-height: 0.82; letter-spacing: -0.025em; max-width: 9ch; @include below($bp-m) { max-width: none; } } // en el teléfono, todo el ancho: una palabra larga queda más grande
 .subtitle { @include text; font-style: italic; font-size: var(--step-2); }
 .tech { @include label; color: var(--c-muted); }
 
@@ -18,18 +18,20 @@
   @include above($bp-m) { margin-inline-start: 34%; }
 }
 
-// Muro de obras: columnas con desfase, como un montaje de sala
+// Muro de obras: columnas con desfase, como un montaje de sala.
+// Es una grilla, no columnas de texto (columns): en Safari, lo que se anima o desenfoca dentro de columnas de
+// texto se pinta fuera de su lugar (las copias borrosas de las fotos caían sobre los títulos de más abajo).
 .works { padding-block: var(--space-xl); }
 .wall {
   @include wrap;
-  columns: 2;
-  column-gap: var(--space-s);
-  @include above($bp-m) { columns: 3; column-gap: var(--space-l); }
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-l) var(--space-s);
+  @include above($bp-m) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-l); }
 }
 .work {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs);
-  break-inside: avoid;
-  margin-bottom: var(--space-l);
   text-decoration: none;
   &:nth-child(3n + 2) { @include above($bp-m) { padding-top: var(--space-2xl); } }
   img { @include motion { transition: transform 1.1s var(--ease-out); } }
@@ -57,4 +59,4 @@
   &:hover .nextTitle { font-stretch: 120%; color: var(--c-accent); }
 }
 .nextLabel { @include label; color: var(--c-muted); }
-.nextTitle { @include display(60, 820); font-size: min(var(--step-6), 17vw); line-height: 0.85; min-width: 0; overflow-wrap: break-word; hyphens: auto; @include motion { transition: font-stretch 700ms var(--ease-out), color 300ms; } }
+.nextTitle { @include display(60, 820); font-size: min(var(--step-6), 17vw); line-height: 0.85; min-width: 0; overflow-wrap: break-word; @include motion { transition: font-stretch 700ms var(--ease-out), color 300ms; } }

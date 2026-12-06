@@ -2,11 +2,14 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
+import { FLOOR, shrunk } from "./shrink";
+
 const SEL = "main h1, main h2, main h3, footer h2, [data-fit]";
 
 /** Achica un título lo justo para que su palabra más larga entre en su caja (nunca lo agranda). */
 export function fitHeading(el: HTMLElement) {
   el.style.removeProperty("font-size");
+  el.style.removeProperty("max-width");
   if (!el.isConnected || el.clientWidth < 40 || getComputedStyle(el).writingMode !== "horizontal-tb") return;
   // se mide sin permitir partir palabras: primero achicar, partir es el último recurso (CSS)
   el.style.overflowWrap = "normal";
@@ -14,11 +17,14 @@ export function fitHeading(el: HTMLElement) {
   for (let i = 0; i < 3; i++) {
     const over = el.scrollWidth - el.clientWidth;
     if (over <= 1) break;
-    const size = parseFloat(getComputedStyle(el).fontSize);
-    // un pelo de más por el redondeo de subpíxeles; piso de 45 % (después ya parte la palabra el CSS)
-    const next = Math.max(size * 0.45, size * (el.clientWidth / el.scrollWidth) * 0.985);
+    const style = getComputedStyle(el);
+    // Un ancho máximo en ch o em se achica junto con la letra, y la palabra nunca termina de entrar
+    // («Globalización» en una caja de 9ch): antes de achicar se lo deja fijo, como estaba a tamaño completo.
+    if (i === 0 && style.maxWidth.endsWith("px")) el.style.maxWidth = style.maxWidth;
+    const size = parseFloat(style.fontSize);
+    const next = shrunk(size, el.clientWidth, el.scrollWidth);
     el.style.fontSize = `${next.toFixed(2)}px`;
-    if (next <= size * 0.451) break;
+    if (next <= size * (FLOOR + 0.001)) break;
   }
   el.style.removeProperty("overflow-wrap");
   el.style.removeProperty("hyphens");

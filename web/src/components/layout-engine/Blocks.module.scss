@@ -41,20 +41,18 @@ div:has(> .p) + div:has(> .p) { margin-top: 0.35em; }
 .image { display: grid; gap: var(--space-2xs); }
 .caption { @include label; color: var(--c-muted); }
 
+// Hasta dos columnas, de 14rem como mínimo. Grilla y no columnas de texto: ver el muro de obras (coleccion.module.scss).
 .gallery {
-  columns: 2 14rem;
-  column-gap: var(--space-s);
-  > * { break-inside: avoid; margin-bottom: var(--space-s); }
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(14rem, calc(50% - var(--space-s) / 2)), 1fr));
+  align-items: start;
+  gap: var(--space-s);
 }
 // Estandartes: todos en una fila, del mismo ancho
 .hanging {
-  columns: auto;
-  display: grid;
+  grid-template-columns: none;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: var(--space-s);
-  align-items: start;
-  > * { margin-bottom: 0; }
 }
 
 .links { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-s); }

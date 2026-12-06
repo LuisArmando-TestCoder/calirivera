@@ -121,7 +121,7 @@ async function ColeccionContent({ params }: { params: PageProps<"/colecciones/[s
       {next && next.id !== c.id && (
         <Link href={`/colecciones/${next.slug}`} className={s.next}>
           <span className={s.nextLabel}>Siguiente colección</span>
-          <span className={s.nextTitle}>{next.title}</span>
+          <span className={s.nextTitle} data-fit>{next.title}</span>
         </Link>
       )}
     </GLReveal>

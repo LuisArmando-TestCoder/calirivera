@@ -47,6 +47,24 @@ describe("reglas de CSS", () => {
     expect(bad, "Juntá todo en un solo transform; si cada parte necesita su tiempo, usá variables registradas (@property).").toEqual([]);
   });
 
+  it("los títulos no se parten con guion automático (si una palabra no entra, se achica: ver HeadingFit)", () => {
+    const bad = scssFiles(SRC).flatMap((file) =>
+      blocks(readFileSync(file, "utf8"))
+        .filter(({ decls }) => /@include display\b/.test(decls) && /hyphens:\s*auto/.test(decls))
+        .map(({ line }) => `${path.relative(SRC, file)}:${line}`),
+    );
+    expect(bad, "Sacá hyphens: auto; si el título no es h1–h3, marcalo con data-fit.").toEqual([]);
+  });
+
+  it("las columnas de texto (columns) no se usan para armar grillas de fotos: en Safari lo animado se pinta fuera de lugar", () => {
+    const bad = scssFiles(SRC).flatMap((file) =>
+      blocks(readFileSync(file, "utf8"))
+        .filter(({ decls }) => /(^|[;\s])columns:/.test(decls))
+        .map(({ line }) => `${path.relative(SRC, file)}:${line}`),
+    );
+    expect(bad, "Usá display: grid.").toEqual([]);
+  });
+
   it("un contenedor no usa unidades cq en su propio bloque (ahí no se miden contra él, sino contra la pantalla)", () => {
     const bad = scssFiles(SRC).flatMap((file) =>
       blocks(readFileSync(file, "utf8"))

@@ -112,7 +112,7 @@ export default async function Home() {
                 <li key={p.kind}>
                   <Link href={programHref(p.kind)} className={s.program}>
                     <span className={s.programDay}>{p.schedule ?? "Todo el año"}</span>
-                    <span className={s.programName}>{p.title}</span>
+                    <span className={s.programName} data-fit>{p.title}</span>
                   </Link>
                 </li>
               ))}

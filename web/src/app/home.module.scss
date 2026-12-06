@@ -54,7 +54,7 @@
   &:hover { color: var(--c-ocre); }
 }
 .programDay { @include label; color: var(--c-muted); }
-.programName { @include display(76, 700); font-size: var(--step-2); line-height: 1; overflow-wrap: break-word; hyphens: auto; }
+.programName { @include display(76, 700); font-size: var(--step-2); line-height: 1; overflow-wrap: break-word; }
 
 // Bitácora
 .log { @include wrap; padding-block: var(--space-3xl); }

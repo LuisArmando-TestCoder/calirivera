@@ -36,6 +36,6 @@
   figure { width: min(100cqw, 100cqh * var(--ratio)); max-width: none; }
 }
 // «Transmutación», «Globalización»: una palabra larga entra entera en el estandarte más angosto (dos por fila en
-// un teléfono de 320 px); si aun así no entra, se parte con guion antes que salirse.
-.title { @include display(56, 800); font-size: clamp(0.95rem, 13.5cqi, var(--step-3)); line-height: 0.9; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+// un teléfono de 320 px); si aun así no entra, se achica (data-fit) antes que partirse.
+.title { @include display(56, 800); font-size: clamp(0.95rem, 13.5cqi, var(--step-3)); line-height: 0.9; text-wrap: balance; overflow-wrap: break-word; }
 .period { @include label; opacity: 0.8; }
