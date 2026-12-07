@@ -3,7 +3,7 @@ import { clothFor } from "@/lib/motion/cloth";
 import { ArtImage } from "@/components/media/ArtImage";
 import type { AnyBlock as Block, Section } from "@/lib/content/types";
 import { BlockView } from "./Blocks";
-import { chooseLayout, firstSentence, segment, textLength } from "./choose";
+import { chooseLayout, pullOf, segment, textLength } from "./choose";
 import s from "./Section.module.scss";
 import { RevealLines } from "@/components/motion/RevealLines";
 import { Chronicle } from "./Chronicle";
@@ -12,14 +12,20 @@ import { Chronicle } from "./Chronicle";
  * Renderiza una Section con la diagramación que corresponde (motor procedural).
  * `base` = ruta CMS de la sección, p. ej. "pages/biografia#sections.3".
  */
-export function SectionRenderer({ section, base, index = 0 }: { section: Section; base: string; index?: number }) {
+export function SectionRenderer({ section, base, index = 0, offset = 0 }: {
+  section: Section;
+  base: string;
+  index?: number;
+  /** Lugar del primer bloque dentro de la lista completa, cuando la sección es un capítulo de un texto más largo (para editar el bloque correcto). */
+  offset?: number;
+}) {
   const layout = chooseLayout(section);
   const marks = !!section.marks;
   const blocksBase = `${base}.blocks`;
   const tone = section.tone ? s[`tone-${section.tone}`] : "";
   const cloth = clothFor(section.tone);
   const all = section.blocks as Block[];
-  const withIdx = all.map((block, i) => ({ block, i }));
+  const withIdx = all.map((block, i) => ({ block, i: i + offset }));
   const render = (list: { block: Block; i: number }[], sizes?: string) =>
     list.map(({ block, i }) => <BlockView marks={marks} key={block.id ?? i} block={block} base={blocksBase} index={i} sizes={sizes} />);
   const heading = withIdx.find((x) => x.block.type === "heading");
@@ -149,8 +155,7 @@ function renderSegmented(list: { block: Block; i: number }[], base: string, mark
   let k = 0;
   return groups.map((g, gi) => {
     const items = g.map(() => list[k++]);
-    const firstP = g.find((b) => b.type === "paragraph");
-    const pull = gi > 0 && firstP && firstP.type === "paragraph" ? firstSentence(firstP.text) : null;
+    const pull = pullOf(g, gi);
     return (
       <div key={gi} className={s.fold}>
         {pull && <p className={s.pull} aria-hidden>{pull}</p>}

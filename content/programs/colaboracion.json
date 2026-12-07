@@ -3,7 +3,7 @@
  "slug": "colaboracion",
  "status": "published",
  "createdAt": "2026-11-10T23:54:17Z",
- "updatedAt": "2026-11-10T23:54:17Z",
+ "updatedAt": "2026-12-07T23:40:00Z",
  "kind": "colaboracion",
  "title": "Programa de Colaboración al Artista Nacional",
  "summary": "Durante 26 años el Taller del Artista ha puesto su espacio, su escenario y lo poco que tiene al servicio de otros artistas.",
@@ -23,6 +23,76 @@
    "type": "paragraph",
    "id": "colaboracion-3",
    "text": "Entre ellos: un artista del origami que hoy es primer lugar mundial en halterofilia; un grupo de porristas con síndrome de Down campeón del mundo; una cantante que obtuvo el segundo lugar en un festival internacional de ópera en Perú; y La Semilla de Danza, que dio sus primeros pasos en esta tarima antes de llegar al Teatro Nacional."
+  },
+  {
+   "type": "heading",
+   "id": "colaboracion-4",
+   "level": 2,
+   "text": "Memoria viva: 26 años abriendo escenarios al talento"
+  },
+  {
+   "type": "paragraph",
+   "id": "colaboracion-5",
+   "text": "Desde su nacimiento como galería de arte, el 3 de marzo del año 2000, el Taller del Artista ∞ ha concebido la cultura como un universo en el que las distintas manifestaciones artísticas dialogan, se complementan y enriquecen nuestra existencia."
+  },
+  {
+   "type": "paragraph",
+   "id": "colaboracion-6",
+   "text": "La música ha ocupado un lugar privilegiado dentro de nuestra historia. A lo largo de más de un cuarto de siglo, nuestro escenario ha sido un punto de encuentro para músicos, compositores, cantautores, intérpretes y agrupaciones nacionales e internacionales, tanto de reconocida trayectoria como de nuevas generaciones."
+  },
+  {
+   "type": "paragraph",
+   "id": "colaboracion-7",
+   "text": "Con la reapertura del Taller del Artista ∞ en 2026, retomamos y fortalecimos este compromiso mediante nuestro Programa de Colaboración al Artista Nacional, una iniciativa destinada a ofrecer espacios de difusión, experimentación, creación y encuentro con el público."
+  },
+  {
+   "type": "paragraph",
+   "id": "colaboracion-8",
+   "text": "Durante este año, nuestra programación ha integrado propuestas de jazz, rock, pop, música romántica, trova, música electrónica, conciertos acústicos, presentaciones de composiciones originales y encuentros de improvisación musical."
+  },
+  {
+   "type": "paragraph",
+   "id": "colaboracion-9",
+   "text": "Los Viernes de Talentos Emergentes, las Noches de Complacencias, el Jam de los Sábados, los conciertos especiales y las colaboraciones con diferentes colectivos musicales han permitido generar nuevas oportunidades para los artistas."
+  },
+  {
+   "type": "paragraph",
+   "id": "colaboracion-10",
+   "text": "Particularmente significativa ha sido la posibilidad de acompañar a jóvenes compositores en la presentación de sus obras inéditas y en el lanzamiento de sus nuevas producciones musicales."
+  },
+  {
+   "type": "quote",
+   "id": "colaboracion-11",
+   "text": "Creemos que la verdadera colaboración con un artista no comienza cuando alcanza el reconocimiento, sino mucho antes, cuando necesita que alguien crea en su talento, le abra una puerta y le permita compartir su propuesta."
+  },
+  {
+   "type": "paragraph",
+   "id": "colaboracion-12",
+   "text": "Todo este esfuerzo nace de un proyecto de gestión cultural independiente y autofinanciado, que entiende la promoción artística como una responsabilidad y una forma de contribuir a la sociedad costarricense."
+  },
+  {
+   "type": "paragraph",
+   "id": "colaboracion-13",
+   "text": "Memoria viva nace para preservar el testimonio de estos encuentros, reconocer a sus protagonistas y dejar constancia del camino recorrido."
+  },
+  {
+   "type": "poem",
+   "id": "colaboracion-14",
+   "lines": [
+    "Cada músico que comparte nuestro escenario deja una huella.",
+    "Cada concierto forma parte de nuestra historia.",
+    "Cada nueva voz representa una posibilidad para el futuro de nuestra cultura."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "id": "colaboracion-15",
+   "text": "Porque el talento necesita oportunidades, el arte necesita espacios y la cultura necesita memoria."
+  },
+  {
+   "type": "paragraph",
+   "id": "colaboracion-16",
+   "text": "Cali Rivera, fundador y director. Taller del Artista ∞, Tres Ríos, Cartago, Costa Rica."
   }
  ]
 }

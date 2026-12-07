@@ -1,0 +1,453 @@
+{
+ "id": "memoria-viva-bitacora-musical-2026",
+ "slug": "memoria-viva-bitacora-musical-2026",
+ "status": "published",
+ "createdAt": "2026-12-07T23:40:00Z",
+ "updatedAt": "2026-12-07T23:40:00Z",
+ "title": "Memoria viva 2026: bitácora musical",
+ "excerpt": "Quién tocó en el Taller del Artista durante 2026, fecha por fecha: el registro del Programa de Colaboración al Artista Nacional, de febrero a noviembre.",
+ "body": [
+  {
+   "type": "paragraph",
+   "id": "mus-1",
+   "text": "Registro histórico en construcción, elaborado a partir de nuestra programación, afiches y memoria de las actividades culturales de 2026.",
+   "lead": true
+  },
+  {
+   "type": "heading",
+   "id": "mus-2",
+   "level": 2,
+   "text": "Febrero"
+  },
+  {
+   "type": "heading",
+   "id": "mus-3",
+   "level": 4,
+   "text": "20 de febrero · Hidden Talents Showcase"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-4",
+   "text": "Encuentro dedicado a las nuevas propuestas de la música electrónica, en colaboración con Keep On Music."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-5",
+   "text": "Artistas anunciados: Andrey D, Anthony Anze, Dr. Welz, Jorge Guardiola, Lau Cabrera, Leandro Barrera (Argentina), Majito, Pedro, Raydon, Sebasla y Valle."
+  },
+  {
+   "type": "heading",
+   "id": "mus-6",
+   "level": 2,
+   "text": "Abril"
+  },
+  {
+   "type": "heading",
+   "id": "mus-7",
+   "level": 4,
+   "text": "Entre Cuerdas Costa Rica"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-8",
+   "text": "Proyecto musical con la participación de Esteban, que durante varios meses formó parte de nuestra programación de los sábados mediante las tradicionales Noches de Complacencias."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-9",
+   "text": "18 de abril: Noche de Complacencias."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-10",
+   "text": "25 de abril: Noche de Complacencias."
+  },
+  {
+   "type": "heading",
+   "id": "mus-11",
+   "level": 4,
+   "text": "Tito Ogamy"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-12",
+   "text": "Presentación anunciada dentro de nuestra programación musical de los viernes. Fecha exacta pendiente de recuperar."
+  },
+  {
+   "type": "heading",
+   "id": "mus-13",
+   "level": 2,
+   "text": "Mayo"
+  },
+  {
+   "type": "heading",
+   "id": "mus-14",
+   "level": 4,
+   "text": "Entre Cuerdas Costa Rica"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-15",
+   "text": "2 de mayo: Noche de Complacencias."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-16",
+   "text": "9 de mayo: Noche de Complacencias y celebración del cumpleaños de Esteban."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-17",
+   "text": "23 de mayo: Noche de Complacencias."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-18",
+   "text": "30 de mayo: Noche de Complacencias."
+  },
+  {
+   "type": "heading",
+   "id": "mus-19",
+   "level": 2,
+   "text": "Julio"
+  },
+  {
+   "type": "heading",
+   "id": "mus-20",
+   "level": 4,
+   "text": "4 de julio · Concierto solidario"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-21",
+   "text": "Concierto solidario en apoyo al deportista costarricense Gerardo Solís, con la participación de Entre Cuerdas Costa Rica."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-22",
+   "text": "Una iniciativa que vincula la música, la solidaridad y el apoyo al talento deportivo nacional."
+  },
+  {
+   "type": "heading",
+   "id": "mus-23",
+   "level": 4,
+   "text": "24 de julio · Candy en vivo"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-24",
+   "text": "Una noche dedicada al pop romántico y la música de plancha."
+  },
+  {
+   "type": "heading",
+   "id": "mus-25",
+   "level": 4,
+   "text": "31 de julio · Ignacio Leal"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-26",
+   "text": "Presentación de obras originales y material musical inédito."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-27",
+   "text": "Guitarrista invitado: Esteban Angulo. Con la colaboración de Vibrato Musical."
+  },
+  {
+   "type": "heading",
+   "id": "mus-28",
+   "level": 2,
+   "text": "Agosto"
+  },
+  {
+   "type": "heading",
+   "id": "mus-29",
+   "level": 4,
+   "text": "14 de agosto · Aumsat: live set"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-30",
+   "text": "Una noche especial dedicada a la música electrónica."
+  },
+  {
+   "type": "heading",
+   "id": "mus-31",
+   "level": 4,
+   "text": "15 de agosto · Serenata para mamá"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-32",
+   "text": "Celebración musical del Día de la Madre, con la participación de Esteban."
+  },
+  {
+   "type": "heading",
+   "id": "mus-33",
+   "level": 2,
+   "text": "Septiembre"
+  },
+  {
+   "type": "heading",
+   "id": "mus-34",
+   "level": 4,
+   "text": "19 de septiembre · Nicoletta en vivo"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-35",
+   "text": "La maravillosa voz de Nicoletta. Encuentro dedicado al jazz y la interpretación vocal."
+  },
+  {
+   "type": "heading",
+   "id": "mus-36",
+   "level": 4,
+   "text": "26 de septiembre · Puko & Candy dúo"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-37",
+   "text": "Presentación musical dentro de nuestro programa de colaboración artística."
+  },
+  {
+   "type": "heading",
+   "id": "mus-38",
+   "level": 2,
+   "text": "Octubre"
+  },
+  {
+   "type": "heading",
+   "id": "mus-39",
+   "level": 4,
+   "text": "3 de octubre · Nicoletta en vivo"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-40",
+   "text": "Noche de jazz."
+  },
+  {
+   "type": "heading",
+   "id": "mus-41",
+   "level": 4,
+   "text": "8 de octubre · Recital de poesía, cuento y música"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-42",
+   "text": "Encuentro interdisciplinario en el marco de La Incubadora."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-43",
+   "text": "Artistas musicales invitados: Dúo Akewi y Burgos Rock."
+  },
+  {
+   "type": "heading",
+   "id": "mus-44",
+   "level": 4,
+   "text": "16 de octubre · Hidden Talents Showcase 2.0"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-45",
+   "text": "Taller del Artista ∞, Enigma Producciones y Keep On Music. Encuentro dedicado a la música electrónica y sus nuevas propuestas creativas."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-46",
+   "text": "Artistas anunciados: Antonio Z, Beto, Dan-Za, Klove, Raydon, Isma, Moon Hunter y Fran Zúñiga."
+  },
+  {
+   "type": "heading",
+   "id": "mus-47",
+   "level": 4,
+   "text": "31 de octubre · Nicoletta en vivo"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-48",
+   "text": "Noche especial de jazz, Halloween y celebración de aniversario."
+  },
+  {
+   "type": "heading",
+   "id": "mus-49",
+   "level": 2,
+   "text": "Noviembre"
+  },
+  {
+   "type": "heading",
+   "id": "mus-50",
+   "level": 4,
+   "text": "6 de noviembre · José Jiménez"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-51",
+   "text": "Homenaje a Joaquín Sabina. Una noche dedicada a la poesía, la canción de autor y el universo musical del reconocido cantautor español."
+  },
+  {
+   "type": "heading",
+   "id": "mus-52",
+   "level": 4,
+   "text": "13 de noviembre · René Monterrey en vivo"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-53",
+   "text": "Encuentro musical dentro de nuestro Programa de Colaboración al Artista Nacional."
+  },
+  {
+   "type": "heading",
+   "id": "mus-54",
+   "level": 4,
+   "text": "20 de noviembre · Macarena Chamberlain"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-55",
+   "text": "Una noche. Una artista. Una buena razón para salir."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-56",
+   "text": "El Taller del Artista ∞ tuvo el honor de acompañar a la artista costarricense en el estreno de su nueva producción musical."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-57",
+   "text": "Una noche especialmente ambientada para celebrar la creatividad, la composición original y el nacimiento de nuevos proyectos artísticos."
+  },
+  {
+   "type": "heading",
+   "id": "mus-58",
+   "level": 4,
+   "text": "27 de noviembre · Alexco en vivo"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-59",
+   "text": "Presentación de su nueva propuesta musical. Artista residente del Taller del Artista ∞."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-60",
+   "text": "Invitado especial: Miguel Solari."
+  },
+  {
+   "type": "heading",
+   "id": "mus-61",
+   "level": 2,
+   "text": "Otros artistas y proyectos musicales de 2026"
+  },
+  {
+   "type": "heading",
+   "id": "mus-62",
+   "level": 4,
+   "text": "Miel de Maple"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-63",
+   "text": "Agrupación costarricense de jazz que compartió nuestro escenario durante 2026, enriqueciendo nuestra programación musical con su propuesta artística."
+  },
+  {
+   "type": "heading",
+   "id": "mus-64",
+   "level": 4,
+   "text": "Nancy Garita"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-65",
+   "text": "Noches de Despecho."
+  },
+  {
+   "type": "heading",
+   "id": "mus-66",
+   "level": 4,
+   "text": "Burgos"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-67",
+   "text": "Pop rock alternativo y propuestas musicales originales."
+  },
+  {
+   "type": "heading",
+   "id": "mus-68",
+   "level": 4,
+   "text": "Entre Cuerdas Costa Rica"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-69",
+   "text": "Proyecto musical presente durante varios meses en nuestra programación de los sábados."
+  },
+  {
+   "type": "heading",
+   "id": "mus-70",
+   "level": 4,
+   "text": "Jam de los Sábados"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-71",
+   "text": "Espacio de encuentro, improvisación musical e intercambio creativo entre intérpretes."
+  },
+  {
+   "type": "heading",
+   "id": "mus-72",
+   "level": 4,
+   "text": "Noches de Complacencias"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-73",
+   "text": "Una propuesta que permite establecer una relación cercana entre los músicos y el público, convirtiendo cada encuentro en una experiencia participativa."
+  },
+  {
+   "type": "heading",
+   "id": "mus-74",
+   "level": 2,
+   "text": "Nuestro compromiso continúa"
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-75",
+   "text": "Durante 2026, el Programa de Colaboración al Artista Nacional ha propiciado el encuentro entre distintas generaciones de músicos y diversas expresiones de la creación musical."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-76",
+   "text": "Agradecemos a todos los artistas que han compartido su talento, sus composiciones, sus proyectos y sus sueños con nosotros."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-77",
+   "text": "Esta bitácora constituye un archivo vivo, en permanente construcción y actualización, como testimonio del trabajo cultural desarrollado desde Tres Ríos, Cartago, Costa Rica."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-78",
+   "text": "Taller del Artista ∞. Gestión cultural independiente y autofinanciada desde el año 2000."
+  },
+  {
+   "type": "quote",
+   "id": "mus-79",
+   "text": "26 años abriendo puertas. 26 años construyendo comunidad. 26 años creyendo en el arte."
+  },
+  {
+   "type": "paragraph",
+   "id": "mus-80",
+   "text": "El arte es para ser libres."
+  }
+ ],
+ "publishedAt": "2026-12-07T12:10:00Z",
+ "tags": [
+  "memoria viva",
+  "música"
+ ],
+ "programKind": "colaboracion"
+}

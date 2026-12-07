@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { EditableText } from "@/components/cms/editable";
 import { SectionRenderer } from "@/components/layout-engine/SectionRenderer";
+import { chapters } from "@/components/layout-engine/choose";
 import { getPost, listSlugs } from "@/lib/content/repo";
 import { COLLECTIONS } from "@/lib/content/types";
 import { formatMonth, formatYear } from "@/lib/format";
@@ -30,6 +31,7 @@ async function PostContent({ params }: { params: PageProps<"/bitacora/[slug]">["
   if (!p) notFound();
   const path = `posts/${p.id}`;
   const approx = p.tags?.includes("fecha-aproximada");
+  const parts = chapters(p.body);
   return (
     <article className={s.page}>
       <JsonLd data={articleLd(p, `/bitacora/${p.slug}`)} />
@@ -39,7 +41,16 @@ async function PostContent({ params }: { params: PageProps<"/bitacora/[slug]">["
         <time dateTime={p.publishedAt} className={s.date}>{approx ? formatYear(p.publishedAt) : formatMonth(p.publishedAt)}</time>
         <EditableText path={`${path}#title`} value={p.title} as="h1" className={s.title} />
       </header>
-      <SectionRenderer section={{ id: "cuerpo", layout: "auto", blocks: p.body }} base={`${path}#body`} />
+      {/* Un registro largo (por meses, por años) se diagrama por capítulos: cada título, cabeza de su sección.
+          Todos en columna de lectura: un mes con dos renglones no es una frase para poner en grande. */}
+      {parts.map((chapter, i) => (
+        <SectionRenderer
+          key={chapter.start}
+          section={{ id: i === 0 ? "cuerpo" : `cuerpo-${i + 1}`, layout: parts.length > 1 ? "editorial-columns" : "auto", blocks: chapter.blocks }}
+          base={`${path}#body`}
+          offset={chapter.start}
+        />
+      ))}
       {p.sourceUrl && (
         <p className={s.source}>
           Rescatado del sitio original de calirivera.com. <a href={p.sourceUrl} target="_blank" rel="noopener">Ver la página archivada</a>.

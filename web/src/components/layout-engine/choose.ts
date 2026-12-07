@@ -58,6 +58,39 @@ export function segment(blocks: Block[], target = 1200): Block[][] {
   return out;
 }
 
+/**
+ * La cita destacada de un pliego: la primera frase de su primer párrafo. El primer pliego no lleva (abre la
+ * sección), y tampoco el que empieza con un título: ya tiene su propio encabezado, y la cita repetiría debajo
+ * lo que se lee enseguida (en un registro por fechas, una cita por cada fecha).
+ */
+export function pullOf(fold: Block[], index: number): string | null {
+  if (index === 0 || fold[0]?.type === "heading") return null;
+  const first = fold.find((b) => b.type === "paragraph");
+  return first && first.type === "paragraph" ? firstSentence(first.text) : null;
+}
+
+/** Un tramo de un texto largo: sus bloques y el lugar del primero dentro del texto entero. */
+export interface Chapter<T> {
+  start: number;
+  blocks: T[];
+}
+
+/**
+ * Parte un texto en capítulos, uno por cada título de nivel 2, cuando tiene varios (un registro por meses,
+ * una memoria por años). Cada capítulo se diagrama como una sección propia, con su título de cabeza. Lo que va
+ * antes del primer título es la apertura. Con pocos títulos el texto queda entero, como una sola sección.
+ */
+export function chapters<T extends { type: string; level?: number }>(blocks: T[], min = 3): Chapter<T>[] {
+  const opens = (b: T) => b.type === "heading" && (b.level ?? 2) === 2;
+  if (blocks.filter(opens).length < min) return [{ start: 0, blocks }];
+  const out: Chapter<T>[] = [];
+  blocks.forEach((block, i) => {
+    if (!out.length || opens(block)) out.push({ start: i, blocks: [] });
+    out[out.length - 1].blocks.push(block);
+  });
+  return out;
+}
+
 export function firstSentence(t: string, max = 160): string | null {
   const m = t.match(/^(.{40,}?[.!?])(\s|$)/);
   const s = m ? m[1] : null;

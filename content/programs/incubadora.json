@@ -3,16 +3,92 @@
  "slug": "incubadora",
  "status": "published",
  "createdAt": "2026-11-10T23:54:17Z",
- "updatedAt": "2026-11-10T23:54:17Z",
+ "updatedAt": "2026-12-07T23:40:00Z",
  "kind": "incubadora",
  "title": "La Incubadora",
- "summary": "Una vez por semana, los jueves, el Taller abre su espacio a la literatura.",
+ "summary": "Donde la palabra encuentra casa. Cada jueves, el Taller abre su espacio a la literatura.",
  "order": 1,
  "body": [
   {
    "type": "paragraph",
    "id": "incubadora-1",
-   "text": "Poetas, escritores, cuentistas: cualquier forma de la palabra tiene lugar aquí. Cada autor que pasa por La Incubadora queda en esta página, con un fragmento de su obra."
+   "text": "Más de un cuarto de siglo al servicio de las artes literarias.",
+   "lead": true
+  },
+  {
+   "type": "paragraph",
+   "id": "incubadora-2",
+   "text": "Desde su apertura al público como galería de arte, el 3 de marzo del año 2000, el Taller del Artista ∞ ha mantenido un compromiso permanente con la promoción, difusión y democratización de las distintas manifestaciones artísticas, entre ellas la literatura y, muy especialmente, la poesía."
+  },
+  {
+   "type": "paragraph",
+   "id": "incubadora-3",
+   "text": "A lo largo de su historia, nuestro espacio ha recibido a escritores y poetas nacionales e internacionales. Durante muchos años fuimos sede de ¡Salud, Poeta!, iniciativa que con el tiempo se diversificó y amplió sus espacios de encuentro."
+  },
+  {
+   "type": "paragraph",
+   "id": "incubadora-4",
+   "text": "También acogimos el Prostíbulo Poético, una singular propuesta artística internacional vinculada a Nueva York y Barcelona, que encontró en el Taller del Artista ∞ un espacio para su desarrollo en Costa Rica, explorando nuevas formas de acercar la poesía al público mediante la intimidad, la teatralidad y las artes performativas."
+  },
+  {
+   "type": "paragraph",
+   "id": "incubadora-5",
+   "text": "Asimismo, hemos sido patrocinadores y colaboradores de decenas de festivales de poesía, convencidos de que la gestión cultural independiente desempeña un papel fundamental en la construcción de una sociedad más sensible, crítica y participativa."
+  },
+  {
+   "type": "heading",
+   "id": "incubadora-6",
+   "level": 2,
+   "text": "El nacimiento de La Incubadora"
+  },
+  {
+   "type": "paragraph",
+   "id": "incubadora-7",
+   "text": "En marzo de 2026, coincidiendo con una nueva etapa del Taller del Artista ∞ y la celebración de su vigésimo sexto aniversario, nace La Incubadora, un proyecto permanente dedicado a las artes literarias."
+  },
+  {
+   "type": "paragraph",
+   "id": "incubadora-8",
+   "text": "Cada jueves abrimos nuestras puertas a la poesía, el cuento, la narrativa, el ensayo, las presentaciones de libros, la experimentación performativa y los procesos de creación literaria."
+  },
+  {
+   "type": "paragraph",
+   "id": "incubadora-9",
+   "text": "La Incubadora surge como un espacio de encuentro entre escritores de reconocida trayectoria y nuevas voces que necesitan un lugar donde compartir sus primeras creaciones. Su propósito no es establecer jerarquías, sino generar comunidad, propiciar el diálogo y acompañar los procesos creativos."
+  },
+  {
+   "type": "paragraph",
+   "id": "incubadora-10",
+   "text": "Como proyecto de gestión cultural independiente y autofinanciado, La Incubadora reafirma la convicción que ha acompañado al Taller del Artista ∞ desde sus orígenes: el arte debe circular, encontrar nuevos públicos y formar parte de nuestra vida cotidiana."
+  },
+  {
+   "type": "paragraph",
+   "id": "incubadora-11",
+   "text": "Esta bitácora nace con el propósito de conservar la memoria de quienes han compartido su palabra con nosotros, reconocer su talento y documentar nuestro aporte al desarrollo de las artes literarias en Costa Rica."
+  },
+  {
+   "type": "paragraph",
+   "id": "incubadora-12",
+   "text": "Porque cada encuentro merece ser recordado, cada voz merece ser escuchada y cada artista forma parte de nuestra historia."
+  },
+  {
+   "type": "poem",
+   "id": "incubadora-13",
+   "lines": [
+    "Aquí no se compite.",
+    "Aquí no se juzga.",
+    "Aquí se escucha."
+   ]
+  },
+  {
+   "type": "quote",
+   "id": "incubadora-14",
+   "text": "La Incubadora no es solamente un micrófono abierto. Es un lugar donde las voces encuentran casa."
+  },
+  {
+   "type": "paragraph",
+   "id": "incubadora-15",
+   "text": "Cali Rivera, fundador y director. Taller del Artista ∞, Tres Ríos, Costa Rica."
   }
  ],
  "schedule": "Jueves"

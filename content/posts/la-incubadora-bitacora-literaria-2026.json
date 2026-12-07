@@ -1,0 +1,310 @@
+{
+ "id": "la-incubadora-bitacora-literaria-2026",
+ "slug": "la-incubadora-bitacora-literaria-2026",
+ "status": "published",
+ "createdAt": "2026-12-07T23:40:00Z",
+ "updatedAt": "2026-12-07T23:40:00Z",
+ "title": "La Incubadora: bitácora literaria 2026",
+ "excerpt": "Memoria viva de la primera temporada de La Incubadora: quién leyó, contó y recitó en el Taller del Artista, jueves a jueves, de marzo a diciembre de 2026.",
+ "body": [
+  {
+   "type": "paragraph",
+   "id": "lit-1",
+   "text": "Primera temporada de nuestro proyecto permanente dedicado a las artes literarias.",
+   "lead": true
+  },
+  {
+   "type": "heading",
+   "id": "lit-2",
+   "level": 2,
+   "text": "Marzo"
+  },
+  {
+   "type": "heading",
+   "id": "lit-3",
+   "level": 4,
+   "text": "5 de marzo · Apertura de La Incubadora"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-4",
+   "text": "Cuentos surrealistas y de denuncia. Invitado: Andrey Ramírez Quirós."
+  },
+  {
+   "type": "heading",
+   "id": "lit-5",
+   "level": 4,
+   "text": "12 de marzo · Encuentro poético"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-6",
+   "text": "Invitada: Rebeca Bolaños Cubillo."
+  },
+  {
+   "type": "heading",
+   "id": "lit-7",
+   "level": 4,
+   "text": "19 de marzo · Recital de poesía"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-8",
+   "text": "Invitado: Dennis Ávila."
+  },
+  {
+   "type": "heading",
+   "id": "lit-9",
+   "level": 4,
+   "text": "26 de marzo · Micrófono abierto literario"
+  },
+  {
+   "type": "heading",
+   "id": "lit-10",
+   "level": 2,
+   "text": "Abril"
+  },
+  {
+   "type": "heading",
+   "id": "lit-11",
+   "level": 4,
+   "text": "9 de abril · Poesía y narrativa: autoras de la ACE"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-12",
+   "text": "Invitadas: Adriana Hidalgo, Anacristina Rossi, Paola Valverde, Enar Pineda, Ana Mateo, Laura Vásquez, Elena Monge y Alelí Prada."
+  },
+  {
+   "type": "heading",
+   "id": "lit-13",
+   "level": 4,
+   "text": "16 de abril · Noche literaria"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-14",
+   "text": "Invitados: María Bonilla, Julia Hernández, Valeria Varas, Monthia Sancho y José Pablo Umaña."
+  },
+  {
+   "type": "heading",
+   "id": "lit-15",
+   "level": 4,
+   "text": "23 de abril · Los amaneceres del Quijote: donde comienza la aventura"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-16",
+   "text": "Celebración del Día Internacional del Libro. Invitado: Jonathan Rojas."
+  },
+  {
+   "type": "heading",
+   "id": "lit-17",
+   "level": 4,
+   "text": "30 de abril · La vida es sueño y lecturas de grandes autores de la literatura universal"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-18",
+   "text": "Invitado: Luis Antonio Bedoya."
+  },
+  {
+   "type": "heading",
+   "id": "lit-19",
+   "level": 2,
+   "text": "Mayo"
+  },
+  {
+   "type": "heading",
+   "id": "lit-20",
+   "level": 4,
+   "text": "14 de mayo · Noche de relatos"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-21",
+   "text": "Invitados: David Alvarado, Luis Antonio Bedoya, David Ruiz, Alicia Beatriz Nieva, Alejandro Álvarez Mora y Carlos Galicia Romero."
+  },
+  {
+   "type": "heading",
+   "id": "lit-22",
+   "level": 2,
+   "text": "Junio"
+  },
+  {
+   "type": "heading",
+   "id": "lit-23",
+   "level": 4,
+   "text": "4 de junio · Micrófono abierto literario"
+  },
+  {
+   "type": "heading",
+   "id": "lit-24",
+   "level": 4,
+   "text": "11 de junio · Poesía en Chepe visita Tres Ríos"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-25",
+   "text": "Invitados: Milen, Gaby Calvo, Cam, Jojo Marsa, Hammos Marcho y Catalina."
+  },
+  {
+   "type": "heading",
+   "id": "lit-26",
+   "level": 2,
+   "text": "Julio"
+  },
+  {
+   "type": "heading",
+   "id": "lit-27",
+   "level": 4,
+   "text": "Encuentro poético · Festival Aracarí"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-28",
+   "text": "Invitada: Maríamalia Sotela. Fecha pendiente de confirmar."
+  },
+  {
+   "type": "heading",
+   "id": "lit-29",
+   "level": 4,
+   "text": "30 de julio · Emociones: un recorrido por la vida entre versos, historias y melodías"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-30",
+   "text": "Invitada especial: Indianna Clachar. Con la participación de Carmen Robert y Ronald Baez."
+  },
+  {
+   "type": "heading",
+   "id": "lit-31",
+   "level": 2,
+   "text": "Septiembre"
+  },
+  {
+   "type": "heading",
+   "id": "lit-32",
+   "level": 4,
+   "text": "3 de septiembre · Poesía surrealista"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-33",
+   "text": "Invitado: Juan Quirós."
+  },
+  {
+   "type": "heading",
+   "id": "lit-34",
+   "level": 4,
+   "text": "24 de septiembre · Radicalizar la ternura: poesía PunkTropical"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-35",
+   "text": "Invitado: Bernardo Corrales Briceño."
+  },
+  {
+   "type": "heading",
+   "id": "lit-36",
+   "level": 2,
+   "text": "Octubre"
+  },
+  {
+   "type": "heading",
+   "id": "lit-37",
+   "level": 4,
+   "text": "8 de octubre · Recital de poesía, cuento y música"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-38",
+   "text": "Poesía: Paola Valverde, Dennis Ávila, Andrés Briceño, Marlene Retana, Maríanela Sáenz, Yin Mahan y Mario Gamboa."
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-39",
+   "text": "Cuento: Ronald Baez y Mishelle Mitchell."
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-40",
+   "text": "Música: Dúo Akewi y Burgos Rock."
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-41",
+   "text": "Organización: Ronald Baez."
+  },
+  {
+   "type": "heading",
+   "id": "lit-42",
+   "level": 2,
+   "text": "Diciembre"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-43",
+   "text": "La Incubadora en el marco de La No Bienal 2026. Próximas actividades:"
+  },
+  {
+   "type": "heading",
+   "id": "lit-44",
+   "level": 4,
+   "text": "17 de diciembre · Poesía performativa"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-45",
+   "text": "Invitado: Kototho."
+  },
+  {
+   "type": "heading",
+   "id": "lit-46",
+   "level": 4,
+   "text": "24 de diciembre · Poesía performativa"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-47",
+   "text": "Invitado: Kototho."
+  },
+  {
+   "type": "heading",
+   "id": "lit-48",
+   "level": 2,
+   "text": "Un año sembrando literatura"
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-49",
+   "text": "Durante su primer año, La Incubadora ha anunciado la participación de más de cuarenta escritores, poetas y representantes de las artes literarias, propiciando el encuentro entre artistas de reconocida trayectoria y nuevas voces."
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-50",
+   "text": "Este registro forma parte de la memoria histórica del Taller del Artista ∞, proyecto de gestión cultural independiente y autofinanciado, comprometido desde el año 2000 con la promoción de las artes y la construcción de comunidad."
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-51",
+   "text": "La presente bitácora constituye un archivo vivo, en permanente construcción y actualización."
+  },
+  {
+   "type": "quote",
+   "id": "lit-52",
+   "text": "Aquí no se compite. Aquí no se juzga. Aquí se escucha."
+  },
+  {
+   "type": "paragraph",
+   "id": "lit-53",
+   "text": "La Incubadora. Donde las voces encuentran casa."
+  }
+ ],
+ "publishedAt": "2026-12-07T12:20:00Z",
+ "tags": [
+  "memoria viva",
+  "literatura"
+ ],
+ "programKind": "incubadora"
+}
