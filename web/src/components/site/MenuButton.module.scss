@@ -1,0 +1,25 @@
+@use "../../styles/tokens" as *;
+
+.button {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  min-height: 44px; padding-inline: 1em;
+  border-radius: 999px;
+  border: 1px solid var(--c-linea);
+  background: transparent;
+  color: var(--c-fg);
+  @include label;
+  cursor: pointer;
+  &:hover, &:focus-visible { border-color: var(--c-accent); }
+}
+// con la cabecera a la vista no hace falta: no se ve ni se puede tocar, pero guarda su lugar (la barra no salta)
+:global(html:not([data-chrome-lock="hidden"])) .button { visibility: hidden; }
+// en el teléfono, solo el ícono en un círculo: la palabra queda para los lectores de pantalla, sin ocupar lugar
+.button { position: relative; @include below($bp-m) { width: 44px; padding-inline: 0; justify-content: center; } }
+.label { @include below($bp-m) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+// las mismas dos rayas del botón de la cabecera
+.icon {
+  position: relative; width: 1.4rem; height: 0.6rem; display: block;
+  i { position: absolute; left: 0; right: 0; height: 2px; background: currentColor; }
+  i:first-child { top: 0; }
+  i:last-child { top: calc(100% - 2px); right: 30%; }
+}

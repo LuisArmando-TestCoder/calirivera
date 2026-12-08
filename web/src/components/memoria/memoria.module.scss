@@ -94,6 +94,7 @@
   height: 100svh;
   overflow: clip;
   display: grid;
+  grid-template-columns: minmax(0, 1fr); // la barra no ensancha la página: sus filtros se corren de lado por dentro
   grid-template-rows: auto minmax(0, 1fr) auto;
   touch-action: pan-y; // el dedo de lado lo maneja MemoriaField
   &[data-dragging] { cursor: grabbing; user-select: none; }
@@ -112,21 +113,34 @@
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--c-linea);
   cursor: auto;
+  // en el teléfono, un solo renglón: los filtros se corren de lado y las herramientas quedan fijas a la derecha
+  @include below($bp-m) { flex-wrap: nowrap; gap: var(--space-xs); }
 }
 .filters {
   display: flex;
   gap: var(--space-xs);
   align-items: center;
   @include below($bp-m) {
+    flex: 1 1 auto;
+    min-width: 0;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    max-width: 100vw;
+    margin-left: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter) var(--space-m);
+    // el borde derecho se desvanece: avisa que hay más filtros corriendo de lado
+    mask-image: linear-gradient(90deg, #000 calc(100% - 1.5rem), transparent);
     > * { flex: none; }
   }
   @include above($bp-m) { flex-wrap: wrap; }
+}
+// las herramientas de la derecha: no se achican ni se corren con los filtros
+.tools {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs) var(--space-s);
+  @include below($bp-m) { gap: 0.35rem; }
 }
 .select {
   display: inline-flex;
@@ -211,12 +225,11 @@
   position: relative;
   z-index: 4;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: end;
   gap: var(--space-m);
   padding: var(--space-xs) var(--gutter) max(var(--space-s), env(safe-area-inset-bottom));
   cursor: auto;
-  @include below($bp-m) { grid-template-columns: auto minmax(0, 1fr); .zoom { display: none; } }
 }
 // El año: cuatro rodillos de cifras, cada uno se corre a su ritmo (1996 → 2000 mueve dos, no cuatro)
 .odo {
@@ -289,15 +302,11 @@
   background: var(--c-accent);
   box-shadow: 0 0 0 4px oklch(from var(--c-accent) l c h / 0.25);
 }
+// Tamaño de las fotos: va en la barra de arriba, con las demás herramientas (antes flotaba abajo a la derecha,
+// y en el teléfono no estaba).
 .zoom {
   display: flex;
   gap: 0.35rem;
-  padding: 0.3rem;
-  margin-bottom: 0.2rem;
-  border-radius: 999px;
-  background: oklch(from var(--c-bg) l c h / 0.7);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--c-linea);
   button {
     width: 44px;
     height: 44px;

@@ -10,6 +10,7 @@
  *  - capa GPU (three/webgpu, cae a WebGL2): con efectos, ceniza → color, calor y tela; «sin efectos» es la
  *    misma capa y el mismo canvas sin efectos (cientos de <img> en el DOM pesaban más que el canvas)
  */
+import { MenuButton } from "@/components/site/MenuButton";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { sfx } from "@/components/sound/SoundRoot";
 import { hoverLabel } from "./hover-label";
@@ -673,9 +674,22 @@ export function MemoriaField({
               {fx ? "Ver sin efectos" : "Ver con efectos"}
             </button>
           </div>
-          <p className={s.count} role="status" aria-live="polite">
-            {shown === total ? `${total} recuerdos` : `${shown} de ${total} recuerdos`}
-          </p>
+          {/* A la derecha, siempre a la vista mientras los filtros se corren de lado: cuántos recuerdos hay, el
+              tamaño de las fotos y el menú del sitio (acá la cabecera está escondida: sin este botón no hay cómo salir). */}
+          <div className={s.tools}>
+            <p className={s.count} role="status" aria-live="polite">
+              {shown === total ? `${total} recuerdos` : `${shown} de ${total} recuerdos`}
+            </p>
+            <div className={s.zoom} role="group" aria-label="Tamaño de las fotos">
+              <button type="button" onClick={() => setFar(false)} aria-pressed={!far} aria-label="Acercar: fotos grandes">
+                <span aria-hidden>+</span>
+              </button>
+              <button type="button" onClick={() => setFar(true)} aria-pressed={far} aria-label="Alejar: vista general">
+                <span aria-hidden>−</span>
+              </button>
+            </div>
+            <MenuButton />
+          </div>
         </div>
 
         <div className={s.viewport}>
@@ -721,14 +735,6 @@ export function MemoriaField({
               ))}
             </ol>
           </nav>
-          <div className={s.zoom} role="group" aria-label="Tamaño de las fotos">
-            <button type="button" onClick={() => setFar(false)} aria-pressed={!far} aria-label="Acercar: fotos grandes">
-              <span aria-hidden>+</span>
-            </button>
-            <button type="button" onClick={() => setFar(true)} aria-pressed={far} aria-label="Alejar: vista general">
-              <span aria-hidden>−</span>
-            </button>
-          </div>
         </div>
       </div>
 

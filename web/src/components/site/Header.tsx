@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { sfx, SoundToggle } from "@/components/sound/SoundRoot";
 import { Signature } from "@/components/brand/Signature";
 import { NAV } from "./nav";
+import { MENU_EVENT } from "./menu";
 import s from "./Header.module.scss";
 
 export type ExtraNav = { href: string; label: string; group: "obra" | "taller" };
@@ -26,6 +27,20 @@ export function Header({
   const panel = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
+  // quién abrió el menú desde fuera de la cabecera (el botón de la barra de Memoria): al cerrar, el foco vuelve ahí
+  const opener = useRef<HTMLElement | null>(null);
+
+  // El menú también se abre desde fuera (MenuButton), cuando una página tiene la cabecera escondida.
+  useEffect(() => {
+    const onOpen = () => {
+      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setPathname(location.pathname);
+      sfx("open");
+      setOpen(true);
+    };
+    addEventListener(MENU_EVENT, onOpen);
+    return () => removeEventListener(MENU_EVENT, onOpen);
+  }, []);
 
   // Vista viva: al pasar por un renglón, el renglón mismo se vuelve una ventana a esa página. Adentro hay un
   // iframe de la página real (a escala), que se va desplazando sola mientras el puntero sigue ahí. El nombre
@@ -147,7 +162,10 @@ export function Header({
     document.documentElement.style.overflow = "hidden";
     document.documentElement.dataset.menu = "open"; // lo que flota sobre la página (la música) se aparta
     const first = panel.current?.querySelector<HTMLElement>("a");
-    first?.focus();
+    // Sin desplazar: si el menú se abre con la cabecera todavía volviendo a su lugar (desde la barra de Memoria),
+    // el navegador corría el panel para «mostrar» el primer enlace, y quedaba tapado por la barra de arriba.
+    first?.focus({ preventScroll: true });
+    if (panel.current) panel.current.scrollTop = 0;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { setOpen(false); button.current?.focus(); }
       if (e.key === "Tab" && panel.current) {
@@ -162,6 +180,8 @@ export function Header({
       document.documentElement.style.overflow = "";
       delete document.documentElement.dataset.menu;
       removeEventListener("keydown", onKey);
+      if (opener.current?.isConnected) opener.current.focus();
+      opener.current = null;
     };
   }, [open]);
 
