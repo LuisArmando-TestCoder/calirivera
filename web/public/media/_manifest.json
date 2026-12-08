@@ -6282,5 +6282,17 @@
   "color": "rgb(200 200 216)",
   "lowRes": false,
   "aiAltered": false
+ },
+ "legacy/assets/gracias-sergio-armando-animus-2026.png": {
+  "src": "/media/taller-del-artista/gracias-sergio-armando-animus-2026-600.jpg",
+  "widths": [
+   600
+  ],
+  "width": 600,
+  "height": 900,
+  "placeholder": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JZgCdMoR3JoADq4A+SiL6HIz0zwHAAP7ukioEiqp8g98P7iiKO5qfq1U15bFsdGsvmZUNi3KBS+JoPCbkyeBCgyE8bo/by3AldfnZE41Kv7+sVysmxkYot2M0I7TK1z0hON+Zd18A+euMq3T5wsf17SWH67hVSEVOrL6MLpA1hgmGBuGQerXMZkXKO8G6uAAAAA==",
+  "color": "rgb(24 8 8)",
+  "lowRes": true,
+  "aiAltered": false
  }
 }
