@@ -3,6 +3,8 @@ import { ArtImage } from "@/components/media/ArtImage";
 import { NarrationSlot } from "@/components/narration/NarrationSlot";
 import type { Section } from "@/lib/content/types";
 import { Flames } from "./Flames";
+import { Phoenix } from "./Phoenix";
+import { PHOENIX_ART } from "./phoenix-art";
 import s from "./FireChapter.module.scss";
 
 /**
@@ -14,9 +16,9 @@ import s from "./FireChapter.module.scss";
  *   0        la fecha, sola
  *   1        el incendio: su foto, llamas altas, el fondo en brasa
  *   2 … n-1  lo que quedó: su foto, solo brasas
- *   n        el último párrafo: el fondo vuelve a ceniza y el Ave Fénix empieza a abrirse
- *   n + 1    el fénix, solo
- * Sin JS o con movimiento reducido es una sección normal, de corrido.
+ *   n        el último párrafo: el fondo vuelve a ceniza y el Ave Fénix empieza a nacer, a un lado del texto
+ *   n + 1    el fénix, solo: al centro, entero, ardiendo
+ * Sin JS o con movimiento reducido es una sección normal, de corrido, que termina con el ave quieta.
  */
 export function FireChapter({ section, base }: { section: Section; base: string }) {
   const blocksBase = `${base}.blocks`;
@@ -30,7 +32,6 @@ export function FireChapter({ section, base }: { section: Section; base: string 
     <EditableText path={`${blocksBase}.${index}.text`} value={block.text} as="p" multiline className={s.p} />
   );
   const embers = Array.from({ length: 22 }, (_, i) => i);
-  const wings = Array.from({ length: 7 }, (_, i) => i - 3);
   return (
     <section
       className={s.chapter}
@@ -55,7 +56,20 @@ export function FireChapter({ section, base }: { section: Section; base: string 
           ))}
         </div>
         <div className={s.phoenix}>
-          {wings.map((wing) => <span key={wing} style={{ "--w": wing } as React.CSSProperties} />)}
+          <Phoenix className={s.alive} />
+          {/* la misma ave, quieta: lo que se ve sin WebGL, con movimiento reducido o sin JS */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- ya viene en sus dos tamaños; el lienzo usa los mismos archivos */}
+          <img
+            className={s.bird}
+            src={PHOENIX_ART[0].src}
+            srcSet={PHOENIX_ART.map((art) => `${art.src} ${art.width}w`).join(", ")}
+            sizes="(min-width: 60em) 98svh, 112vw"
+            width={PHOENIX_ART[0].width}
+            height={PHOENIX_ART[0].width}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div className={s.date}>
           <span>8 · XI</span>

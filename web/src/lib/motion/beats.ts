@@ -35,3 +35,14 @@ export function fireLevel(beat: number): { flames: number; sparks: number } {
     sparks: smooth(0.3, 1, beat) * (1 - smooth(2.5, 3.4, beat)),
   };
 }
+
+/** Cuánto antes de quedarse sola empieza a nacer el Ave Fénix, en tiempos: con el último párrafo todavía en pantalla. */
+export const RISE_LEAD = 0.25;
+
+/**
+ * Cuánto ha nacido el Ave Fénix (0–1) en una escena de `beats` párrafos: empieza con el último y termina
+ * en la pantalla siguiente, donde queda sola. Es la misma cuenta que hace la hoja de estilos (--rise).
+ */
+export function riseLevel(beat: number, beats: number): number {
+  return Math.min(1, Math.max(0, beat - beats + RISE_LEAD));
+}

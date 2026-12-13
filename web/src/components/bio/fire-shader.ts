@@ -1,28 +1,18 @@
 /**
- * Fuego para el capítulo del incendio: un triángulo que cubre el lienzo y un shader (WebGL 1, sin dependencias).
+ * Fuego para el capítulo del incendio: un shader que pinta el lienzo entero (quad.ts).
  * Las llamas son ruido que sube, torcido por otro ruido (la turbulencia) y recortado por la altura;
  * encima van las chispas. El lienzo se pinta sobre negro y se mezcla en «screen»: solo suma luz a la foto.
  */
-const VERTEX = "attribute vec2 corner; void main() { gl_Position = vec4(corner, 0.0, 1.0); }";
+import { createQuad, NOISE } from "./quad";
 
 const FRAGMENT = `
 precision mediump float;
+#define OCTAVES 5
 uniform vec2 size;
 uniform float time;
 uniform float flames; // 0–1: cuánto suben las llamas
 uniform float sparks; // 0–1: cuántas chispas quedan en el aire
-
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float noise(vec2 p) {
-  vec2 cell = floor(p), f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(cell), hash(cell + vec2(1.0, 0.0)), f.x), mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0, 1.0)), f.x), f.y);
-}
-float fbm(vec2 p) {
-  float sum = 0.0, weight = 0.5;
-  for (int octave = 0; octave < 5; octave++) { sum += weight * noise(p); p = p * 2.03 + vec2(1.7, 9.2); weight *= 0.5; }
-  return sum;
-}
+${NOISE}
 
 void main() {
   vec2 uv = gl_FragCoord.xy / size;
@@ -58,44 +48,12 @@ export interface Flames {
   dispose(): void;
 }
 
-function compile(gl: WebGLRenderingContext, type: number, source: string): WebGLShader | null {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null;
-}
-
 /** Prepara el fuego en un lienzo; `level` dice en cada cuadro cuánto arde. Devuelve null si no hay WebGL. */
 export function createFlames(canvas: HTMLCanvasElement, level: () => { flames: number; sparks: number }): Flames | null {
-  const gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
-  const vertex = gl && compile(gl, gl.VERTEX_SHADER, VERTEX);
-  const fragment = gl && compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
-  const program = gl?.createProgram();
-  if (!gl || !vertex || !fragment || !program) return null;
-  gl.attachShader(program, vertex);
-  gl.attachShader(program, fragment);
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-  gl.useProgram(program);
-
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const corner = gl.getAttribLocation(program, "corner");
-  gl.enableVertexAttribArray(corner);
-  gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
-  const uniform = (name: string) => gl.getUniformLocation(program, name);
-  const [size, time, flames, sparks] = ["size", "time", "flames", "sparks"].map(uniform);
-
-  const fit = () => {
-    const pixels = Math.min(devicePixelRatio, 1.5) * SCALE;
-    canvas.width = Math.max(2, Math.round(canvas.clientWidth * pixels));
-    canvas.height = Math.max(2, Math.round(canvas.clientHeight * pixels));
-    gl.viewport(0, 0, canvas.width, canvas.height);
-  };
-  const resizes = new ResizeObserver(fit);
-  resizes.observe(canvas);
-  fit();
+  const quad = createQuad(canvas, FRAGMENT, () => Math.min(devicePixelRatio, 1.5) * SCALE);
+  if (!quad) return null;
+  const { gl } = quad;
+  const [time, flames, sparks] = ["time", "flames", "sparks"].map(quad.uniform);
 
   let frame = 0;
   let dark = false; // ya se pintó el negro: no hace falta volver a dibujar hasta que arda otra vez
@@ -105,11 +63,10 @@ export function createFlames(canvas: HTMLCanvasElement, level: () => { flames: n
     const out = burning.flames < 0.002 && burning.sparks < 0.002;
     if (out && dark) return;
     dark = out;
-    gl.uniform2f(size, canvas.width, canvas.height);
     gl.uniform1f(time, now / 1000);
     gl.uniform1f(flames, burning.flames);
     gl.uniform1f(sparks, burning.sparks);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    quad.draw();
   };
 
   return {
@@ -120,8 +77,7 @@ export function createFlames(canvas: HTMLCanvasElement, level: () => { flames: n
     },
     dispose() {
       cancelAnimationFrame(frame);
-      resizes.disconnect();
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      quad.dispose();
     },
   };
 }

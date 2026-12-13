@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { beatAt, fireLevel } from "../src/lib/motion/beats";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { PHOENIX_ART, phoenixArtFor } from "../src/components/bio/phoenix-art";
+import { beatAt, fireLevel, RISE_LEAD, riseLevel } from "../src/lib/motion/beats";
 
 describe("escenas por tiempos", () => {
   // tres tiempos, cada uno a una pantalla (800 px) del anterior; el centro de la pantalla está en 400
@@ -44,5 +47,34 @@ describe("el fuego de 2017", () => {
     const { flames, sparks } = fireLevel(2.2);
     expect(flames).toBeLessThan(0.15);
     expect(sparks).toBe(1);
+  });
+});
+
+describe("el Ave Fénix nace con el último párrafo y termina sola", () => {
+  it("nada antes, a medio nacer mientras pasa el último párrafo, entera en la pantalla siguiente", () => {
+    expect(riseLevel(0, 3)).toBe(0);
+    expect(riseLevel(3 - RISE_LEAD, 3)).toBe(0);
+    expect(riseLevel(3, 3)).toBeCloseTo(RISE_LEAD);
+    expect(riseLevel(4, 3)).toBe(1);
+    expect(riseLevel(9, 3)).toBe(1);
+  });
+
+  it("la hoja de estilos hace la misma cuenta que el lienzo", () => {
+    const css = readFileSync(path.resolve(__dirname, "../src/components/bio/FireChapter.module.scss"), "utf8");
+    expect(css).toContain(`--rise: clamp(0, calc(var(--beat) - var(--beats) + ${RISE_LEAD}), 1);`);
+  });
+});
+
+describe("la imagen del Ave Fénix", () => {
+  it("cada tamaño existe en el sitio, de menor a mayor", () => {
+    const widths = PHOENIX_ART.map((art) => art.width);
+    expect(widths).toEqual([...widths].sort((a, b) => a - b));
+    for (const art of PHOENIX_ART) expect(existsSync(path.resolve(__dirname, "../public" + art.src)), art.src).toBe(true);
+  });
+
+  it("se elige la más chica que alcanza, y la más grande si ninguna alcanza", () => {
+    expect(phoenixArtFor(780)).toBe(PHOENIX_ART[0].src);
+    expect(phoenixArtFor(1400)).toBe(PHOENIX_ART[1].src);
+    expect(phoenixArtFor(4000)).toBe(PHOENIX_ART[1].src);
   });
 });

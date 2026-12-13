@@ -15,7 +15,10 @@
 .backdrop { position: absolute; inset: 0; opacity: 0.25; }
 .photo { position: absolute; inset: 0; filter: grayscale(0.6) blur(4px) contrast(1.1); }
 .photo:not(:first-child) { display: none; }
-.flames, .embers, .phoenix, .alone { display: none; }
+.flames, .embers, .alone, .alive { display: none; }
+// El Ave Fénix, quieta, cierra el capítulo. Su imagen es luz sobre negro: «screen» la deja sobre la tinta.
+.phoenix { order: 1; width: min(100%, 30rem); margin: var(--space-xl) auto 0; mix-blend-mode: screen; pointer-events: none; }
+.bird { display: block; width: 100%; height: auto; }
 .date { @include display(52, 900); font-size: var(--step-5); line-height: 0.85; color: var(--c-brasa); margin-bottom: var(--space-l);
   span { display: block; } }
 .text { position: relative; display: grid; gap: var(--space-m); max-width: 40rem; }
@@ -116,29 +119,31 @@
   }
   :global(.js) .flames[data-live] + .embers { display: none; }
 
-  // Ave Fénix: siete estandartes que se abren como alas
+  // Ave Fénix: nace con el último párrafo, a un lado del texto, y cuando queda sola toma el centro y crece.
+  // La pinta su lienzo (Phoenix.tsx); si el lienzo no arranca, queda la imagen quieta, que se descubre desde el pecho.
   :global(.js) .phoenix {
-    display: block; position: absolute; left: 50%; bottom: 14svh; width: 0; height: 0;
-    opacity: clamp(0, calc(var(--rise) * 4), 1);
-    // el resplandor de la base (un filtro aquí aislaría la mezcla «screen» de las alas)
-    &::before {
-      content: ""; position: absolute; left: -14rem; bottom: -6rem; width: 28rem; height: 20rem;
-      background: radial-gradient(closest-side, oklch(70% 0.18 50 / 0.35), transparent);
-    }
-    @include above($bp-m) { left: 27%; bottom: 16svh; }
-    // en pantallas angostas queda detrás del texto: tenue mientras hay texto, entero cuando se queda solo
-    @include below($bp-m) { opacity: calc(clamp(0, var(--rise) * 4, 1) * (0.35 + 0.65 * clamp(0, (var(--beat) - var(--beats)) * 2.5, 1))); }
-    span {
-      position: absolute; bottom: 0; left: -1.6rem; width: 3.2rem; height: clamp(12rem, 40svh, 26rem);
-      transform-origin: 50% 100%;
-      transform: rotate(calc(var(--w) * var(--rise) * 19deg)) scaleY(calc(0.4 + var(--rise) * 0.6));
-      background: linear-gradient(to top, var(--c-brasa), var(--c-ocre) 70%, oklch(92% 0.08 85));
-      clip-path: polygon(0 0, 50% 1.4rem, 100% 0, 100% 100%, 0 100%);
-      opacity: 0.9;
-      mix-blend-mode: screen;
-    }
+    // 0 mientras pasa el último párrafo, 1 cuando el ave queda sola
+    --solo: clamp(0, calc((var(--beat) - var(--beats)) * 1.5), 1);
+    --side: 0vw;
+    order: 0; margin: 0;
+    position: absolute; left: 50%; top: 52%;
+    width: min(112vw, 92svh); aspect-ratio: 1;
+    transform:
+      translate(calc(-50% + var(--side) * (1 - var(--solo))), calc(-50% + (1 - var(--rise)) * 5svh))
+      scale(calc(0.84 + 0.16 * var(--solo)));
+    // en pantallas angostas queda detrás del texto: tenue mientras hay texto, entera cuando se queda sola
+    opacity: calc(clamp(0, var(--rise) * 8, 1) * (0.4 + 0.6 * var(--solo)));
+    @include above($bp-m) { --side: -21vw; width: min(70vw, 98svh); opacity: clamp(0, calc(var(--rise) * 8), 1); }
   }
+  :global(.js) .alive { display: block; position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+  :global(.js) .alive[data-live] { visibility: visible; }
+  :global(.js) .bird {
+    position: absolute; inset: 0; height: 100%;
+    mask-image: radial-gradient(circle at 50% 46.5%, #000 calc(var(--rise) * 62%), transparent calc(var(--rise) * 82% + 0.1%));
+  }
+  :global(.js) .alive[data-live] + .bird { display: none; }
 }
+
 @keyframes ember {
   from { transform: translate(0, 0); opacity: 0; }
   10% { opacity: 1; }
