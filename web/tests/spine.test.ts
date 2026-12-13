@@ -101,7 +101,7 @@ describe("la tapa: cómo se componen el título, el autor, el año y la editoria
   });
 
   it("cada composición tiene su estilo (sin él, la tapa saldría sin componer)", () => {
-    const css = readFileSync(path.resolve(__dirname, "../src/app/catalogos-and-proyectos/catalogos.module.scss"), "utf8");
+    const css = readFileSync(path.resolve(__dirname, "../src/components/books/books.module.scss"), "utf8");
     for (const layout of COVER_LAYOUTS) expect(css, layout).toContain(`&[data-layout="${layout}"]`);
     expect(COVER_LAYOUTS).toContain(coverLayoutOf(0));
   });
@@ -119,5 +119,22 @@ describe("el título entra entero a lo largo del lomo", () => {
 
   it("ningún libro pasa del más alto del estante", () => {
     expect(heightFor("x".repeat(80))).toBe(98);
+  });
+});
+
+describe("un libro al que le dicen cuánto mide", () => {
+  it("toma el grosor pedido y lo demás sale del libro, como siempre", () => {
+    const own = spineOf("trayectoria-2001", 3, "2001");
+    const set = spineOf("trayectoria-2001", 3, "2001", 1.87);
+    expect(set.thickness).toBe(1.87);
+    expect({ cover: set.cover, height: set.height, layout: set.layout }).toEqual({ cover: own.cover, height: own.height, layout: own.layout });
+  });
+
+  it("el tono no se sale del rango de los libros de siempre, por más grueso o fino que sea", () => {
+    const pitches = [0.4, 0.75, 1.3, 1.87, 3].map((thickness) => spineOf("x", 0, "x", thickness).pitch);
+    for (const pitch of pitches) {
+      expect(pitch).toBeGreaterThanOrEqual(0.84);
+      expect(pitch).toBeLessThanOrEqual(1.14);
+    }
   });
 });

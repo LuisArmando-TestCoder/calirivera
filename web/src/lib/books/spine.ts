@@ -107,7 +107,8 @@ export function coverTexture(cover: Cover, size: { height: number; thickness: nu
 export function pitchOf(size: { height: number; thickness: number }): number {
   const tall = (size.height - HEIGHT.min) / (HEIGHT.range - 1);
   const thick = (size.thickness - THICKNESS.min) / THICKNESS.range;
-  return round(1.14 - 0.3 * (0.5 * tall + 0.5 * thick));
+  // un libro más grueso o más fino que los de siempre no pasa del tono del más grande ni del más chico
+  return round(1.14 - 0.3 * (0.5 * tall + 0.5 * Math.min(1, Math.max(0, thick))));
 }
 
 /**
@@ -120,13 +121,16 @@ export function heightFor(title: string): number {
   return Math.min(tallest, Math.ceil([...title].length * 2.6 + 30));
 }
 
-/** El libro de un catálogo, según quién es, en qué lugar del estante quedó y cuánto mide su título. */
-export function spineOf(id: string, position: number, title = ""): Spine {
+/**
+ * El libro de un catálogo, según quién es, en qué lugar del estante quedó y cuánto mide su título.
+ * El grosor sale del propio libro, salvo que quien lo pone en el estante quiera que diga algo (`thickness`):
+ * en la trayectoria, por ejemplo, un año es más grueso cuantas más exposiciones tuvo.
+ */
+export function spineOf(id: string, position: number, title = "", thickness?: number): Spine {
   const seed = hash(id);
   const cover = COVERS[position % COVERS.length];
   const height = Math.max(HEIGHT.min + (seed % HEIGHT.range), heightFor(title));
-  const thickness = round(THICKNESS.min + (((seed >>> 8) % 100) / 100) * THICKNESS.range);
-  const size = { height, thickness };
+  const size = { height, thickness: round(thickness ?? THICKNESS.min + (((seed >>> 8) % 100) / 100) * THICKNESS.range) };
   return { cover, ...size, texture: coverTexture(cover, size, seed), pitch: pitchOf(size), layout: coverLayoutOf(position) };
 }
 

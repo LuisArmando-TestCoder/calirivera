@@ -9,7 +9,7 @@
  "sections": [
   {
    "id": "exposiciones",
-   "title": "Exposiciones destacadas",
+   "title": "Exposiciones y proyectos",
    "layout": "editorial-columns",
    "blocks": [
     {
@@ -24,22 +24,26 @@
       {
        "year": "1993",
        "title": "Atmósfera",
-       "detail": "Exposición individual de pintura en técnica pastel. Bar La Taberna, San José, Costa Rica."
+       "detail": "Pintura en técnica pastel. Bar La Taberna, San José, Costa Rica.",
+       "kind": "individual"
       },
       {
        "year": "1994",
        "title": "América Descubierta",
-       "detail": "Óleo. Participación en el primer concurso internacional de pintura de la cadena Barceló."
+       "detail": "Óleo. Participación en el primer concurso internacional de pintura de la cadena Barceló.",
+       "tier": "mención"
       },
       {
        "year": "1996",
        "title": "Musas del cántaro",
-       "detail": "Exposición individual de pintura en técnica mixta. Café Mundo, Costa Rica. Julio."
+       "detail": "Pintura en técnica mixta. Café Mundo, Costa Rica. Julio.",
+       "kind": "individual"
       },
       {
        "year": "1996",
        "title": "Sueños en Azul",
-       "detail": "Exposición individual de pintura al óleo. Centro Costarricense de la Ciencia y la Cultura, sede del Museo de los Niños, Costa Rica. Octubre."
+       "detail": "Pintura al óleo. Centro Costarricense de la Ciencia y la Cultura, sede del Museo de los Niños, Costa Rica. Octubre.",
+       "kind": "individual"
       },
       {
        "year": "1996",
@@ -49,21 +53,22 @@
       {
        "year": "1998",
        "title": "Veladuras",
-       "detail": "Invitado por el maestro Arvid Röström a su exposición."
-      },
-      {
-       "year": "2000",
-       "title": "La tierra como elemento."
+       "detail": "Invitado por el maestro Arvid Röström a su exposición.",
+       "tier": "mención"
       },
       {
        "year": "2000",
        "title": "Detrás de la Ventana",
-       "detail": "Exposición individual de pintura al óleo e inauguración de su estudio como espacio alternativo: Taller del Artista. 7 de marzo."
+       "detail": "La tierra como elemento. Pintura al óleo e inauguración de su estudio como espacio alternativo: Taller del Artista. 7 de marzo.",
+       "tier": "hito",
+       "kind": "individual"
       },
       {
        "year": "2000",
        "title": "Zoo-Lógico abierto",
-       "detail": "Exposición colectiva. Taller del Artista. 18 de marzo."
+       "detail": "Taller del Artista. 18 de marzo.",
+       "tier": "mención",
+       "kind": "colectiva"
       },
       {
        "year": "2001",
@@ -73,221 +78,260 @@
       {
        "year": "2001",
        "title": "Milano Si Accende",
-       "detail": "Exposición colectiva. Barrio Amón. 16 de junio."
+       "detail": "Barrio Amón. 16 de junio.",
+       "tier": "mención",
+       "kind": "colectiva"
       },
       {
        "year": "2001",
        "title": "Azul",
-       "detail": "Exposición colectiva. Vestíbulo del Auditorio del Edificio de Ciencias Médicas, Universidad Latina de Costa Rica. 11 al 24 de julio."
+       "detail": "Vestíbulo del Auditorio del Edificio de Ciencias Médicas, Universidad Latina de Costa Rica. 11 al 24 de julio.",
+       "tier": "mención",
+       "kind": "colectiva"
       },
       {
        "year": "2001",
        "title": "¿Con qué objeto?",
-       "detail": "Exposición colectiva. Esquina noreste del edificio Ricardo Saprissa, Universidad de Costa Rica. 11 de agosto al 10 de septiembre."
+       "detail": "Esquina noreste del edificio Ricardo Saprissa, Universidad de Costa Rica. 11 de agosto al 10 de septiembre.",
+       "tier": "mención",
+       "kind": "colectiva"
       },
       {
        "year": "2001",
        "title": "Extremos",
-       "detail": "Primera exposición individual de arte con motivo de la inauguración del casino del Hotel Barceló Playa Tambor. Agosto y septiembre."
+       "detail": "Primera exposición individual de arte con motivo de la inauguración del casino del Hotel Barceló Playa Tambor. Agosto y septiembre.",
+       "kind": "individual"
       },
       {
        "year": "2001",
        "title": "Octubre 3",
-       "detail": "Exposición colectiva en el Taller del Artista. 3 de octubre."
-      },
-      {
-       "year": "2001",
-       "title": "El fuego como elemento."
+       "detail": "Taller del Artista. 3 de octubre.",
+       "tier": "mención",
+       "kind": "colectiva"
       },
       {
        "year": "2001",
        "title": "Plegaria",
-       "detail": "Exposición individual de acrílicos, videoinstalación y performance. Galería Nacional / Museo de los Niños, Costa Rica. 2 de noviembre."
+       "detail": "El fuego como elemento. Acrílicos, videoinstalación y performance. Galería Nacional / Museo de los Niños, Costa Rica. 2 de noviembre.",
+       "kind": "individual"
       },
       {
        "year": "2002",
        "title": "Expo de Abril",
-       "detail": "Exposición individual de resinas e instalaciones. VIII Festival Internacional de las Artes, San José, Costa Rica. Abril."
+       "detail": "Resinas e instalaciones. VIII Festival Internacional de las Artes, San José, Costa Rica. Abril.",
+       "kind": "individual"
       },
       {
        "year": "2002",
-       "title": "Detrás de la Ventana Centro Cultural e Histórico José Figueres Ferrer, San Ramón de Alajuela, Costa Rica. Junio. Selección de obras de la colección presentada con motivo del V Aniversario de la institución."
+       "title": "Detrás de la Ventana",
+       "detail": "Selección de obras de la colección, presentada con motivo del V Aniversario de la institución. Centro Cultural e Histórico José Figueres Ferrer, San Ramón de Alajuela, Costa Rica. Junio."
       },
       {
        "year": "2002",
        "title": "Harmony",
-       "detail": "Exposición individual de resinas y acrílicos. Café Loft, Barrio Amón, Costa Rica. Julio."
+       "detail": "Resinas y acrílicos. Café Loft, Barrio Amón, Costa Rica. Julio.",
+       "kind": "individual"
       },
       {
        "year": "2002",
        "title": "Arte por los niños",
-       "detail": "Subasta y exposición de la Fundación Paniamor en el Museo de Arte Costarricense, y exposición colectiva en el Museo del Diseño – Euromobilia, Pavas, San José. Doce artistas invitados, a beneficio de la niñez costarricense en condiciones de vulnerabilidad. Calendario de arte 2003 de la Fundación Paniamor. Participó con «Plegaria de las aves» (2001). Noviembre."
-      },
-      {
-       "year": "2003",
-       "title": "El aire como elemento Estandartes alegóricos de la Carta de la Tierra.",
-       "detail": "Obra vinculada al movimiento mundial pro cultura tibetana."
-      },
-      {
-       "year": "2003",
-       "title": "Primera exposición itinerante para parques y plazas de Costa Rica: nueve banderas de seis metros de longitud instaladas sobre estructuras metálicas de nueve metros, presentadas en Parque México, Plaza Roosevelt y Parque de la Paz."
+       "detail": "Subasta y exposición de la Fundación Paniamor en el Museo de Arte Costarricense, y exposición colectiva en el Museo del Diseño – Euromobilia, Pavas, San José. Doce artistas invitados, a beneficio de la niñez costarricense en condiciones de vulnerabilidad. Calendario de arte 2003 de la Fundación Paniamor. Participó con «Plegaria de las aves» (2001). Noviembre.",
+       "kind": "colectiva"
       },
       {
        "year": "2003",
        "title": "Prayer Flags",
-       "detail": "Exposición individual e instalación presentada por la Galería Nacional. Marzo."
+       "detail": "El aire como elemento: estandartes alegóricos de la Carta de la Tierra, obra vinculada al movimiento mundial pro cultura tibetana. Exposición e instalación presentada por la Galería Nacional. Primera exposición itinerante para parques y plazas de Costa Rica: nueve banderas de seis metros de longitud, instaladas sobre estructuras metálicas de nueve metros, en Parque México, Plaza Roosevelt y Parque de la Paz. Marzo.",
+       "tier": "hito",
+       "kind": "individual"
       },
       {
        "year": "2003",
        "title": "Transmutación – Ambiance",
-       "detail": "Exposición individual: intervención del espacio e instalación. Taller del Artista, en la inauguración del Café Arte Costa Rica. Octubre."
-      },
-      {
-       "year": "2004",
-       "title": "Globalización consistió en una instalación de cinco banderas, una en representación de cada continente."
+       "detail": "Intervención del espacio e instalación. Taller del Artista, en la inauguración del Café Arte Costa Rica. Octubre.",
+       "kind": "individual"
       },
       {
        "year": "2004",
        "title": "Instalaciones Varias – Estreno de Globalización",
-       "detail": "Exposición individual en el XXVI Simposio Mundial de Ecologistas / Sea Turtle Symposium XXIV. Febrero."
+       "detail": "XXVI Simposio Mundial de Ecologistas / Sea Turtle Symposium XXIV. «Globalización» es una instalación de cinco banderas, una en representación de cada continente. Febrero.",
+       "kind": "individual"
       },
       {
        "year": "2004",
-       "title": "COSTA RIC'ART",
-       "detail": "Exposición colectiva. Besançon, Francia. Julio."
+       "title": "Costa Ric'Art",
+       "detail": "Besançon, Francia. Julio.",
+       "kind": "colectiva",
+       "country": "Francia"
       },
       {
        "year": "2004",
-       "title": "ARTESSS COSTA RIC'ART",
-       "detail": "Exposición colectiva. París, Francia. Agosto."
+       "title": "Artesss Costa Ric'Art",
+       "detail": "París, Francia. Agosto.",
+       "kind": "colectiva",
+       "country": "Francia"
       },
       {
        "year": "2004",
-       "title": "Festival Fusión Artes Visuales 2004 Casa de los Tres Mundos, Granada, Nicaragua. 17 de noviembre–17 de diciembre."
+       "title": "Festival Fusión Artes Visuales 2004",
+       "detail": "Casa de los Tres Mundos, Granada, Nicaragua. 17 de noviembre–17 de diciembre.",
+       "country": "Nicaragua"
       },
       {
        "year": "2005",
-       "title": "IDENTIDAD",
-       "detail": "Exposición individual de pintura e instalación. Taller del Artista, Costa Rica. Septiembre. Celebración de 18 años de carrera artística."
+       "title": "Identidad",
+       "detail": "Pintura e instalación. Celebración de 18 años de carrera artística. Taller del Artista, Costa Rica. Septiembre.",
+       "tier": "hito",
+       "kind": "individual"
       },
       {
        "year": "2005",
        "title": "Después de 60 Lunas",
-       "detail": "Exposición colectiva. Galería San José, Okayama, Japón. Octubre."
+       "detail": "Galería San José, Okayama, Japón. Octubre.",
+       "kind": "colectiva",
+       "country": "Japón"
       },
       {
        "year": "2006",
        "title": "Banderas de Oración",
-       "detail": "Exposición individual. Boulevard de las Artes, X Festival Internacional de las Artes (FIA), San José, Costa Rica. Marzo."
+       "detail": "Boulevard de las Artes, X Festival Internacional de las Artes (FIA), San José, Costa Rica. Marzo.",
+       "kind": "individual"
       },
       {
        "year": "2006",
-       "title": "BITÁCORA",
-       "detail": "Exposición colectiva. Association Culturelle Rousselande, Les Rousses, Jura, Francia. Julio–agosto."
+       "title": "Bitácora",
+       "detail": "Association Culturelle Rousselande, Les Rousses, Jura, Francia. Julio–agosto.",
+       "kind": "colectiva",
+       "country": "Francia"
       },
       {
        "year": "2006",
        "title": "Proyecto Aquarius: Sinfonía de los Mil",
-       "detail": "Madonna de los blancos cuerpos (1998) proyectada durante la Sinfonía n.º 8 de Mahler, dirigida por Isaac Karabtchevsky. Playa de Copacabana, Río de Janeiro, Brasil. 26 de agosto."
+       "detail": "Madonna de los blancos cuerpos (1998) proyectada durante la Sinfonía n.º 8 de Mahler, dirigida por Isaac Karabtchevsky. Playa de Copacabana, Río de Janeiro, Brasil. 26 de agosto.",
+       "tier": "hito",
+       "country": "Brasil"
       },
       {
        "year": "2007",
        "title": "El agua como elemento",
-       "detail": "Exposición individual y cierre del proyecto de los Elementos. Taller del Artista, Costa Rica. Noviembre."
+       "detail": "Cierre del proyecto de los Elementos. Taller del Artista, Costa Rica. Noviembre.",
+       "kind": "individual"
       },
       {
        "year": "2008",
-       "title": "ALQUIMIA",
-       "detail": "Exposición individual. Galería Kandinsky, San Pedro, Costa Rica. Junio."
+       "title": "Alquimia",
+       "detail": "Galería Kandinsky, San Pedro, Costa Rica. Junio.",
+       "kind": "individual"
       },
       {
        "year": "2008",
        "title": "Camino de luz",
-       "detail": "Instalación en exposición colectiva. Alianza Francesa, Costa Rica. 2 de diciembre."
+       "detail": "Instalación. Alianza Francesa, Costa Rica. 2 de diciembre.",
+       "tier": "mención",
+       "kind": "colectiva"
       },
       {
        "year": "2009",
        "title": "El Beso – Es el tiempo del Abrazo",
-       "detail": "Exposición individual con artistas invitados. Taller del Artista, Tres Ríos, Costa Rica. Febrero."
-      },
-      {
-       "year": "2009",
-       "title": "Un llamado a la humanidad para preservar la vida del Lago Atitlán, Patrimonio Natural de Guatemala."
+       "detail": "Con artistas invitados. Taller del Artista, Tres Ríos, Costa Rica. Febrero.",
+       "kind": "individual"
       },
       {
        "year": "2009",
        "title": "La Cruz de San Pedro",
-       "detail": "Exposición individual e instalaciones. Universidad de San Carlos de Guatemala (USAC), Facultad de Arquitectura. Septiembre."
+       "detail": "Un llamado a la humanidad para preservar la vida del Lago Atitlán, Patrimonio Natural de Guatemala. Exposición e instalaciones. Universidad de San Carlos de Guatemala (USAC), Facultad de Arquitectura. Septiembre.",
+       "kind": "individual",
+       "country": "Guatemala"
       },
       {
        "year": "2009",
        "title": "Prayer Flags",
-       "detail": "Exposición colectiva. Escuela Central de Tres Ríos, Costa Rica. Septiembre."
+       "detail": "Escuela Central de Tres Ríos, Costa Rica. Septiembre.",
+       "tier": "mención",
+       "kind": "colectiva"
       },
       {
        "year": "2010",
        "title": "Banderas de Corpus Christi y PAZ con el Lago",
-       "detail": "Exposición individual realizada con motivo del X Aniversario de Taller del Artista. Costa Rica. Marzo."
+       "detail": "Con motivo del X Aniversario de Taller del Artista. Costa Rica. Marzo.",
+       "kind": "individual"
       },
       {
        "year": "2010",
-       "title": "Red Textil Internacional Museo Municipal de Cartago y Centro Cultural Costarricense Norteamericano. Costa Rica. Septiembre. Ganador del Primer Lugar Iberoamericano en Arte Textil."
+       "title": "Red Textil Internacional",
+       "detail": "Primer Lugar Iberoamericano en Arte Textil. Museo Municipal de Cartago y Centro Cultural Costarricense Norteamericano, Costa Rica. Septiembre.",
+       "tier": "hito"
       },
       {
        "year": "2010",
-       "title": "ZENTICA Salón del Cuño: convivio entre Japón y Costa Rica. MADC, Costa Rica. Septiembre."
+       "title": "Zentica",
+       "detail": "Salón del Cuño: convivio entre Japón y Costa Rica. MADC, Costa Rica. Septiembre."
       },
       {
        "year": "2011",
-       "title": "PLEGARIA por el planeta",
+       "title": "Plegaria por el planeta",
        "detail": "Instalación retrospectiva. Museo Municipal de Cartago, Costa Rica. Marzo–junio."
       },
       {
        "year": "2012",
-       "title": "EXVOTOS",
-       "detail": "Exposición. Taller del Artista, Tres Ríos, Costa Rica."
+       "title": "Exvotos",
+       "detail": "Taller del Artista, Tres Ríos, Costa Rica."
       },
       {
        "year": "2012",
        "title": "Banderas del Corpus Christi y la Cruz de San Pedro",
-       "detail": "Exposición. Terramall, Costa Rica. Abril."
+       "detail": "Terramall, Costa Rica. Abril.",
+       "tier": "mención"
       },
       {
        "year": "2013",
-       "title": "Abstracción Movimiento Internacionalista Galería Andrómeda Contemporáneo. Costa Rica."
+       "title": "Abstracción Movimiento Internacionalista",
+       "detail": "Galería Andrómeda Contemporáneo, Costa Rica.",
+       "tier": "mención"
       },
       {
        "year": "2014",
-       "title": "CUD – MILAGRO Galería Nacional de Costa Rica."
+       "title": "CUD – Milagro",
+       "detail": "Galería Nacional de Costa Rica."
       },
       {
        "year": "2014",
-       "title": "CUD – MILAGRO Museo Central de Arte Textil, Łódź, Polonia."
+       "title": "CUD – Milagro",
+       "detail": "Museo Central de Arte Textil, Łódź, Polonia.",
+       "country": "Polonia"
       },
       {
        "year": "2015",
        "title": "Trienal de Riga",
-       "detail": "Participación en la Trienal Internacional de Arte Textil. Museo Nacional de Arte Textil, Riga, Letonia. Abril–junio."
+       "detail": "Trienal Internacional de Arte Textil. Museo Nacional de Arte Textil, Riga, Letonia. Abril–junio.",
+       "tier": "hito",
+       "country": "Letonia"
       },
       {
        "year": "2015",
        "title": "Sincretismo Religioso: un camino para la Paz",
-       "detail": "Exposición individual. Museo Central de Arte Textil, Łódź, Polonia. Abril–junio."
+       "detail": "Museo Central de Arte Textil, Łódź, Polonia. Abril–junio.",
+       "tier": "hito",
+       "kind": "individual",
+       "country": "Polonia"
       },
       {
        "year": "2015",
-       "title": "Plegarias – REVELACIONES",
-       "detail": "Exposición individual. Galería Klaus Steinmetz Contemporary, Escazú, Costa Rica. Julio."
+       "title": "Plegarias – Revelaciones",
+       "detail": "Galería Klaus Steinmetz Contemporary, Escazú, Costa Rica. Julio.",
+       "kind": "individual"
       },
       {
        "year": "2016",
-       "title": "Canto a la Libertad Teatro Nacional de Costa Rica. Mayo de 2016.",
-       "detail": "Participación por invitación de la Orquesta Sinfónica Nacional para el IV Concierto de Temporada."
+       "title": "Canto a la Libertad",
+       "detail": "Por invitación de la Orquesta Sinfónica Nacional, para el IV Concierto de Temporada. Teatro Nacional de Costa Rica. Mayo.",
+       "tier": "hito"
       },
       {
        "year": "2017",
        "title": "La Cofradía",
-       "detail": "Exposición individual e inauguración de Sexto Sol como anfiteatro."
+       "detail": "Inauguración de Sexto Sol como anfiteatro.",
+       "kind": "individual"
       },
       {
        "year": "2019",
@@ -297,32 +341,42 @@
       {
        "year": "2020",
        "title": "El Paraíso a la Vuelta de la Esquina",
-       "detail": "Trienal Internacional de Gráfica de Polonia de Unamos Culturas. Galería Bałucka, Polonia."
+       "detail": "Trienal Internacional de Gráfica de Polonia de Unamos Culturas. Galería Bałucka, Polonia.",
+       "country": "Polonia"
       },
       {
        "year": "2020",
        "title": "Mascarillas Solidarias",
-       "detail": "Exposición colectiva. Museo Municipal de Cartago. Costa Rica."
+       "detail": "Museo Municipal de Cartago, Costa Rica.",
+       "tier": "mención",
+       "kind": "colectiva"
       },
       {
        "year": "2021",
        "title": "Colores y texturas del Bicentenario",
-       "detail": "Exposición colectiva itinerante. Galería Talentum. Costa Rica."
+       "detail": "Exposición itinerante. Galería Talentum, Costa Rica.",
+       "tier": "mención",
+       "kind": "colectiva"
       },
       {
        "year": "2022",
        "title": "Sincretismos en la pintura de Costa Rica",
-       "detail": "Exposición colectiva. Museo de Arte Costarricense / Galería ECA, Escuela Casa del Artista. Costa Rica."
+       "detail": "Museo de Arte Costarricense / Galería ECA, Escuela Casa del Artista. Costa Rica.",
+       "tier": "hito",
+       "kind": "colectiva"
       },
       {
        "year": "2022",
        "title": "El agua es Oro",
-       "detail": "Exposición individual y reinauguración oficial de la Galería del Taller del Artista. Costa Rica."
+       "detail": "Reinauguración oficial de la Galería del Taller del Artista. Costa Rica.",
+       "kind": "individual"
       },
       {
        "year": "2026",
        "title": "One Sky Flags. Freedom Lifts Her Winning Banner High",
-       "detail": "Proyecto de arte en el espacio público de la artista Yvonne Lee Schultz, con aportes de casi 90 países; Cali Rivera participa por Costa Rica. Casco antiguo de Berna, Suiza. Del 1 al 22 de setiembre."
+       "detail": "Proyecto de arte en el espacio público de la artista Yvonne Lee Schultz, con aportes de casi 90 países; Cali Rivera participa por Costa Rica. Casco antiguo de Berna, Suiza. Del 1 al 22 de setiembre.",
+       "tier": "hito",
+       "country": "Suiza"
       },
       {
        "year": "2026",
@@ -332,7 +386,8 @@
       {
        "year": "2026",
        "title": "La No Bienal 2026",
-       "detail": "«Luto» (2018), escogida por el jurado. Casa Gaspar, sede principal. A partir del 16 de diciembre."
+       "detail": "«Luto» (2018), escogida por el jurado. Casa Gaspar, sede principal. A partir del 16 de diciembre.",
+       "tier": "hito"
       }
      ]
     }

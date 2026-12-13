@@ -1,0 +1,42 @@
+@use "../../styles/tokens" as *;
+
+.timeline { display: grid; }
+.item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.2rem;
+  padding-block: var(--space-xs);
+  // a donde se llega desde el estante de años: que el encabezado no lo tape
+  scroll-margin-top: calc(var(--header-h) + var(--space-s));
+  @include above($bp-m) { grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-l); }
+}
+.first { border-top: 1px solid var(--c-linea); padding-top: var(--space-m); margin-top: var(--space-xs); }
+.year {
+  @include display(56, 820);
+  font-size: var(--step-3);
+  line-height: 1;
+  color: var(--c-accent);
+}
+.repeat { @include visually-hidden-text; @include below($bp-m) { display: none; } }
+.body { display: grid; gap: 0.2rem; min-width: 0; }
+.meta { @include label; color: var(--c-muted); }
+.title { font-size: var(--step-1); line-height: 1.25; font-weight: 500; }
+.detail { color: var(--c-muted); max-width: var(--measure); }
+
+// Un hito: el título en letra de título y un hilo dorado que lo cose al margen.
+.item[data-tier="hito"] {
+  padding-block: var(--space-m);
+  .body { gap: var(--space-2xs); padding-left: var(--space-m); border-left: 2px solid var(--c-accent); }
+  .meta { color: var(--c-accent); }
+  .title { @include display(64, 800); font-size: var(--step-3); line-height: 1; font-weight: 800; }
+  .detail { color: var(--c-fg); }
+}
+// Una mención: nombre y dato en un mismo renglón, de corrido.
+.item[data-tier="mencion"] {
+  padding-block: 0.3rem;
+  &.first { padding-top: var(--space-m); }
+  .body { display: block; }
+  .title, .detail { display: inline; font-size: var(--step-0); line-height: 1.45; }
+  .meta { margin-left: 0.6em; }
+  .detail::before { content: " — "; }
+}

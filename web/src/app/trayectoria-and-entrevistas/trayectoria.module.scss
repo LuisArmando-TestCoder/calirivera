@@ -12,6 +12,25 @@
   @include motion { animation: grow 1.4s var(--ease-out) 300ms both; transform-origin: left; } }
 @keyframes grow { from { transform: scaleX(0); } }
 
+// Las cifras: salen de la lista de exposiciones. El número grande, y debajo qué cuenta.
+.figures {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m) var(--space-l);
+  margin: var(--space-l) 0 0; padding-top: var(--space-m); border-top: 1px solid var(--c-linea);
+  @include above($bp-m) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.figure {
+  // el número arriba y su rótulo debajo (en el código va primero el rótulo, que es el término); todos los números a la misma altura
+  display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-2xs);
+  dt { @include label; color: var(--c-muted); }
+  dd { margin: 0; @include display(60, 820); font-size: var(--step-4); line-height: 0.9; color: var(--c-fg); }
+}
+
+// El estante de años: los mismos libros de la biblioteca de catálogos, más bajos y más finos para que entren
+// todos; el grosor de cada uno dice cuántas exposiciones tuvo ese año.
+.years { padding-bottom: var(--space-xl); }
+.case { --case-h: clamp(15rem, 38svh, 22rem); --book-w: clamp(2rem, 3.2vw, 3rem); padding-top: var(--space-xl); }
+.legend { @include wrap; @include label; color: var(--c-muted); margin-top: var(--space-s); }
+
 .grid {
   @include wrap;
   display: grid; gap: var(--space-2xl);

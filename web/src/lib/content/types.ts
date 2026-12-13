@@ -79,10 +79,20 @@ export interface LinkItem {
   kind?: "pdf" | "doc" | "external" | "internal" | "whatsapp" | "map";
 }
 
+/**
+ * Un renglón de la trayectoria. El título es solo el nombre; el lugar y la fecha van en `detail`.
+ * Los tres últimos campos se escriben a mano en el editor, así que se leen con tolerancia (lib/trayectoria/timeline).
+ */
 export interface TimelineItem {
   year: string;
   title: string;
   detail?: string;
+  /** Cuánto pesa: «hito» se muestra grande, «mención» en un renglón; vacío, normal. */
+  tier?: string;
+  /** «individual» o «colectiva», si es una exposición. */
+  kind?: string;
+  /** El país, solo si fue fuera de Costa Rica. */
+  country?: string;
 }
 
 /** Layout presets the procedural engine (branch 5) can pick from. */

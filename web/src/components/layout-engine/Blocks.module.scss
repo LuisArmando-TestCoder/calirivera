@@ -100,26 +100,6 @@ div:has(> .p) + div:has(> .p) { margin-top: 0.35em; }
 
 .audio { margin: 0; display: grid; gap: var(--space-2xs); audio { width: 100%; } }
 
-.timeline { display: grid; }
-.tlItem {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.2rem;
-  padding-block: var(--space-xs);
-  @include above($bp-m) { grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-l); }
-}
-.tlFirst { border-top: 1px solid var(--c-linea); padding-top: var(--space-m); margin-top: var(--space-xs); }
-.tlYearLabel {
-  @include display(56, 820);
-  font-size: var(--step-3);
-  line-height: 1;
-  color: var(--c-accent);
-}
-.tlRepeat { @include visually-hidden-text; @include below($bp-m) { display: none; } }
-.tlBody { display: grid; gap: 0.2rem; min-width: 0; }
-.tlTitle { font-size: var(--step-1); line-height: 1.25; font-weight: 500; }
-.tlDetail { color: var(--c-muted); max-width: var(--measure); }
-
 // Carta (menú): nombre a la izquierda, precio a la derecha, una línea fina entre los dos; debajo, la descripción.
 .menu { display: grid; gap: var(--space-m); }
 .menuList { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-m); }

@@ -49,7 +49,7 @@ describe("reglas de CSS", () => {
 
   it("los títulos no se abrevian: ni puntos suspensivos ni tope de renglones en la letra de título", () => {
     // el lomo de un libro es la única excepción: mide lo que mide, y su alto ya se ajusta al título (heightFor)
-    const ALLOWED = ["app/catalogos-and-proyectos/catalogos.module.scss"];
+    const ALLOWED = ["components/books/books.module.scss"];
     const bad = scssFiles(SRC).flatMap((file) =>
       blocks(readFileSync(file, "utf8"))
         .filter(({ decls }) => /@include display\b/.test(decls) && /text-overflow:\s*ellipsis|line-clamp:/.test(decls))
@@ -99,7 +99,7 @@ describe("reglas de CSS", () => {
   });
 
   it("el libro que vuelve al estante sigue por delante de los vecinos hasta que entró (z-index baja con demora)", () => {
-    const css = readFileSync(path.join(SRC, "app/catalogos-and-proyectos/catalogos.module.scss"), "utf8");
+    const css = readFileSync(path.join(SRC, "components/books/books.module.scss"), "utf8");
     const start = css.indexOf("\n.spine {");
     const spine = css.slice(start, css.indexOf("\n}\n", start));
     expect(spine).toMatch(/transition: z-index \d+ms steps\(2, jump-start\)/);
@@ -107,7 +107,7 @@ describe("reglas de CSS", () => {
   });
 
   it("el lomo es recto mientras se ven la tapa y el canto: se endereza de inmediato y recupera la curva recién al guardarse", () => {
-    const css = readFileSync(path.join(SRC, "app/catalogos-and-proyectos/catalogos.module.scss"), "utf8");
+    const css = readFileSync(path.join(SRC, "components/books/books.module.scss"), "utf8");
     // la tapa, el canto y la curva del lomo esperan lo mismo
     expect(css.match(/transition: visibility 0s \$shelved;/g)).toHaveLength(2);
     expect(css).toMatch(/border-radius 160ms var\(--ease-out\) \$shelved;/);
@@ -115,7 +115,7 @@ describe("reglas de CSS", () => {
   });
 
   it("en el estante nada se pinta después del libro (un ::after de .spine queda encima y lo cruza como una raya)", () => {
-    const css = readFileSync(path.join(SRC, "app/catalogos-and-proyectos/catalogos.module.scss"), "utf8");
+    const css = readFileSync(path.join(SRC, "components/books/books.module.scss"), "utf8");
     const start = css.indexOf("\n.spine {");
     const spine = css.slice(start, css.indexOf("\n}\n", start));
     expect(start).toBeGreaterThan(-1);

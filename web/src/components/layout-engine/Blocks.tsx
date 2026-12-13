@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { EditableHidden, EditableList, EditableText } from "@/components/cms/editable";
 import { ArtImage } from "@/components/media/ArtImage";
-import type { AnyBlock as Block, ImageAsset, LinkItem, MenuItem, TimelineItem } from "@/lib/content/types";
+import type { AnyBlock as Block, ImageAsset, LinkItem, MenuItem } from "@/lib/content/types";
+import { Timeline } from "./Timeline";
 import { LiteVideo } from "./LiteVideo";
 import s from "./Blocks.module.scss";
 
@@ -141,26 +142,5 @@ export function Menu({ items, note, path }: { items: MenuItem[]; note?: string; 
       </ul>
       {note && <EditableText path={`${path}.note`} value={note} as="p" multiline className={s.menuNote} />}
     </div>
-  );
-}
-
-export function Timeline({ items, path }: { items: TimelineItem[]; path: string }) {
-  // Cada obra/exposición es un hijo directo de la lista (contrato CMS); el año se muestra
-  // solo en la primera entrada de cada año.
-  return (
-    <EditableList path={`${path}.items`} itemType="timeline" className={s.timeline}>
-      {items.map((it, i) => {
-        const first = i === 0 || items[i - 1].year !== it.year;
-        return (
-          <div key={i} className={`${s.tlItem} ${first ? s.tlFirst : ""}`}>
-            <EditableText path={`${path}.items.${i}.year`} value={it.year} as="p" className={`${s.tlYearLabel} ${first ? "" : s.tlRepeat}`} />
-            <div className={s.tlBody}>
-              <EditableText path={`${path}.items.${i}.title`} value={it.title} as="p" className={s.tlTitle} />
-              {it.detail && <EditableText path={`${path}.items.${i}.detail`} value={it.detail} as="p" className={s.tlDetail} />}
-            </div>
-          </div>
-        );
-      })}
-    </EditableList>
   );
 }

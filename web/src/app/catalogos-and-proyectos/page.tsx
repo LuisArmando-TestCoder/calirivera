@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EditableHidden, EditableList, EditableText } from "@/components/cms/editable";
+import { Book, Shelf } from "@/components/books/Book";
+import { EditableText } from "@/components/cms/editable";
 import { SectionRenderer } from "@/components/layout-engine/SectionRenderer";
 import { NarrationSlot } from "@/components/narration/NarrationSlot";
-import { spineOf, WOOD_GRAIN } from "@/lib/books/spine";
+import { spineOf } from "@/lib/books/spine";
 import { getPage, getSettings, listCatalogs } from "@/lib/content/repo";
 import s from "./catalogos.module.scss";
 
@@ -26,55 +27,29 @@ export default async function Catalogos() {
       </header>
 
       {/* Biblioteca: cada catálogo es un lomo; al tocarlo se abre el PDF */}
-      <section className={s.shelfSection} aria-labelledby="cat-biblioteca">
+      <section aria-labelledby="cat-biblioteca">
         <h2 id="cat-biblioteca" className="visually-hidden">Catálogos digitales</h2>
-        <EditableList path="catalogs" itemType="catalog" className={s.shelf}>
+        <Shelf list={{ path: "catalogs", itemType: "catalog" }}>
           {catalogs.map((c, i) => {
-            const spine = spineOf(c.id, i, c.title);
             const author = c.author || site.siteName;
+            const field = (name: string) => `catalogs/${c.id}#${name}`;
             return (
-              <a
+              <Book
                 key={c.id}
                 href={c.fileUrl}
-                data-pdf-title={c.title}
-                className={s.spine}
-                data-cover={spine.cover}
-                data-sfx-over="pull"
-                data-sfx-out="shelve"
-                data-sfx-rate={spine.pitch}
-                style={{ "--h": spine.height, "--thick": spine.thickness, "--texture": spine.texture } as React.CSSProperties}
-              >
-                {/* el libro entero: el lomo (lo único que se ve en el estante), la tapa y el canto de las hojas */}
-                <span className={s.volume}>
-                  <span className={s.book}>
-                    <span className={s.fillet} aria-hidden />
-                    <EditableText path={`catalogs/${c.id}#title`} value={c.title} className={s.spineTitle} />
-                    <span className={s.fillet} aria-hidden />
-                    {c.year && <EditableText path={`catalogs/${c.id}#year`} value={String(c.year)} className={s.spineYear} />}
-                  </span>
-                  {/* La tapa: lo que se ve al sacar el libro. El título y el año se editan en el lomo; acá, el autor y la editorial. */}
-                  <span className={s.cover} data-layout={spine.layout} aria-hidden>
-                    <span className={s.coverHead}>
-                      <EditableText path={`catalogs/${c.id}#author`} value={author} className={s.coverAuthor} />
-                      <span className={s.coverTitle}>{c.title}</span>
-                    </span>
-                    <span className={s.coverFoot}>
-                      {c.publisher ? (
-                        <EditableText path={`catalogs/${c.id}#publisher`} value={c.publisher} className={s.coverImprint} />
-                      ) : (
-                        <EditableHidden path={`catalogs/${c.id}#publisher`} value="" label="Editorial" />
-                      )}
-                      {c.year && <span className={s.coverYear}>{String(c.year)}</span>}
-                    </span>
-                  </span>
-                  <span className={s.pages} aria-hidden />
-                </span>
-                <span className="visually-hidden">, de {author}{c.publisher ? `, ${c.publisher}` : ""}: leer el catálogo{c.summary ? ` (${c.summary})` : ""}</span>
-              </a>
+                pdfTitle={c.title}
+                spine={spineOf(c.id, i, c.title)}
+                title={c.title}
+                year={c.year ? String(c.year) : undefined}
+                author={author}
+                imprint={c.publisher}
+                note={c.year ? String(c.year) : undefined}
+                label={`, de ${author}${c.publisher ? `, ${c.publisher}` : ""}: leer el catálogo${c.summary ? ` (${c.summary})` : ""}`}
+                edit={{ title: field("title"), year: field("year"), author: field("author"), imprint: field("publisher") }}
+              />
             );
           })}
-        </EditableList>
-        <div className={s.board} style={{ "--grain": WOOD_GRAIN } as React.CSSProperties} aria-hidden />
+        </Shelf>
       </section>
 
       {projects.length > 0 && (
