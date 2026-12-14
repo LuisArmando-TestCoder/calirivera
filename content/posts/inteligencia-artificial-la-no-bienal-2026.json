@@ -3,57 +3,124 @@
  "slug": "inteligencia-artificial-la-no-bienal-2026",
  "status": "published",
  "createdAt": "2026-12-02T21:00:00Z",
- "updatedAt": "2026-12-06T16:10:00Z",
+ "updatedAt": "2026-12-14T17:20:00Z",
  "title": "Inteligencia artificial",
- "excerpt": "Una instalación de Cali Rivera con obras de 2017 a 2026, exposición satélite de La No Bienal. Inauguración: martes 15 de diciembre de 2026, 7:00 p. m., en el Taller del Artista.",
+ "excerpt": "La paradoja de lo profundamente humano: pinturas, textiles y arte objetos de Cali Rivera, hechos íntegramente a mano entre 2000 y 2026. Exposición satélite de La No Bienal. Inauguración: martes 15 de diciembre de 2026, 7:00 p. m., en el Taller del Artista.",
  "body": [
   {
    "type": "paragraph",
    "id": "ia-1",
    "lead": true,
-   "text": "Cuando la independencia cultural se convierte en una forma de resistencia."
+   "text": "En un mundo tan artificial, lo artesanal será un lujo."
   },
   {
    "type": "image",
    "id": "ia-afiche",
    "image": {
-    "src": "/media/taller-del-artista/inteligencia-artificial-afiche-1122.jpg",
-    "alt": "Afiche de «Inteligencia artificial», instalación de Cali Rivera y exposición satélite de La No Bienal: sobre una mesa, un disco pintado con un péndulo dentro de un marco circular de madera y una esfera verde cubierta de rosas rojas, entre estandartes textiles. Inauguración: martes 15 de diciembre de 2026, 7:00 p. m., Taller del Artista.",
+    "src": "/media/taller-del-artista/inteligencia-artificial-afiche-planeta-1122.jpg",
+    "alt": "Afiche de «Inteligencia artificial», de Cali Rivera, exposición satélite de La No Bienal 2026: exposición de pinturas, textiles y arte objetos, con obras del 2000 al 2026. A la derecha, la obra «El planeta que respira»: una esfera azul nacarada, cubierta casi por completo de rosas rojas, sobre una base redonda de madera. Inauguración: martes 15 de diciembre, 7:00 p. m., Taller del Artista, Tres Ríos, 350 m este del Saint Gregory School, calle vieja a Tres Ríos. En el marco de Palabra Abierta y La Incubadora.",
     "width": 1122,
     "height": 1402,
     "widths": [
      640,
      1122
     ],
-    "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoR3ACIVZVOW+TShWsAA/u8Ul/AjEMoJfY5kpfzlRo0ocl+R63qPevhzkqhk/iepybM9J0dAp1DHJaj6u6YZ1V+OtKJxP5sjeZlQZ6ROZTFPFfUMIaZRYAAA",
-    "color": "rgb(79 45 34)"
+    "placeholder": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JZACdMoAluBWtjgeBog8CHr/3gAD+wZ1o231cpt1nxylacGUJqdSomX7qA5YocePTtbYd4jMVIaY9RR6JR4STE1gs321Dz18UB4lMeyf2XbIHLbUfjcm/vOCQQwybn/AmHpbB64QqdcMTRILg5SEPGfT/7V1q3Nvs7NXzZOmI5u2xSQezXx2PoWSwtLy8BzalFgIAkAA=",
+    "color": "rgb(40 8 8)"
    },
-   "caption": "Inauguración: martes 15 de diciembre de 2026, 7:00 p. m., en el Taller del Artista."
+   "caption": "Inauguración: martes 15 de diciembre de 2026, 7:00 p. m., en el Taller del Artista. En el afiche, «El planeta que respira»: arte objeto, técnica mixta, 36 × 36 × 33 cm."
+  },
+  {
+   "type": "heading",
+   "id": "ia-paradoja",
+   "level": 2,
+   "text": "La paradoja de lo profundamente humano"
   },
   {
    "type": "paragraph",
-   "id": "ia-2",
-   "text": "El Taller del Artista ∞ y La No Bienal presentan «Inteligencia artificial», una instalación del artista costarricense Cali Rivera que reúne obras correspondientes a distintos períodos de su producción artística, desde el año 2017, pasando por los años 2023, 2024 y 2025, hasta llegar a su más reciente creación de 2026, «El rezo por Palestina»."
+   "id": "ia-sala-1",
+   "text": "Esta exposición nace de una paradoja deliberada, de una provocación y, por qué no, de una sutil sátira de nuestro tiempo: llamar «Inteligencia artificial» a una exposición cuyas obras han sido realizadas íntegramente a mano."
   },
   {
    "type": "paragraph",
-   "id": "ia-3",
-   "text": "El título de esta exposición plantea una provocación deliberada frente a uno de los grandes debates de nuestro tiempo: la relación entre la inteligencia artificial y la capacidad creadora del ser humano."
+   "id": "ia-sala-2",
+   "text": "Cada una de las piezas aquí reunidas es el resultado de un proceso profundamente humano. En ellas habitan el pensamiento, la intuición, la memoria, el ensayo, el error, la paciencia y esa relación íntima que se establece entre las manos del artista y la materia que transforma."
   },
   {
    "type": "paragraph",
-   "id": "ia-4",
-   "text": "Paradójicamente, las obras que conforman esta instalación han sido construidas desde la materialidad, el oficio, la sensibilidad y el trabajo manual. Textiles, objetos intervenidos, estandartes, péndulos, universos escultóricos y veinte pequeñas obras de formato uniforme conviven en un espacio donde la memoria, la espiritualidad, el dolor, el amor y la esperanza encuentran distintas formas de manifestarse."
+   "id": "ia-sala-3",
+   "text": "Lejos de asumir una posición antagónica frente a la inteligencia artificial, me reconozco como un defensor de sus posibilidades. La considero una de las herramientas más extraordinarias de nuestro tiempo, capaz de democratizar el acceso al conocimiento, ampliar nuestras capacidades y abrir horizontes insospechados para el desarrollo de la humanidad."
   },
   {
    "type": "paragraph",
-   "id": "ia-5",
-   "text": "Las veinte miniaturas, distribuidas en dos conjuntos de diez piezas, evocan estructuras modulares que podrían recordarnos los circuitos de una máquina. Sin embargo, cada una posee su propia identidad, su propio lenguaje y su propio universo."
+   "id": "ia-sala-4",
+   "text": "No temo a la evolución de nuestras herramientas. Temo, en cambio, que en medio de esa evolución olvidemos el valor de nuestras propias capacidades."
   },
   {
-   "type": "quote",
-   "id": "ia-cita",
-   "text": "La estructura puede ser uniforme. La imaginación, no."
+   "type": "paragraph",
+   "id": "ia-sala-5",
+   "text": "La inteligencia artificial puede generar imágenes, interpretar lenguajes, establecer relaciones y reproducir patrones de una complejidad extraordinaria. Sin embargo, no puede haber vivido nuestra infancia, heredado nuestros afectos, experimentado nuestras pérdidas ni recorrido los caminos que han determinado nuestra sensibilidad."
+  },
+  {
+   "type": "paragraph",
+   "id": "ia-sala-6",
+   "text": "Puede representar una cicatriz, pero no haberla sufrido."
+  },
+  {
+   "type": "paragraph",
+   "id": "ia-sala-7",
+   "text": "Puede reproducir una textura, pero no haber experimentado el placer de descubrirla bajo sus dedos."
+  },
+  {
+   "type": "paragraph",
+   "id": "ia-sala-8",
+   "text": "Puede interpretar la memoria, pero no haber vivido aquello que recordamos."
+  },
+  {
+   "type": "paragraph",
+   "id": "ia-sala-9",
+   "text": "Las pinturas, los textiles, los ensamblajes y los objetos que conforman esta exposición son testimonios materiales de más de un cuarto de siglo de exploración artística. Cada hilo, cada pincelada, cada fragmento de madera, cada superficie intervenida y cada imperfección contienen algo que ninguna tecnología puede reproducir en su verdadera dimensión: la experiencia humana de quien los creó."
+  },
+  {
+   "type": "paragraph",
+   "id": "ia-sala-10",
+   "text": "En lo artesanal existe una inteligencia ancestral, orgánica y sensible. Una inteligencia que precede a los algoritmos y que ha acompañado a la humanidad desde el instante en que nuestras manos comenzaron a transformar la materia en símbolos, relatos y expresiones de nuestra existencia."
+  },
+  {
+   "type": "paragraph",
+   "id": "ia-sala-11",
+   "text": "Defender esa inteligencia no significa negar el futuro. Significa llegar a él sin renunciar a nuestra humanidad."
+  },
+  {
+   "type": "paragraph",
+   "id": "ia-sala-12",
+   "text": "«Inteligencia artificial» no es, por tanto, una exposición sobre máquinas. Es una exposición sobre el ser humano en la era de las máquinas."
+  },
+  {
+   "type": "paragraph",
+   "id": "ia-sala-13",
+   "text": "Es una invitación a detenernos, observar y reconocer el tiempo depositado en cada objeto; a reivindicar el oficio, la singularidad, la imperfección y la belleza de aquello que no nació de una instrucción digital, sino del diálogo entre la mente, la sensibilidad, las manos y la materia."
+  },
+  {
+   "type": "paragraph",
+   "id": "ia-sala-14",
+   "text": "La tecnología puede ampliar los territorios de nuestra imaginación, pero jamás podrá sustituir la experiencia irrepetible de haber sido humanos."
+  },
+  {
+   "type": "paragraph",
+   "id": "ia-sala-15",
+   "text": "La inteligencia artificial puede transformar nuestras herramientas, pero no puede reescribir la historia de nuestras manos."
+  },
+  {
+   "type": "paragraph",
+   "id": "ia-firma",
+   "text": "Cali Rivera, artista visual costarricense. Diciembre, 2026."
+  },
+  {
+   "type": "heading",
+   "id": "ia-satelite",
+   "level": 2,
+   "text": "Exposición satélite de La No Bienal 2026"
   },
   {
    "type": "paragraph",
@@ -81,11 +148,6 @@
    "text": "Ambos proyectos son testimonio de que la cultura no necesariamente tiene que esperar a que las instituciones le abran las puertas. Los artistas también podemos construir nuestras propias puertas, nuestros propios escenarios y nuestros propios espacios de encuentro."
   },
   {
-   "type": "paragraph",
-   "id": "ia-11",
-   "text": "«Inteligencia artificial» es, en última instancia, una invitación a reflexionar sobre aquello que ninguna tecnología puede sustituir: la experiencia de haber vivido, la memoria de lo perdido, la necesidad de reconstruirse y la extraordinaria capacidad humana de transformar la existencia en arte."
-  },
-  {
    "type": "heading",
    "id": "ia-inauguracion",
    "level": 2,
@@ -103,13 +165,13 @@
   },
   {
    "type": "paragraph",
-   "id": "ia-14",
-   "text": "La exposición permanecerá abierta al público durante todo el período de La No Bienal y hasta febrero de 2027."
+   "id": "ia-marco",
+   "text": "En el marco de Palabra Abierta · La Incubadora. La No Bienal: Karina Milner, Albán Camacho y Ernesto Araya."
   },
   {
    "type": "paragraph",
-   "id": "ia-15",
-   "text": "La tecnología evoluciona. El arte interroga. La libertad de crear permanece."
+   "id": "ia-14",
+   "text": "La exposición permanecerá abierta al público durante todo el período de La No Bienal y hasta febrero de 2027."
   },
   {
    "type": "heading",
@@ -120,7 +182,7 @@
   {
    "type": "paragraph",
    "id": "ia-diptico",
-   "text": "Entre las obras de la instalación está «El santo de los imposibles» (2018), uno de los dos estandartes que nacieron después del incendio de 2017. Su pareja, «Luto», fue escogida por el jurado de La No Bienal y se expone a partir del 16 de diciembre en Casa Gaspar, sede principal. Ocho años después de su confección, las dos se muestran por primera vez."
+   "text": "Entre las obras de la exposición está «El santo de los imposibles» (2018), uno de los dos estandartes que nacieron después del incendio de 2017. Su pareja, «Luto», fue escogida por el jurado de La No Bienal y se expone a partir del 16 de diciembre en Casa Gaspar, sede principal. Ocho años después de su confección, las dos se muestran por primera vez."
   },
   {
    "type": "links",
@@ -157,15 +219,15 @@
   "exposición"
  ],
  "cover": {
-  "src": "/media/taller-del-artista/inteligencia-artificial-afiche-1122.jpg",
-  "alt": "Afiche de «Inteligencia artificial», instalación de Cali Rivera y exposición satélite de La No Bienal: sobre una mesa, un disco pintado con un péndulo dentro de un marco circular de madera y una esfera verde cubierta de rosas rojas, entre estandartes textiles. Inauguración: martes 15 de diciembre de 2026, 7:00 p. m., Taller del Artista.",
+  "src": "/media/taller-del-artista/inteligencia-artificial-afiche-planeta-1122.jpg",
+  "alt": "Afiche de «Inteligencia artificial», de Cali Rivera, exposición satélite de La No Bienal 2026: exposición de pinturas, textiles y arte objetos, con obras del 2000 al 2026. A la derecha, la obra «El planeta que respira»: una esfera azul nacarada, cubierta casi por completo de rosas rojas, sobre una base redonda de madera. Inauguración: martes 15 de diciembre, 7:00 p. m., Taller del Artista, Tres Ríos, 350 m este del Saint Gregory School, calle vieja a Tres Ríos. En el marco de Palabra Abierta y La Incubadora.",
   "width": 1122,
   "height": 1402,
   "widths": [
    640,
    1122
   ],
-  "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoR3ACIVZVOW+TShWsAA/u8Ul/AjEMoJfY5kpfzlRo0ocl+R63qPevhzkqhk/iepybM9J0dAp1DHJaj6u6YZ1V+OtKJxP5sjeZlQZ6ROZTFPFfUMIaZRYAAA",
-  "color": "rgb(79 45 34)"
+  "placeholder": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JZACdMoAluBWtjgeBog8CHr/3gAD+wZ1o231cpt1nxylacGUJqdSomX7qA5YocePTtbYd4jMVIaY9RR6JR4STE1gs321Dz18UB4lMeyf2XbIHLbUfjcm/vOCQQwybn/AmHpbB64QqdcMTRILg5SEPGfT/7V1q3Nvs7NXzZOmI5u2xSQezXx2PoWSwtLy8BzalFgIAkAA=",
+  "color": "rgb(40 8 8)"
  }
 }

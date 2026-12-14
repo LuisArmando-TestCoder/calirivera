@@ -6294,5 +6294,18 @@
   "color": "rgb(24 8 8)",
   "lowRes": true,
   "aiAltered": false
+ },
+ "legacy/assets/taller-del-artista/inteligencia-artificial-afiche-planeta.png": {
+  "src": "/media/taller-del-artista/inteligencia-artificial-afiche-planeta-1122.jpg",
+  "widths": [
+   640,
+   1122
+  ],
+  "width": 1122,
+  "height": 1402,
+  "placeholder": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JZACdMoAluBWtjgeBog8CHr/3gAD+wZ1o231cpt1nxylacGUJqdSomX7qA5YocePTtbYd4jMVIaY9RR6JR4STE1gs321Dz18UB4lMeyf2XbIHLbUfjcm/vOCQQwybn/AmHpbB64QqdcMTRILg5SEPGfT/7V1q3Nvs7NXzZOmI5u2xSQezXx2PoWSwtLy8BzalFgIAkAA=",
+  "color": "rgb(40 8 8)",
+  "lowRes": false,
+  "aiAltered": false
  }
 }
