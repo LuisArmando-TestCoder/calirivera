@@ -3,7 +3,7 @@
  "slug": "inteligencia-artificial-la-no-bienal-2026",
  "status": "published",
  "createdAt": "2026-12-02T21:00:00Z",
- "updatedAt": "2026-12-14T17:20:00Z",
+ "updatedAt": "2026-12-16T16:00:00Z",
  "title": "Inteligencia artificial",
  "excerpt": "La paradoja de lo profundamente humano: pinturas, textiles y arte objetos de Cali Rivera, hechos íntegramente a mano entre 2000 y 2026. Exposición satélite de La No Bienal. Inauguración: martes 15 de diciembre de 2026, 7:00 p. m., en el Taller del Artista.",
  "body": [
@@ -115,6 +115,27 @@
    "type": "paragraph",
    "id": "ia-firma",
    "text": "Cali Rivera, artista visual costarricense. Diciembre, 2026."
+  },
+  {
+   "type": "heading",
+   "id": "ia-miniaturas",
+   "level": 2,
+   "text": "Las veinte miniaturas"
+  },
+  {
+   "type": "paragraph",
+   "id": "ia-4",
+   "text": "Paradójicamente, las obras que conforman esta instalación han sido construidas desde la materialidad, el oficio, la sensibilidad y el trabajo manual. Textiles, objetos intervenidos, estandartes, péndulos, universos escultóricos y veinte pequeñas obras de formato uniforme conviven en un espacio donde la memoria, la espiritualidad, el dolor, el amor y la esperanza encuentran distintas formas de manifestarse."
+  },
+  {
+   "type": "paragraph",
+   "id": "ia-5",
+   "text": "Las veinte miniaturas, distribuidas en dos conjuntos de diez piezas, evocan estructuras modulares que podrían recordarnos los circuitos de una máquina. Sin embargo, cada una posee su propia identidad, su propio lenguaje y su propio universo."
+  },
+  {
+   "type": "quote",
+   "id": "ia-cita",
+   "text": "La estructura puede ser uniforme. La imaginación, no."
   },
   {
    "type": "heading",
