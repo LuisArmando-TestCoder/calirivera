@@ -3,7 +3,7 @@
  "slug": "inteligencia-artificial-la-no-bienal-2026",
  "status": "published",
  "createdAt": "2026-12-02T21:00:00Z",
- "updatedAt": "2026-12-16T16:00:00Z",
+ "updatedAt": "2026-12-18T19:00:00Z",
  "title": "Inteligencia artificial",
  "excerpt": "La paradoja de lo profundamente humano: pinturas, textiles y arte objetos de Cali Rivera, hechos íntegramente a mano entre 2000 y 2026. Exposición satélite de La No Bienal. Inauguración: martes 15 de diciembre de 2026, 7:00 p. m., en el Taller del Artista.",
  "body": [
@@ -29,6 +29,23 @@
     "color": "rgb(40 8 8)"
    },
    "caption": "Inauguración: martes 15 de diciembre de 2026, 7:00 p. m., en el Taller del Artista. En el afiche, «El planeta que respira»: arte objeto, técnica mixta, 36 × 36 × 33 cm."
+  },
+  {
+   "type": "image",
+   "id": "ia-afiche-geometria",
+   "image": {
+    "src": "/media/taller-del-artista/inteligencia-artificial-afiche-geometria-1086.jpg",
+    "alt": "Segundo afiche de «Inteligencia artificial», de Cali Rivera, exposición satélite de La No Bienal 2026. A la derecha, la obra «Geometría del Silencio VI»: un marco redondo de madera roja con una pintura de colores y un péndulo al centro, sobre una base de madera. Inauguración: martes 15 de diciembre, 7:00 p. m., Taller del Artista, Tres Ríos.",
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+     640,
+     1086
+    ],
+    "placeholder": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JZACdMoADg/WkcVbuEz+VHAD+wZuNnA7XKpkMbAV3hN9cdnro7OWt+h85MjyMbTRpUPN1Y52Wzq2afI5Ysj4C85PpmbBAWS16k8V9XyGg6elVdkcF8T/WyFFZUVgm+5g7jbEE5549Mzt6328xTSn/xb+JfoPnf6T4YMkIyixwdKLFEFmRXWbbRrg0rN+wablagAAA",
+    "color": "rgb(40 8 8)"
+   },
+   "caption": "El segundo afiche, con «Geometría del Silencio VI»: arte objeto, técnica mixta sobre madera, pintura sobre tela, lámina de oro, textil y péndulo, 33 × 26 × 9 cm."
   },
   {
    "type": "heading",
@@ -190,9 +207,128 @@
    "text": "En el marco de Palabra Abierta · La Incubadora. La No Bienal: Karina Milner, Albán Camacho y Ernesto Araya."
   },
   {
+   "type": "image",
+   "id": "ia-inauguracion-foto",
+   "image": {
+    "src": "/media/taller-del-artista/ia-inauguracion-grupo-1086.jpg",
+    "alt": "Cinco personas sonríen con copas de vino en la sala, delante de las pinturas y los estandartes de la exposición, la noche de la inauguración.",
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+     640,
+     1086
+    ],
+    "placeholder": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACw+iAGtbR/jL/6KQ0SUC2yJg0ZNAD+5k7T/xQ8ifRaSke8v33XaDdlf8mnitKsMs3IfJtyU6ZKkDSzTdy8qrdrOlns79Qt5HiLp7PNhp3Ya73pkXqiOZQ22SaH05TUlBM8rkVu71Txkzz7NJSxZZxqRrdPNm6iHAo1PLQYg7KAAAA=",
+    "color": "rgb(8 8 8)"
+   },
+   "caption": "La noche de la inauguración, el martes 15 de diciembre."
+  },
+  {
    "type": "paragraph",
    "id": "ia-14",
    "text": "La exposición permanecerá abierta al público durante todo el período de La No Bienal y hasta febrero de 2027."
+  },
+  {
+   "type": "heading",
+   "id": "ia-sala-fotos",
+   "level": 2,
+   "text": "En la sala"
+  },
+  {
+   "type": "paragraph",
+   "id": "ia-sala-intro",
+   "text": "Así quedó montada la exposición en el Taller del Artista."
+  },
+  {
+   "type": "gallery",
+   "id": "ia-sala-galeria",
+   "images": [
+    {
+     "src": "/media/taller-del-artista/ia-sala-estandartes-1086.jpg",
+     "alt": "La sala principal del Taller del Artista con la exposición montada: estandartes de tela colgados, una mesa redonda de vidrio con rosas, sillones tapizados y dos esferas sobre pedestales de madera.",
+     "width": 1086,
+     "height": 1448,
+     "widths": [
+      640,
+      1086
+     ],
+     "placeholder": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdMoADQkHSZHsoSk5zytJAAP5+pqAT/ww5FtizyVE0Zyesjf2MNXrtX/hJmIMeb8WqjSMFgE99HFIpMjuf/SfSC8W8hK1w/j3ufF9r+FATGFB7TV291C9tVdmSRiQ2hTBgJ4ky9iKamgfcERzahOMrBbyNB+9y/rwD+AA=",
+     "color": "rgb(8 8 8)"
+    },
+    {
+     "src": "/media/taller-del-artista/ia-sala-mesa-redonda-1086.jpg",
+     "alt": "Mesa redonda de vidrio con un jarrón de rosas anaranjadas y una bandeja de zapatos bordados con cuentas; al fondo, dos estandartes colgados y un gran mandala redondo junto al escenario.",
+     "width": 1086,
+     "height": 1448,
+     "widths": [
+      640,
+      1086
+     ],
+     "placeholder": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JaACdMoR3JoADrzXVR1vk7TKgAP7AfjywvV01tgoivn/2pCZTsddk50al9idELwORE8PASsGXjRsLZkI5YiaFcKCZxUoceZH6udSstTO1oDhOIrOnLTddmgicfJPC9IBZayTLA19XhqWK9gl4LYZgWYT5jtyWRC3N4bXA9L4rViZhGmJJ3+PMKePDIQYA",
+     "color": "rgb(8 8 8)"
+    },
+    {
+     "src": "/media/taller-del-artista/ia-sala-pared-miniaturas-1600.jpg",
+     "alt": "Una pared de la exposición: un estandarte rojo bordado, cuatro pinturas cuadradas en columna, un estandarte azul con aplicaciones y un cuadro grande hecho de cuadritos de colores. Sobre la mesa, «Geometría del Silencio VI».",
+     "width": 1600,
+     "height": 1200,
+     "widths": [
+      640,
+      1280,
+      1600
+     ],
+     "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoQAAwAA4BaJYgCdAD5i5oVOF8AAP70vryiEQ8Be38XNlED8AA3mVSqx7MoB13Vmm8/vF8MIvEcBBb2NvJlRAhZpWZMb+W13d9IVJpXIZQ6jUO6IKl3MJ3IoVw1iQAA",
+     "color": "rgb(8 8 8)"
+    },
+    {
+     "src": "/media/taller-del-artista/ia-sala-esferas-1086.jpg",
+     "alt": "Dos esferas sobre pedestales de madera: una grande, roja, con pintura dorada, púas verdes y un cinturón de cuentas, y a su lado «El planeta que respira», cubierta de rosas rojas.",
+     "width": 1086,
+     "height": 1448,
+     "widths": [
+      640,
+      1086
+     ],
+     "placeholder": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JagCdAYwc2oAu8XYrsFFuAAD+7yYKL49oX+P5HOEmsd+TXWv+/WYWB9T6waP/6yetu3D1G6TsfwvXXY/x/evaoZutEUgXHTqoPibxEah9ea7As+xq92MI/6gM89rs50IlbbK9fzrY2shl5sZOz5L9dVSZYBYlu3tSSYej1yEMZtDFZAAAAA==",
+     "color": "rgb(8 8 8)"
+    },
+    {
+     "src": "/media/taller-del-artista/ia-sala-pedestales-1086.jpg",
+     "alt": "Los dos pedestales de madera con sus esferas, uno con taracea en rombos; al fondo, el escenario y un estandarte rojo con amarillo.",
+     "width": 1086,
+     "height": 1448,
+     "widths": [
+      640,
+      1086
+     ],
+     "placeholder": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdIExqQBd6l9RhylxVV3RAPAAA/vES0XfxzhtXRFkoKatWzRpt9QSChw6Slwb08JJ/62ldKklhT4+EAqM2hEDhFpNvfhEYjVH4TCwNQ3mo9UERi0w+B3WRDOVvKDV4JhgkMWLJOESXXj23wcB8ls9mUriV6pJZEed+eGFj8mrAAAA=",
+     "color": "rgb(8 8 8)"
+    },
+    {
+     "src": "/media/taller-del-artista/ia-sala-puerta-tallada-1086.jpg",
+     "alt": "Dos sillones tapizados con mantas, frente a una puerta antigua de madera tallada donde cuelga una pintura abstracta en rojo, azul y naranja.",
+     "width": 1086,
+     "height": 1448,
+     "widths": [
+      640,
+      1086
+     ],
+     "placeholder": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JaACdH8ACGdlUmbtcdxF5ymAA9kL+DSDH/llRvbGEUqI5aysoaalGGfrFmpBsuJTD0A5/O+dpCDdDIsrX3YZrm0uklPVk1I7m4S+EDcTruqDPyCi+5RAnrfxfRNRoTxiYmXznlPj3cckPIAiFTTYgP2duyq+O+5xp4YTCKaAAAA==",
+     "color": "rgb(24 8 8)"
+    },
+    {
+     "src": "/media/taller-del-artista/ia-sala-terraza-1086.jpg",
+     "alt": "Un estandarte vertical azul y rojo con hexágonos bordados junto a la puerta tallada con la pintura abstracta; detrás, los arcos que dan a la terraza.",
+     "width": 1086,
+     "height": 1448,
+     "widths": [
+      640,
+      1086
+     ],
+     "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JZgCdMoAB7lCb/KyP1klYAAD+7FfaWJ+esMLuHXf5pmzN0MXyqwXBXj/2K6FEe8rxg+89NLQwvb6ibpkE82FalqjnxfWzyEwAtr8QWpuN7ce3ME+bzq0KbXsjyhlbkjbHc2uw+F6hFgw4oZQSL7k+eHmkW6/cAAA=",
+     "color": "rgb(8 8 8)"
+    }
+   ]
   },
   {
    "type": "heading",

@@ -6307,5 +6307,123 @@
   "color": "rgb(40 8 8)",
   "lowRes": false,
   "aiAltered": false
+ },
+ "legacy/assets/taller-del-artista/ia-sala-mesa-redonda.jpg": {
+  "src": "/media/taller-del-artista/ia-sala-mesa-redonda-1086.jpg",
+  "widths": [
+   640,
+   1086
+  ],
+  "width": 1086,
+  "height": 1448,
+  "placeholder": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JaACdMoR3JoADrzXVR1vk7TKgAP7AfjywvV01tgoivn/2pCZTsddk50al9idELwORE8PASsGXjRsLZkI5YiaFcKCZxUoceZH6udSstTO1oDhOIrOnLTddmgicfJPC9IBZayTLA19XhqWK9gl4LYZgWYT5jtyWRC3N4bXA9L4rViZhGmJJ3+PMKePDIQYA",
+  "color": "rgb(8 8 8)",
+  "lowRes": false,
+  "aiAltered": false
+ },
+ "legacy/assets/taller-del-artista/ia-sala-puerta-tallada.jpg": {
+  "src": "/media/taller-del-artista/ia-sala-puerta-tallada-1086.jpg",
+  "widths": [
+   640,
+   1086
+  ],
+  "width": 1086,
+  "height": 1448,
+  "placeholder": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JaACdH8ACGdlUmbtcdxF5ymAA9kL+DSDH/llRvbGEUqI5aysoaalGGfrFmpBsuJTD0A5/O+dpCDdDIsrX3YZrm0uklPVk1I7m4S+EDcTruqDPyCi+5RAnrfxfRNRoTxiYmXznlPj3cckPIAiFTTYgP2duyq+O+5xp4YTCKaAAAA==",
+  "color": "rgb(24 8 8)",
+  "lowRes": false,
+  "aiAltered": false
+ },
+ "legacy/assets/taller-del-artista/ia-inauguracion-grupo.jpg": {
+  "src": "/media/taller-del-artista/ia-inauguracion-grupo-1086.jpg",
+  "widths": [
+   640,
+   1086
+  ],
+  "width": 1086,
+  "height": 1448,
+  "placeholder": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACw+iAGtbR/jL/6KQ0SUC2yJg0ZNAD+5k7T/xQ8ifRaSke8v33XaDdlf8mnitKsMs3IfJtyU6ZKkDSzTdy8qrdrOlns79Qt5HiLp7PNhp3Ya73pkXqiOZQ22SaH05TUlBM8rkVu71Txkzz7NJSxZZxqRrdPNm6iHAo1PLQYg7KAAAA=",
+  "color": "rgb(8 8 8)",
+  "lowRes": false,
+  "aiAltered": false
+ },
+ "legacy/assets/taller-del-artista/ia-sala-esferas.jpg": {
+  "src": "/media/taller-del-artista/ia-sala-esferas-1086.jpg",
+  "widths": [
+   640,
+   1086
+  ],
+  "width": 1086,
+  "height": 1448,
+  "placeholder": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JagCdAYwc2oAu8XYrsFFuAAD+7yYKL49oX+P5HOEmsd+TXWv+/WYWB9T6waP/6yetu3D1G6TsfwvXXY/x/evaoZutEUgXHTqoPibxEah9ea7As+xq92MI/6gM89rs50IlbbK9fzrY2shl5sZOz5L9dVSZYBYlu3tSSYej1yEMZtDFZAAAAA==",
+  "color": "rgb(8 8 8)",
+  "lowRes": false,
+  "aiAltered": false
+ },
+ "legacy/assets/taller-del-artista/ia-sala-estandartes.jpg": {
+  "src": "/media/taller-del-artista/ia-sala-estandartes-1086.jpg",
+  "widths": [
+   640,
+   1086
+  ],
+  "width": 1086,
+  "height": 1448,
+  "placeholder": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdMoADQkHSZHsoSk5zytJAAP5+pqAT/ww5FtizyVE0Zyesjf2MNXrtX/hJmIMeb8WqjSMFgE99HFIpMjuf/SfSC8W8hK1w/j3ufF9r+FATGFB7TV291C9tVdmSRiQ2hTBgJ4ky9iKamgfcERzahOMrBbyNB+9y/rwD+AA=",
+  "color": "rgb(8 8 8)",
+  "lowRes": false,
+  "aiAltered": false
+ },
+ "legacy/assets/taller-del-artista/ia-sala-pared-miniaturas.jpg": {
+  "src": "/media/taller-del-artista/ia-sala-pared-miniaturas-1600.jpg",
+  "widths": [
+   640,
+   1280,
+   1600
+  ],
+  "width": 1600,
+  "height": 1200,
+  "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoQAAwAA4BaJYgCdAD5i5oVOF8AAP70vryiEQ8Be38XNlED8AA3mVSqx7MoB13Vmm8/vF8MIvEcBBb2NvJlRAhZpWZMb+W13d9IVJpXIZQ6jUO6IKl3MJ3IoVw1iQAA",
+  "color": "rgb(8 8 8)",
+  "lowRes": false,
+  "aiAltered": false
+ },
+ "legacy/assets/taller-del-artista/ia-sala-terraza.jpg": {
+  "src": "/media/taller-del-artista/ia-sala-terraza-1086.jpg",
+  "widths": [
+   640,
+   1086
+  ],
+  "width": 1086,
+  "height": 1448,
+  "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JZgCdMoAB7lCb/KyP1klYAAD+7FfaWJ+esMLuHXf5pmzN0MXyqwXBXj/2K6FEe8rxg+89NLQwvb6ibpkE82FalqjnxfWzyEwAtr8QWpuN7ce3ME+bzq0KbXsjyhlbkjbHc2uw+F6hFgw4oZQSL7k+eHmkW6/cAAA=",
+  "color": "rgb(8 8 8)",
+  "lowRes": false,
+  "aiAltered": false
+ },
+ "legacy/assets/taller-del-artista/ia-sala-pedestales.jpg": {
+  "src": "/media/taller-del-artista/ia-sala-pedestales-1086.jpg",
+  "widths": [
+   640,
+   1086
+  ],
+  "width": 1086,
+  "height": 1448,
+  "placeholder": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdIExqQBd6l9RhylxVV3RAPAAA/vES0XfxzhtXRFkoKatWzRpt9QSChw6Slwb08JJ/62ldKklhT4+EAqM2hEDhFpNvfhEYjVH4TCwNQ3mo9UERi0w+B3WRDOVvKDV4JhgkMWLJOESXXj23wcB8ls9mUriV6pJZEed+eGFj8mrAAAA=",
+  "color": "rgb(8 8 8)",
+  "lowRes": false,
+  "aiAltered": false
+ },
+ "legacy/assets/taller-del-artista/inteligencia-artificial-afiche-geometria.jpg": {
+  "src": "/media/taller-del-artista/inteligencia-artificial-afiche-geometria-1086.jpg",
+  "widths": [
+   640,
+   1086
+  ],
+  "width": 1086,
+  "height": 1448,
+  "placeholder": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JZACdMoADg/WkcVbuEz+VHAD+wZuNnA7XKpkMbAV3hN9cdnro7OWt+h85MjyMbTRpUPN1Y52Wzq2afI5Ysj4C85PpmbBAWS16k8V9XyGg6elVdkcF8T/WyFFZUVgm+5g7jbEE5549Mzt6328xTSn/xb+JfoPnf6T4YMkIyixwdKLFEFmRXWbbRrg0rN+wablagAAA",
+  "color": "rgb(40 8 8)",
+  "lowRes": false,
+  "aiAltered": false
  }
 }
