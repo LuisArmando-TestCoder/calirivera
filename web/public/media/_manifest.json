@@ -6426,17 +6426,17 @@
   "lowRes": false,
   "aiAltered": false
  },
- "legacy/assets/taller-del-artista/luto-mencion-de-honor-la-no-bienal-2026.jpg": {
-  "src": "/media/taller-del-artista/luto-mencion-de-honor-la-no-bienal-2026-1600.jpg",
+ "legacy/assets/taller-del-artista/luto-mencion-de-honor-diploma.jpg": {
+  "src": "/media/taller-del-artista/luto-mencion-de-honor-diploma-1448.jpg",
   "widths": [
    640,
    1280,
-   1600
+   1448
   ],
-  "width": 1600,
-  "height": 1200,
-  "placeholder": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAwAA4BaJQBOgB7H0gVrYAD5PrBVZMGe03Q4nwZLShv4UVU269HSKz5acPAjUXjdTgAA",
-  "color": "rgb(216 216 184)",
+  "width": 1448,
+  "height": 1086,
+  "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoQAAwAA4BaJQBOgMW+5MN9lc+GAP7v4ls7ZwYEp7LiFCsJjpcunftuQnAZPCrF8/1m16a2WXcZmr3Ks50/eSH1sAA=",
+  "color": "rgb(248 232 216)",
   "lowRes": false,
   "aiAltered": false
  }
