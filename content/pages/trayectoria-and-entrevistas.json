@@ -3,7 +3,7 @@
  "slug": "trayectoria-and-entrevistas",
  "status": "published",
  "createdAt": "2026-11-10T23:54:17Z",
- "updatedAt": "2026-11-22T08:15:17Z",
+ "updatedAt": "2026-12-19T15:45:00Z",
  "title": "Trayectoria & Entrevistas",
  "description": "Exposiciones, currículum y entrevistas sobre la obra de Cali Rivera.",
  "sections": [
@@ -385,8 +385,8 @@
       },
       {
        "year": "2026",
-       "title": "La No Bienal 2026",
-       "detail": "«Luto» (2018), escogida por el jurado. Casa Gaspar, sede principal. A partir del 16 de diciembre.",
+       "title": "La No Bienal 2026 · Mención de honor",
+       "detail": "Mención de honor por «Luto» (2018) en la 6.ª edición de La No Bienal, celebrada en Casa Gaspar, Los Yoses, Montes de Oca. Diciembre de 2026.",
        "tier": "hito"
       }
      ]
@@ -487,7 +487,7 @@
     {
      "type": "paragraph",
      "id": "cv-1",
-     "text": "Artista visual, gestor cultural y emprendedor creativo costarricense con más de tres décadas de trayectoria en pintura, instalación, arte objeto, intervención espacial y producción cultural. Su obra ha sido presentada en exposiciones individuales y colectivas en Costa Rica y en espacios internacionales de relevancia en Europa, Asia y Centroamérica. Entre sus participaciones más destacadas figuran la exposición individual «Sincretismo religioso: un camino para la paz» en el Museo Central de Arte Textil de Łódź, Polonia, y su participación en la Trienal de Riga, Letonia, ambas en 2015. Paralelamente, ha desarrollado una labor sostenida como fundador y director de Taller del Artista, proyecto independiente que integra creación, exhibición, literatura, encuentro comunitario y gastronomía cultural."
+     "text": "Artista visual, gestor cultural y emprendedor creativo costarricense con más de tres décadas de trayectoria en pintura, instalación, arte objeto, intervención espacial y producción cultural. Su obra ha sido presentada en exposiciones individuales y colectivas en Costa Rica y en espacios internacionales de relevancia en Europa, Asia y Centroamérica. Entre sus participaciones más destacadas figuran la exposición individual «Sincretismo religioso: un camino para la paz» en el Museo Central de Arte Textil de Łódź, Polonia, y su participación en la Trienal de Riga, Letonia, ambas en 2015. En 2026, su estandarte «Luto» recibió una mención de honor en la 6.ª edición de La No Bienal, celebrada en Casa Gaspar. Paralelamente, ha desarrollado una labor sostenida como fundador y director de Taller del Artista, proyecto independiente que integra creación, exhibición, literatura, encuentro comunitario y gastronomía cultural."
     },
     {
      "type": "heading",

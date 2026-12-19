@@ -3,9 +3,9 @@
  "slug": "luto-y-el-santo-de-los-imposibles",
  "status": "published",
  "createdAt": "2026-11-23T02:30:00Z",
- "updatedAt": "2026-12-06T16:10:00Z",
+ "updatedAt": "2026-12-19T15:45:00Z",
  "title": "Luto y El santo de los imposibles",
- "excerpt": "Dos estandartes nacidos del incendio de 2017, un díptico de catarsis entre la pena y la esperanza, se exponen por primera vez en La No Bienal 2026: «Luto» en Casa Gaspar y «El santo de los imposibles» en el Taller del Artista.",
+ "excerpt": "Dos estandartes nacidos del incendio de 2017, un díptico de catarsis entre la pena y la esperanza, se exponen por primera vez en La No Bienal 2026: «Luto», mención de honor, en Casa Gaspar, y «El santo de los imposibles» en el Taller del Artista.",
  "body": [
   {
    "type": "paragraph",
@@ -98,7 +98,25 @@
   {
    "type": "paragraph",
    "id": "luto-donde-1",
-   "text": "«Luto» fue escogida por el jurado de La No Bienal 2026 y se expone a partir del 16 de diciembre en Casa Gaspar, sede principal."
+   "text": "«Luto» fue escogida por el jurado de La No Bienal 2026, recibió una mención de honor en esta 6.ª edición y se expone a partir del 16 de diciembre en Casa Gaspar, sede principal."
+  },
+  {
+   "type": "image",
+   "id": "luto-mencion",
+   "image": {
+    "src": "/media/taller-del-artista/luto-mencion-de-honor-la-no-bienal-2026-1600.jpg",
+    "alt": "Diploma de mención de honor de La No Bienal, 6.ª edición 2026, otorgado a Cali Rivera por su obra «Luto», en la 6.ª edición celebrada en Casa Gaspar. Los Yoses, Montes de Oca, diciembre de 2026. Firman Alban Camacho, de Gestión e Investigación, y Karina Milner, de Gestión y planificación.",
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+     640,
+     1280,
+     1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAwAA4BaJQBOgB7H0gVrYAD5PrBVZMGe03Q4nwZLShv4UVU269HSKz5acPAjUXjdTgAA",
+    "color": "rgb(216 216 184)"
+   },
+   "caption": "La mención de honor por «Luto». Los Yoses, Montes de Oca, diciembre de 2026."
   },
   {
    "type": "paragraph",
