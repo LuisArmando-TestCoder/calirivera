@@ -1,0 +1,76 @@
+{
+ "id": "cuando-el-arte-se-convierte-en-un-acto-de-amor",
+ "slug": "cuando-el-arte-se-convierte-en-un-acto-de-amor",
+ "status": "published",
+ "createdAt": "2026-12-23T05:36:00Z",
+ "updatedAt": "2026-12-23T05:36:00Z",
+ "title": "Cuando el arte se convierte en un acto de amor",
+ "excerpt": "Berkeley Academy for Multicultural Studies reconoció a Cali Rivera, en febrero de 2025, por donar dos pinturas a la gala artística de recaudación de fondos en apoyo a Aaron Herrera.",
+ "body": [
+  {
+   "type": "paragraph",
+   "id": "amor-1",
+   "text": "A lo largo de mi carrera artística he comprendido que el verdadero valor de una obra no reside exclusivamente en su belleza, en su complejidad técnica ni en su valor económico, sino también en aquello que es capaz de provocar y transformar en la vida de los demás."
+  },
+  {
+   "type": "paragraph",
+   "id": "amor-2",
+   "text": "Comparto con especial cariño este reconocimiento otorgado por la Junta Directiva de Berkeley Academy for Multicultural Studies, en febrero de 2025, por la donación de dos de mis pinturas destinadas a la gala artística de recaudación de fondos en apoyo a Aaron Herrera."
+  },
+  {
+   "type": "image",
+   "id": "amor-certificado",
+   "image": {
+    "src": "/media/taller-del-artista/berkeley-academy-certificado-de-apreciacion-2025-1600.jpg",
+    "alt": "Certificado de agradecimiento, en inglés y con un sello dorado, de la Junta Directiva de Berkeley Academy for Multicultural Studies a Cali Rivera: le agradece haber donado dos pinturas a la gala artística de recaudación de fondos de Aaron Herrera. Firman Peter Joseph Swing (President) y Yorlenny M. Aguilar (Vice President). Jueves 6 de febrero de 2025.",
+    "width": 1600,
+    "height": 1220,
+    "widths": [
+     640,
+     1280,
+     1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAQCdASoQAAwAA4BaJZQAAuKy64AA/gqLDa8QqfFuEZ2hMo1vVfwnuoNm2mD3D718VsNYDEc7fpbkAAA=",
+    "color": "rgb(184 184 184)"
+   },
+   "caption": "Certificado de agradecimiento de la Junta Directiva de Berkeley Academy for Multicultural Studies. 6 de febrero de 2025."
+  },
+  {
+   "type": "paragraph",
+   "id": "amor-3",
+   "text": "Siempre he creído que el arte debe trascender las paredes de las galerías y los museos. Debe ser también un instrumento de solidaridad, esperanza, transformación social y encuentro humano."
+  },
+  {
+   "type": "paragraph",
+   "id": "amor-4",
+   "text": "Los reconocimientos que recibimos por nuestra capacidad de crear son importantes, pero aquellos que recibimos por nuestra capacidad de compartir tienen un significado profundamente especial."
+  },
+  {
+   "type": "paragraph",
+   "id": "amor-5",
+   "text": "Porque, al final de nuestra existencia, quizás nuestro mayor legado no sea solamente aquello que fuimos capaces de crear con nuestras manos, sino aquello que logramos sembrar en el corazón de los demás."
+  },
+  {
+   "type": "paragraph",
+   "id": "amor-6",
+   "text": "Cali Rivera, artista visual y gestor cultural costarricense."
+  }
+ ],
+ "publishedAt": "2026-12-23T05:36:00Z",
+ "tags": [
+  "reconocimiento"
+ ],
+ "cover": {
+  "src": "/media/taller-del-artista/berkeley-academy-certificado-de-apreciacion-2025-1600.jpg",
+  "alt": "Certificado de agradecimiento, en inglés y con un sello dorado, de la Junta Directiva de Berkeley Academy for Multicultural Studies a Cali Rivera: le agradece haber donado dos pinturas a la gala artística de recaudación de fondos de Aaron Herrera. Firman Peter Joseph Swing (President) y Yorlenny M. Aguilar (Vice President). Jueves 6 de febrero de 2025.",
+  "width": 1600,
+  "height": 1220,
+  "widths": [
+   640,
+   1280,
+   1600
+  ],
+  "placeholder": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAQCdASoQAAwAA4BaJZQAAuKy64AA/gqLDa8QqfFuEZ2hMo1vVfwnuoNm2mD3D718VsNYDEc7fpbkAAA=",
+  "color": "rgb(184 184 184)"
+ }
+}

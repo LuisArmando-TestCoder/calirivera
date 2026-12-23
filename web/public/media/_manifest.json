@@ -6439,5 +6439,19 @@
   "color": "rgb(248 232 216)",
   "lowRes": false,
   "aiAltered": false
+ },
+ "legacy/assets/taller-del-artista/berkeley-academy-certificado-de-apreciacion-2025.jpg": {
+  "src": "/media/taller-del-artista/berkeley-academy-certificado-de-apreciacion-2025-1600.jpg",
+  "widths": [
+   640,
+   1280,
+   1600
+  ],
+  "width": 1600,
+  "height": 1220,
+  "placeholder": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAQCdASoQAAwAA4BaJZQAAuKy64AA/gqLDa8QqfFuEZ2hMo1vVfwnuoNm2mD3D718VsNYDEc7fpbkAAA=",
+  "color": "rgb(184 184 184)",
+  "lowRes": false,
+  "aiAltered": false
  }
 }
