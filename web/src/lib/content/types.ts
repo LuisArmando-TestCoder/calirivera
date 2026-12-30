@@ -151,6 +151,8 @@ export interface Artwork extends Publishable {
   aiAltered: boolean;
   /** Original destroyed (fire) / location unknown, etc. */
   availability?: Availability;
+  /** Precio en dólares. Solo se muestra si la obra está disponible; si falta, el precio se consulta. */
+  priceUsd?: number;
   notes?: string;
 }
 

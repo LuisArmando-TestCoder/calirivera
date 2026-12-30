@@ -35,3 +35,4 @@
 }
 .name { @include label; font-size: var(--step-0); overflow-wrap: break-word; }
 .sheet { @include label; color: var(--c-muted); overflow-wrap: break-word; }
+.price { @include label; font-size: var(--step-0); color: var(--c-accent); }

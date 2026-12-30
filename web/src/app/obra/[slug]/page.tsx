@@ -10,6 +10,7 @@ import { ZoomView } from "@/components/media/ZoomView";
 import { Faces } from "@/components/media/Faces";
 import { GLReveal } from "@/components/media/GLReveal";
 import { availabilityLabel, canInquire } from "@/lib/artworks/availability";
+import { shownPrice } from "@/lib/artworks/price";
 import { inquiryMessage, whatsappLink } from "@/lib/contact";
 import { getArtwork, getCollection, getSettings, listArtworks, listSlugs } from "@/lib/content/repo";
 import { facesOf } from "@/lib/content/faces";
@@ -48,11 +49,14 @@ async function ObraContent({ params }: { params: PageProps<"/obra/[slug]">["para
   const prev = i > 0 ? siblings[i - 1] : null;
   const next = i >= 0 && i < siblings.length - 1 ? siblings[i + 1] : null;
   const path = `artworks/${w.id}`;
-  const rows: [string, string, string][] = [
+  // El año, la técnica y las medidas se corrigen en el lugar. El estado y el precio no: lo que se ve («Vendida»,
+  // «US$ 1.500») no es lo que se guarda, así que se cambian en la ficha del editor.
+  const rows: [label: string, field: string | null, value: string][] = [
     ["Año", "year", w.year ? String(w.year) : ""],
     ["Técnica", "technique", w.technique ?? ""],
     ["Medidas", "dimensions", w.dimensions ?? ""],
-    ["Estado", "availability", availabilityLabel(w.availability)],
+    ["Estado", null, availabilityLabel(w.availability)],
+    ["Precio", null, shownPrice(w)],
   ];
   // Una obra puede tener varias fotos: frente y reverso de un estandarte, detalles.
   const faces = facesOf(w.images);
@@ -79,7 +83,7 @@ async function ObraContent({ params }: { params: PageProps<"/obra/[slug]">["para
           {rows.filter(([, , v]) => v).map(([k, f, v]) => (
             <div key={k} className={s.row}>
               <dt>{k}</dt>
-              <EditableText path={`${path}#${f}`} value={v} as="dd" />
+              {f ? <EditableText path={`${path}#${f}`} value={v} as="dd" /> : <dd>{v}</dd>}
             </div>
           ))}
         </dl>

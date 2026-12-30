@@ -263,6 +263,7 @@ export const COLLECTION_DEFS: Record<ContentCollection, CollectionDef> = {
           { value: "unknown", label: "Paradero desconocido" },
         ],
       },
+      { name: "priceUsd", label: "Precio (US$)", type: "number", help: "En dólares, sin signo ni puntos. Solo se muestra si la obra está «Disponible»; vacío, el precio se consulta." },
       { name: "aiAltered", label: "La foto fue alterada con IA", type: "boolean", help: "Marcala si la imagen no es una foto fiel de la obra. No se mostrará como obra hasta reemplazarla." },
       { name: "notes", label: "Notas", type: "textarea", max: 1500, rows: 4 },
       order,

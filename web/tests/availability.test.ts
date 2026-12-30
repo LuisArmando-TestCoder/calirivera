@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { AVAILABILITY, availabilityLabel, canInquire, isForSale } from "../src/lib/artworks/availability";
 import { countForSale, saleGroups, saleLabel } from "../src/lib/artworks/for-sale";
+import { priceLabel, shownPrice } from "../src/lib/artworks/price";
 import type { Artwork, Collection } from "../src/lib/content/types";
 
 const folder = path.resolve(__dirname, "../../content/artworks");
@@ -53,7 +54,18 @@ describe("la galería de obras disponibles", () => {
     expect(saleLabel(4)).toBe("4 obras disponibles");
   });
 
-  it("no se publican precios: el precio se consulta", () => {
-    expect(published.filter((work) => "price" in work || "value" in work).map((work) => work.id)).toEqual([]);
+  it("una obra tiene precio solo si está disponible, y el precio es un número de dólares", () => {
+    const priced = published.filter((work) => work.priceUsd !== undefined);
+    expect(priced.filter((work) => !isForSale(work.availability)).map((work) => work.id), "Una obra vendida o sin estado no lleva precio.").toEqual([]);
+    expect(priced.filter((work) => !Number.isInteger(work.priceUsd) || (work.priceUsd ?? 0) <= 0).map((work) => work.id)).toEqual([]);
+  });
+
+  it("el precio se escribe con su moneda y punto de millares, y no se muestra si la obra no está a la venta", () => {
+    expect(priceLabel(250)).toBe("US$ 250");
+    expect(priceLabel(1500)).toBe("US$ 1.500");
+    expect(priceLabel(35000)).toBe("US$ 35.000");
+    expect(shownPrice({ availability: "available", priceUsd: 3500 })).toBe("US$ 3.500");
+    expect(shownPrice({ availability: "sold", priceUsd: 3500 })).toBe("");
+    expect(shownPrice({ availability: "available" })).toBe("");
   });
 });
