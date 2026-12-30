@@ -143,3 +143,13 @@ body:has([data-cms-admin]) [data-site-chrome], body:has([data-cms-admin]) .skip-
 // dentro de la vista viva del menú: solo el contenido de la página
 html[data-embed] { scrollbar-width: none; }
 html[data-embed] [data-site-chrome], html[data-embed] .skip-link, html[data-embed] nextjs-portal { display: none !important; }
+
+// Una página que es un documento ([data-print="document"], p. ej. el currículum) se imprime sola: sin el
+// encabezado ni el pie del sitio, sin los lienzos de efectos y en hoja A4 con sus márgenes.
+@page { size: A4; margin: 16mm 15mm; }
+@media print {
+  html:has([data-print="document"]) {
+    [data-site-chrome], .skip-link, canvas, dialog { display: none !important; }
+    body { background: #fff; }
+  }
+}

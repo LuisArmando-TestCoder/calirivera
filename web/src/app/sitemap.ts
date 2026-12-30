@@ -10,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const d = (x?: string) => (x ? new Date(x) : undefined);
   const out: MetadataRoute.Sitemap = [
     ...ROUTES.map((r) => ({ url: `${SITE}${r.href === "/" ? "" : r.href}`, changeFrequency: "monthly" as const, priority: r.href === "/" ? 1 : 0.8, lastModified: d(pages.find((p) => `/${p.slug}` === r.href)?.updatedAt) })),
+    { url: `${SITE}/curriculum`, changeFrequency: "monthly" as const, priority: 0.8, lastModified: d(pages.find((p) => p.slug === "trayectoria-and-entrevistas")?.updatedAt) },
     ...pages.filter((p) => !own.has(p.slug)).map((p) => ({ url: `${SITE}/${p.slug}`, lastModified: d(p.updatedAt), priority: 0.6 })),
     ...cols.map((c) => ({ url: `${SITE}/colecciones/${c.slug}`, lastModified: d(c.updatedAt), priority: 0.9, images: c.cover ? [abs(c.cover.src)] : undefined })),
     ...works.map((w) => ({ url: `${SITE}/obra/${w.slug}`, lastModified: d(w.updatedAt), priority: 0.7, images: w.images[0] ? [abs(w.images[0].src)] : undefined })),

@@ -3,7 +3,7 @@
  "slug": "trayectoria-and-entrevistas",
  "status": "published",
  "createdAt": "2026-11-10T23:54:17Z",
- "updatedAt": "2026-12-30T03:45:00Z",
+ "updatedAt": "2026-12-30T20:10:00Z",
  "title": "Trayectoria & Entrevistas",
  "description": "Exposiciones, currículum y entrevistas sobre la obra de Cali Rivera.",
  "sections": [
@@ -429,16 +429,16 @@
      "title": "Currículum",
      "items": [
       {
+       "label": "Currículum en español",
+       "href": "/curriculum",
+       "note": "Al día · para leer o guardar en PDF",
+       "kind": "internal"
+      },
+      {
        "label": "Curriculum vitae (English)",
        "href": "/files/cv_cali_rivera_urena_en_with_photo.docx",
        "note": "Word · <1 MB",
        "kind": "doc"
-      },
-      {
-       "label": "Currículum en español",
-       "href": "/files/cv_cali_rivera_urena-1.pdf",
-       "note": "PDF · <1 MB",
-       "kind": "pdf"
       }
      ]
     }

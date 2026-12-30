@@ -95,17 +95,17 @@ export default async function Trayectoria() {
               <Book
                 key={link.href}
                 href={link.href}
-                external={!isPdfHref(link.href)}
-                pdfTitle={link.label}
+                external={!link.href.startsWith("/") || link.kind === "doc"}
+                pdfTitle={isPdfHref(link.href) ? link.label : undefined}
                 spine={spineOf(link.href, shelf.length + i, link.label)}
                 title={link.label}
                 author={site.siteName}
                 imprint={link.note}
-                label=": descargar"
+                label={link.href.startsWith("/files/") ? ": descargar" : ": leer"}
               />
             ))}
           </Shelf>
-          <p className={s.legend}>Cada libro es un año: cuanto más grueso, más exposiciones. Al final del estante, el currículum para descargar.</p>
+          <p className={s.legend}>Cada libro es un año: cuanto más grueso, más exposiciones. Al final del estante, el currículum.</p>
         </nav>
       )}
       <div className={s.grid}>

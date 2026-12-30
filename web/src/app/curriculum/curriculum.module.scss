@@ -1,0 +1,62 @@
+@use "../../styles/tokens" as *;
+
+// El currículum, como una hoja: en pantalla, una columna de lectura; impreso, un documento A4 limpio.
+.sheet {
+  @include wrap;
+  max-width: 54rem;
+  padding-block: calc(var(--header-h) + var(--space-xl)) var(--space-3xl);
+  display: grid; gap: var(--space-xl);
+}
+.head { display: grid; gap: var(--space-xs); padding-bottom: var(--space-l); border-bottom: 2px solid var(--c-fg); }
+.kicker { @include label; color: var(--c-muted); }
+.title { @include display(60, 840); font-size: var(--step-5); line-height: 0.9; }
+.role { @include text; font-size: var(--step-1); }
+.contact {
+  list-style: none; padding: 0; margin: var(--space-2xs) 0 0;
+  display: flex; flex-wrap: wrap; gap: 0.15rem var(--space-m);
+  @include label; color: var(--c-muted);
+  a { color: inherit; text-underline-offset: 0.2em; }
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-m); margin-top: var(--space-s); }
+.print {
+  @include label; font-size: var(--step-0); cursor: pointer;
+  min-height: 48px; padding: 0.7rem 1.1rem; border: 0;
+  background: var(--c-tinta); color: var(--c-hilo);
+  &:hover { background: var(--c-vino); }
+}
+.back { @include label; color: var(--c-muted); min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 0.25em; }
+
+.figures {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-s) var(--space-l); margin: 0;
+  @include above($bp-m) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.15rem; }
+  dt { @include label; color: var(--c-muted); }
+  dd { margin: 0; @include display(60, 820); font-size: var(--step-3); line-height: 0.95; }
+}
+
+.part { display: grid; gap: var(--space-xs); }
+// (los títulos del currículum resumido traen su propio ancho corto: acá ocupan el renglón, como los demás)
+.h2, .part :is(h2, h3, h4) { @include display(70, 780); font-size: var(--step-1); line-height: 1.15; margin: 0; padding-bottom: 0.3rem; border-bottom: 1px solid var(--c-linea); max-width: none; text-wrap: wrap; }
+.part p { @include text; margin: 0; max-width: none; }
+
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
+.row { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: var(--space-xs); @include text; line-height: 1.4; break-inside: avoid; }
+.year { @include label; color: var(--c-accent); padding-top: 0.15em; }
+.name { font-weight: 600; }
+.meta, .detail { color: var(--c-muted); }
+.foot { @include label; color: var(--c-muted); padding-top: var(--space-s); border-top: 1px solid var(--c-linea); }
+
+// Impreso: tinta negra, letra de documento y sin los botones.
+@media print {
+  .sheet { width: auto; max-width: none; margin: 0; padding: 0; gap: 14pt; color: #000; font-size: 10pt; }
+  .actions { display: none; }
+  .head { padding-bottom: 10pt; }
+  .title { font-size: 30pt; }
+  .role { font-size: 12pt; }
+  .kicker, .contact, .foot, .figures dt, .year { font-size: 8pt; color: #333; }
+  .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); dd { font-size: 20pt; } }
+  .h2, .part :is(h2, h3, h4) { font-size: 12pt; break-after: avoid; }
+  .part p, .row { font-size: 10pt; line-height: 1.35; color: #000; }
+  .meta, .detail { color: #222; }
+  .contact a { text-decoration: none; }
+}
