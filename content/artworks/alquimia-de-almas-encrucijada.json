@@ -3,7 +3,7 @@
  "slug": "alquimia-de-almas-encrucijada",
  "status": "published",
  "createdAt": "2026-11-11T00:40:00Z",
- "updatedAt": "2026-11-11T00:40:00Z",
+ "updatedAt": "2026-12-30T21:20:00Z",
  "title": "Encrucijada",
  "collectionId": "alquimia-de-almas",
  "images": [
@@ -25,5 +25,6 @@
  "order": 17,
  "year": "2023",
  "technique": "Mixta sobre tela",
- "dimensions": "30 × 60 cm"
+ "dimensions": "30 × 60 cm",
+ "availability": "available"
 }

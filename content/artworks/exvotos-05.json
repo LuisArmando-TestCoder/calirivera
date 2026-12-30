@@ -3,7 +3,7 @@
  "slug": "exvotos-05",
  "status": "published",
  "createdAt": "2026-11-10T23:54:17Z",
- "updatedAt": "2026-11-22T12:00:00Z",
+ "updatedAt": "2026-12-30T21:20:00Z",
  "title": "Luna azul (Taoísmo)",
  "collectionId": "exvotos",
  "images": [
@@ -24,5 +24,6 @@
  "order": 5,
  "year": 2012,
  "technique": "Técnica mixta sobre tela",
- "dimensions": "70 × 56 cm"
+ "dimensions": "70 × 56 cm",
+ "availability": "available"
 }

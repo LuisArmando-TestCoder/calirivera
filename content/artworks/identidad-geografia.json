@@ -5,7 +5,7 @@
  "aiAltered": false,
  "order": 3,
  "createdAt": "2026-11-20T03:00:00Z",
- "updatedAt": "2026-11-22T12:00:00Z",
+ "updatedAt": "2026-12-30T21:20:00Z",
  "id": "identidad-geografia",
  "title": "Geografía de un territorio al tiempo",
  "images": [
@@ -26,5 +26,6 @@
  "year": "2000–2005",
  "technique": "Técnica mixta sobre tela, resina",
  "notes": "Texto y fotos del sitio calirivera.com de 2025 (Internet Archive). Año exacto y medidas pendientes.",
- "dimensions": "154 × 114 cm"
+ "dimensions": "154 × 114 cm",
+ "availability": "available"
 }

@@ -3,7 +3,7 @@
  "slug": "biomaster-calma",
  "status": "published",
  "createdAt": "2026-11-11T00:40:00Z",
- "updatedAt": "2026-11-11T00:40:00Z",
+ "updatedAt": "2026-12-30T21:20:00Z",
  "title": "Calma",
  "collectionId": "biomaster",
  "images": [
@@ -26,5 +26,6 @@
  "year": "2023",
  "technique": "Mixta sobre tela",
  "dimensions": "120 × 60 cm (tríptico)",
- "notes": "Uno de los siete trípticos de la instalación Biomaster (2024)."
+ "notes": "Uno de los siete trípticos de la instalación Biomaster (2024).",
+ "availability": "available"
 }

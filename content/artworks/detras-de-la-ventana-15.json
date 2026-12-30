@@ -3,7 +3,7 @@
  "slug": "detras-de-la-ventana-15",
  "status": "published",
  "createdAt": "2026-11-10T23:54:17Z",
- "updatedAt": "2026-12-30T21:00:00Z",
+ "updatedAt": "2026-12-30T21:20:00Z",
  "title": "Despertar",
  "collectionId": "detras-de-la-ventana",
  "images": [
@@ -27,5 +27,6 @@
  "year": 1998,
  "notes": "Ficha técnica pendiente (título, medidas).",
  "technique": "Mixta sobre tela",
- "dimensions": "277 × 125 cm"
+ "dimensions": "277 × 125 cm",
+ "availability": "available"
 }

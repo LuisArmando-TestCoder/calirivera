@@ -5,7 +5,7 @@
  "aiAltered": false,
  "order": 7,
  "createdAt": "2026-11-20T02:30:00Z",
- "updatedAt": "2026-11-22T12:00:00Z",
+ "updatedAt": "2026-12-30T21:20:00Z",
  "id": "el-agua-como-elemento-larga-vida",
  "title": "Larga vida",
  "images": [
@@ -51,5 +51,6 @@
  "year": 2007,
  "notes": "Texto y fotos del sitio calirivera.com (2026). Solo se conservan fotos de detalle. Ficha técnica pendiente.",
  "technique": "Técnica mixta sobre tela, resina",
- "dimensions": "200 × 150 cm"
+ "dimensions": "200 × 150 cm",
+ "availability": "available"
 }
