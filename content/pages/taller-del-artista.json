@@ -3,7 +3,7 @@
  "slug": "taller-del-artista",
  "status": "published",
  "createdAt": "2026-11-10T23:54:17Z",
- "updatedAt": "2026-11-22T08:15:17Z",
+ "updatedAt": "2026-12-30T03:45:00Z",
  "title": "Taller del Artista",
  "description": "Desde el año 2000, un espacio en Tres Ríos donde el arte, la gastronomía y la historia se encuentran.",
  "hero": {
@@ -56,7 +56,7 @@
     {
      "type": "paragraph",
      "id": "taller-2",
-     "text": "En el año 2000, el artista visual Cali Rivera abrió por primera vez las puertas de su estudio creativo al público, dando origen a un espacio que rompería con todos los esquemas tradicionales de una galería de arte."
+     "text": "El 3 de marzo de 2000, con la exposición «Detrás de la Ventana», el artista visual Cali Rivera abrió por primera vez las puertas de su estudio creativo al público, dando origen a un espacio que rompería con todos los esquemas tradicionales de una galería de arte."
     },
     {
      "type": "paragraph",
@@ -71,7 +71,7 @@
     {
      "type": "paragraph",
      "id": "taller-gastronomia",
-     "text": "En 2003 el Taller sumó la gastronomía: una cocina que reúne lo mejor de las mesas mediterráneas y de otras culturas del mundo, con un menú que perdura hasta hoy. Por ella han pasado chefs de trayectoria nacional e internacional, entre ellos el alemán Peter Mobus y el costarricense Carlos Umaña."
+     "text": "El 31 de octubre de 2003 el Taller sumó la gastronomía: una cocina que reúne lo mejor de las mesas mediterráneas y de otras culturas del mundo, con un menú que perdura hasta hoy. Por ella han pasado chefs de trayectoria nacional e internacional, entre ellos el alemán Peter Mobus y el costarricense Carlos Umaña."
     },
     {
      "type": "paragraph",

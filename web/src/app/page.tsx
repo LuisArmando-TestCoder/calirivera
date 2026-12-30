@@ -104,7 +104,7 @@ export default async function Home() {
             )}
           </div>
           <div className={s.tallerText}>
-            <p className={s.kicker}>Desde el 7 de marzo de 2000 · Tres Ríos</p>
+            <p className={s.kicker}>Desde el 3 de marzo de 2000 · Tres Ríos</p>
             <h2 id="home-taller" className={s.h2}>Taller del Artista</h2>
             {taller.hero?.subtitle && <p className={s.tallerLead}>{taller.hero.subtitle}</p>}
             <ul className={s.programs}>
