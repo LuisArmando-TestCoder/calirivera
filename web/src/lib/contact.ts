@@ -12,8 +12,3 @@ export const RESERVE_MESSAGE = "Hola, quisiera reservar una mesa en el Taller de
 export function inquiryMessage(work: { title: string; year?: number | string }, url: string): string {
   return `Hola, quisiera consultar por la obra «${work.title}»${work.year ? ` (${work.year})` : ""}: ${url}`;
 }
-
-/** Una obra por la que ya no tiene sentido preguntar: vendida, en una colección privada o perdida. */
-export function canInquire(availability?: string): boolean {
-  return !["sold", "private-collection", "lost"].includes(availability ?? "");
-}

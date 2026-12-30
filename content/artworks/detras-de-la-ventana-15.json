@@ -3,13 +3,13 @@
  "slug": "detras-de-la-ventana-15",
  "status": "published",
  "createdAt": "2026-11-10T23:54:17Z",
- "updatedAt": "2026-11-10T23:54:17Z",
- "title": "Sin título",
+ "updatedAt": "2026-12-30T21:00:00Z",
+ "title": "Despertar",
  "collectionId": "detras-de-la-ventana",
  "images": [
   {
    "src": "/media/detras-de-la-ventana/ebf7ad72-77c1-48b7-b71c-28d7a4b71993-1854.jpg",
-   "alt": "Obra — Detrás de la ventana, 2000",
+   "alt": "«Despertar», tríptico: una mujer de vestido morado, con los brazos abiertos, entre calas blancas y bajo un cielo de franjas azules, verdes y violetas.",
    "width": 1854,
    "height": 848,
    "widths": [
@@ -24,6 +24,8 @@
  ],
  "aiAltered": true,
  "order": 15,
- "year": "2000",
- "notes": "Ficha técnica pendiente (título, medidas)."
+ "year": 1998,
+ "notes": "Ficha técnica pendiente (título, medidas).",
+ "technique": "Mixta sobre tela",
+ "dimensions": "277 × 125 cm"
 }

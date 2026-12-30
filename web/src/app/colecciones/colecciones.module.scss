@@ -7,6 +7,8 @@
 }
 .title { @include display(76, 860); font-size: min(clamp(3.4rem, 17vw, 15rem), var(--title-cap)); line-height: 0.8; letter-spacing: -0.03em; @include above($bp-m) { font-stretch: 116%; font-size: clamp(3.4rem, 10.4vw, 14rem); } }
 .count { @include label; color: var(--c-muted); }
+// el pase a las obras que se pueden adquirir: un renglón propio bajo el título
+.sale { @include label; font-size: var(--step-0); flex-basis: 100%; min-height: 44px; display: inline-flex; align-items: center; gap: 0.4em; color: var(--c-fg); text-underline-offset: 0.25em; }
 
 .line { position: relative; padding-top: var(--space-xl); padding-bottom: var(--space-2xl); }
 .rope {

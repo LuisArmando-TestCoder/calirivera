@@ -3,6 +3,7 @@
  * Mirrors Firestore collections (see docs/FIRESTORE_SCHEMA.md) and the local
  * JSON fallback in ../content.
  */
+import type { Availability } from "@/lib/artworks/availability";
 
 export type ISODate = string;
 export type Status = "draft" | "published";
@@ -149,7 +150,7 @@ export interface Artwork extends Publishable {
   /** True when a published image was altered/generated with AI (must be flagged/replaced). */
   aiAltered: boolean;
   /** Original destroyed (fire) / location unknown, etc. */
-  availability?: "available" | "sold" | "private-collection" | "lost" | "unknown";
+  availability?: Availability;
   notes?: string;
 }
 

@@ -3,7 +3,7 @@
  "slug": "alquimia-de-almas-ascender-cuantico",
  "status": "published",
  "createdAt": "2026-11-11T00:40:00Z",
- "updatedAt": "2026-11-11T00:40:00Z",
+ "updatedAt": "2026-12-30T21:00:00Z",
  "title": "Ascender cuántico",
  "collectionId": "alquimia-de-almas",
  "images": [
@@ -25,5 +25,6 @@
  "year": "2023",
  "technique": "Mixta sobre tela",
  "dimensions": "50 × 50 cm",
- "notes": "Donación de bien social."
+ "notes": "Donación de bien social.",
+ "availability": "donated"
 }

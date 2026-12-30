@@ -9,7 +9,8 @@ import { artworkLd, breadcrumbLd, SITE } from "@/lib/seo";
 import { ZoomView } from "@/components/media/ZoomView";
 import { Faces } from "@/components/media/Faces";
 import { GLReveal } from "@/components/media/GLReveal";
-import { canInquire, inquiryMessage, whatsappLink } from "@/lib/contact";
+import { availabilityLabel, canInquire } from "@/lib/artworks/availability";
+import { inquiryMessage, whatsappLink } from "@/lib/contact";
 import { getArtwork, getCollection, getSettings, listArtworks, listSlugs } from "@/lib/content/repo";
 import { facesOf } from "@/lib/content/faces";
 import { COLLECTIONS } from "@/lib/content/types";
@@ -35,10 +36,6 @@ export async function generateMetadata({ params }: PageProps<"/obra/[slug]">): P
   };
 }
 
-const AVAILABILITY: Record<string, string> = {
-  available: "Disponible", sold: "Vendida", "private-collection": "Colección privada", lost: "Perdida", unknown: "Paradero desconocido",
-};
-
 async function ObraContent({ params }: { params: PageProps<"/obra/[slug]">["params"] }) {
   const { slug } = await params;
   const w = slug === EMPTY ? null : await getArtwork(slug);
@@ -55,7 +52,7 @@ async function ObraContent({ params }: { params: PageProps<"/obra/[slug]">["para
     ["Año", "year", w.year ? String(w.year) : ""],
     ["Técnica", "technique", w.technique ?? ""],
     ["Medidas", "dimensions", w.dimensions ?? ""],
-    ["Estado", "availability", w.availability ? AVAILABILITY[w.availability] : ""],
+    ["Estado", "availability", availabilityLabel(w.availability)],
   ];
   // Una obra puede tener varias fotos: frente y reverso de un estandarte, detalles.
   const faces = facesOf(w.images);

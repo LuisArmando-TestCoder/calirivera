@@ -5,7 +5,7 @@
  "aiAltered": false,
  "order": 5,
  "createdAt": "2026-11-20T03:00:00Z",
- "updatedAt": "2026-11-22T12:00:00Z",
+ "updatedAt": "2026-12-30T21:00:00Z",
  "id": "revelaciones-israel",
  "title": "Plegaria por la tierra de Israel",
  "images": [
@@ -36,5 +36,6 @@
  "year": 2015,
  "notes": "Texto y fotos del sitio calirivera.com de 2025 (Internet Archive).",
  "dimensions": "1,82 m × 67 cm",
- "technique": "Mixta: ensamble de textiles intervenido con pintura y objetos y flores naturales"
+ "technique": "Mixta: ensamble de textiles intervenido con pintura y objetos y flores naturales",
+ "availability": "private-collection"
 }

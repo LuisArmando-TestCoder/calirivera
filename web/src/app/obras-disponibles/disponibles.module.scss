@@ -1,0 +1,37 @@
+@use "../../styles/tokens" as *;
+
+// Obras disponibles: un muro por colección, como en las colecciones, con la ficha corta debajo de cada obra.
+.page { padding-top: calc(var(--header-h) + var(--space-xl)); padding-bottom: var(--space-3xl); display: grid; gap: var(--space-2xl); }
+.head { @include wrap; display: grid; gap: var(--space-s); }
+.kicker { @include label; color: var(--c-accent); }
+.title { @include display(60, 840); font-size: var(--step-6); line-height: 0.88; }
+.lead { @include text; font-size: var(--step-1); line-height: 1.4; max-width: 46ch; color: var(--c-muted); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-m); margin-top: var(--space-xs); }
+.primary {
+  @include label; font-size: var(--step-0); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.5em; min-height: 48px; padding: 0.7rem 1.1rem;
+  background: var(--c-tinta); color: var(--c-hilo);
+  &:hover { background: var(--c-vino); }
+}
+.secondary { @include label; color: var(--c-muted); min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 0.25em; overflow-wrap: anywhere; }
+
+.group { @include wrap; display: grid; gap: var(--space-m); }
+.h2 {
+  @include display(70, 780); font-size: var(--step-3); line-height: 1; margin: 0;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-s);
+  padding-bottom: var(--space-xs); border-bottom: 1px solid var(--c-linea);
+  a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; text-underline-offset: 0.15em; } }
+}
+.period { @include label; color: var(--c-muted); }
+.wall {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-l) var(--space-s);
+  @include above($bp-m) { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-m); }
+}
+.work {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); text-decoration: none;
+  img { @include motion { transition: transform 1.1s var(--ease-out); } }
+  &:hover img { transform: scale(1.03); }
+}
+.name { @include label; font-size: var(--step-0); overflow-wrap: break-word; }
+.sheet { @include label; color: var(--c-muted); overflow-wrap: break-word; }

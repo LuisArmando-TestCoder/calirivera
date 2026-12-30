@@ -257,6 +257,8 @@ export const COLLECTION_DEFS: Record<ContentCollection, CollectionDef> = {
           { value: "available", label: "Disponible" },
           { value: "sold", label: "Vendida" },
           { value: "private-collection", label: "Colección privada" },
+          { value: "donated", label: "Donada" },
+          { value: "artist-collection", label: "Colección del autor" },
           { value: "lost", label: "Perdida (incendio)" },
           { value: "unknown", label: "Paradero desconocido" },
         ],
