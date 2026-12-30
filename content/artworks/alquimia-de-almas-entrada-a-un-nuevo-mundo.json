@@ -3,7 +3,7 @@
  "slug": "alquimia-de-almas-entrada-a-un-nuevo-mundo",
  "status": "published",
  "createdAt": "2026-11-11T00:40:00Z",
- "updatedAt": "2026-11-11T00:40:00Z",
+ "updatedAt": "2026-12-30T22:10:00Z",
  "title": "Entrada a un nuevo mundo",
  "collectionId": "alquimia-de-almas",
  "images": [
@@ -24,5 +24,6 @@
  "order": 13,
  "year": "2023",
  "technique": "Mixta sobre tela",
- "dimensions": "70 × 100 cm"
+ "dimensions": "70 × 100 cm",
+ "availability": "sold"
 }

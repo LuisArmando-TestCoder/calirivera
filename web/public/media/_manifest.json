@@ -6453,5 +6453,18 @@
   "color": "rgb(184 184 184)",
   "lowRes": false,
   "aiAltered": false
+ },
+ "legacy/assets/obras/larga-vida-obra-completa.png": {
+  "src": "/media/obras/larga-vida-obra-completa-729.jpg",
+  "widths": [
+   640,
+   729
+  ],
+  "width": 729,
+  "height": 537,
+  "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQAgCdASoQAAwAA4BaJbACdAEWuCE9GLNfGYAA/uoxRrNmSU2Ftpg3gYdZZ/+PX3FtOztp4zPVo3eNjp8Pb400S8Q5Tk0rulFV7ZB6jlmgJYb+R03JriYtuPp+2wWk9haLLMb68ht7mNFVxLwyZaVDyAAAAA==",
+  "color": "rgb(40 56 104)",
+  "lowRes": true,
+  "aiAltered": false
  }
 }

@@ -24,7 +24,7 @@
 }
 .cover { object-fit: cover; }
 
-// Baja resolución: copia ampliada y desenfocada detrás + la obra a 72 % del marco (4:5, ver ratioOf)
+// Baja resolución: copia ampliada y desenfocada detrás + la obra a 72 % del marco (4:5 o 5:4, ver ratioOf)
 .low {
   display: grid;
   place-items: center;

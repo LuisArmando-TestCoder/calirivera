@@ -3,7 +3,7 @@
  "slug": "alquimia-de-almas-el-arecho",
  "status": "published",
  "createdAt": "2026-11-11T00:40:00Z",
- "updatedAt": "2026-12-30T21:20:00Z",
+ "updatedAt": "2026-12-30T22:10:00Z",
  "title": "El Arecho",
  "collectionId": "alquimia-de-almas",
  "images": [
@@ -27,5 +27,6 @@
  "year": "2023",
  "technique": "Mixta sobre tela",
  "dimensions": "20 × 20 cm",
- "availability": "available"
+ "availability": "available",
+ "priceUsd": 300
 }
