@@ -58,6 +58,19 @@ export function figures(items: TimelineItem[]): Figures {
   };
 }
 
+/** Cómo se anuncia el enlace de un renglón, según a qué parte del sitio lleva. */
+const DESTINATIONS: [prefix: string, label: string][] = [
+  ["/colecciones/", "Ver la colección"],
+  ["/catalogos-and-proyectos/", "Ver el proyecto"],
+  ["/bitacora/", "Leer en la bitácora"],
+  ["/puntos-de-vista/", "Leer la crítica"],
+  ["/obra/", "Ver la obra"],
+];
+
+export function linkLabel(href: string): string {
+  return DESTINATIONS.find(([prefix]) => href.startsWith(prefix))?.[1] ?? "Ver más";
+}
+
 /** Un año en el estante: cuántos renglones tuvo y cuál lo representa en la tapa. */
 export interface Volume {
   year: number;

@@ -7,6 +7,7 @@ import { ArtImage } from "@/components/media/ArtImage";
 import { NarrationSlot } from "@/components/narration/NarrationSlot";
 import { VideotecaTeaser } from "@/components/videoteca/VideotecaTeaser";
 import { getPage, getProgram, getSettings } from "@/lib/content/repo";
+import { RESERVE_MESSAGE, whatsappLink } from "@/lib/contact";
 import type { AnyBlock } from "@/lib/content/types";
 import { libraryOf } from "@/lib/video/library";
 import s from "./taller.module.scss";
@@ -63,7 +64,7 @@ export default async function Taller() {
             </dl>
           )}
           <div className={s.actions}>
-            {settings.whatsapp && <a className={s.primary} href={`https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`}>Escribir por WhatsApp</a>}
+            {settings.whatsapp && <a className={s.primary} href={whatsappLink(settings.whatsapp, RESERVE_MESSAGE)} target="_blank" rel="noopener">Reservar por WhatsApp</a>}
             {settings.mapUrl && <a className={s.secondary} href={settings.mapUrl} target="_blank" rel="noopener">Cómo llegar</a>}
             {menu && <a className={s.secondary} href={menu.href} target="_blank" rel="noopener">Ver el menú{menu.note ? ` (${menu.note})` : ""}</a>}
           </div>

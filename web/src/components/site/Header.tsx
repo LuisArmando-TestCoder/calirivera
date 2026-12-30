@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { sfx, SoundToggle } from "@/components/sound/SoundRoot";
 import { Signature } from "@/components/brand/Signature";
+import { whatsappLink } from "@/lib/contact";
 import { NAV } from "./nav";
 import { MENU_EVENT } from "./menu";
 import s from "./Header.module.scss";
@@ -246,7 +247,7 @@ export function Header({
         </nav>
         <div className={s.contact}>
           <a href={`mailto:${email}`}>{email}</a>
-          {whatsapp && <a href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}>WhatsApp {whatsapp}</a>}
+          {whatsapp && <a href={whatsappLink(whatsapp)}>WhatsApp {whatsapp}</a>}
         </div>
       </div>
     </header>

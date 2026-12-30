@@ -13,7 +13,7 @@ import { HeadingFit } from "@/components/fx/HeadingFit";
 import { TitlePlay } from "@/components/fx/TitlePlay";
 import { ClothLight } from "@/components/motion/ClothLight";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { siteGraph } from "@/lib/seo";
+import { SITE, siteGraph } from "@/lib/seo";
 import { Ambient } from "@/components/sound/Ambient";
 import { SoundRoot } from "@/components/sound/SoundRoot";
 import { CmsBoot } from "@/components/cms/overlay/CmsBoot";
@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const [s, c] = await Promise.all([getSettings(), listCollections()]);
   const og = c.find((x) => x.slug === "detras-de-la-ventana")?.cover?.src ?? c.find((x) => x.cover)?.cover?.src;
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://calirivera.com"),
+    metadataBase: new URL(SITE),
     title: { default: `${s.siteName}: ${s.tagline}`, template: `%s · ${s.siteName}` },
     description: "Cali Rivera, artista multidisciplinario costarricense: pintura, arte textil e instalación. Colecciones, catálogos, trayectoria y el Taller del Artista en Tres Ríos, Costa Rica.",
     applicationName: s.siteName,

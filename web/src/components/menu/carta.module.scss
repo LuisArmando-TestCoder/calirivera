@@ -13,6 +13,13 @@
 .head { @include wrap; display: grid; gap: var(--space-xs); padding-bottom: var(--space-m); }
 .title { @include display(56, 860); font-size: var(--step-5); line-height: 0.86; letter-spacing: -0.03em; }
 .lead { @include text; font-size: var(--step-0); line-height: 1.4; color: var(--c-muted); max-width: 44ch; }
+// reservar: lo primero que alguien con hambre busca en el teléfono
+.reserve {
+  @include label; font-size: var(--step-0); justify-self: start; text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 0.5em; min-height: 48px; padding: 0.7rem 1.1rem; margin-top: var(--space-2xs);
+  border: 2px solid var(--c-accent); color: var(--c-accent);
+  &:hover { background: var(--c-accent); color: var(--c-bg); }
+}
 
 // ---------- pestañas de categorías: una tira que se desliza con el dedo ----------
 .bar {
@@ -95,7 +102,11 @@
 
   .head { width: auto; margin: 0; padding: var(--space-xs) var(--gutter) var(--space-2xs); display: flex; align-items: baseline; gap: var(--space-s); }
   .title { flex: none; font-size: var(--step-3); }
+  // en la tira de arriba, reservar queda al final, siempre a la vista
+  .reserve { flex: none; align-self: center; margin: 0 0 0 auto; min-height: 44px; padding: 0.4rem 0.8rem; font-size: var(--step--1); }
   .lead { min-width: 0; font-size: var(--step--1); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  // en el teléfono más angosto no entran las tres cosas: se queda el título y reservar
+  @media (max-width: 23.99em) { .lead { display: none; } }
   .bar { position: static; }
 
   .wheel {
@@ -144,6 +155,7 @@
     .head { grid-area: 1 / 1; padding: var(--space-l) 0 var(--space-s); display: grid; }
     .title { font-size: var(--step-5); }
     .lead { font-size: var(--step-0); -webkit-line-clamp: 3; }
+    .reserve { justify-self: start; margin: var(--space-2xs) 0 0; min-height: 48px; padding: 0.7rem 1.1rem; font-size: var(--step-0); }
     // Las categorías pasan a ser un índice: un renglón por categoría, para que quepan todas a la vista.
     // Si la ventana es tan baja que aun así no caben, el índice se desliza y se apaga arriba y abajo como la
     // rueda, y CartaWheel deja siempre a la vista la categoría del momento.

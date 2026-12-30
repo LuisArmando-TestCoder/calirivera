@@ -2,9 +2,12 @@
  * Datos estructurados (schema.org, JSON-LD) y URL del sitio. Todo sale del contenido real: nada inventado.
  * Lo leen Google y Bing, y también los asistentes (ChatGPT, Claude, Perplexity) cuando buscan en la web.
  */
+import { RESERVE_MESSAGE, whatsappLink } from "@/lib/contact";
 import type { Artwork, Collection, Post, PressArticle, SiteSettings } from "@/lib/content/types";
+import { openingHours } from "@/lib/hours";
+import { siteUrl } from "@/lib/site-url";
 
-export const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://calirivera.com").replace(/\/+$/, "");
+export const SITE = siteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 export const abs = (path: string) => (path.startsWith("http") ? path : `${SITE}${path.startsWith("/") ? "" : "/"}${path}`);
 
 const PERSON_ID = `${SITE}/#cali-rivera`;
@@ -44,17 +47,21 @@ export function siteGraph(s: SiteSettings, image?: string) {
       ...(s.address
         ? [
             {
-              "@type": ["ArtGallery", "LocalBusiness"],
+              // galería y restaurante a la vez: así aparece tanto a quien busca arte como a quien busca dónde comer
+              "@type": ["ArtGallery", "Restaurant"],
               "@id": TALLER_ID,
               name: "Taller del Artista",
               url: `${SITE}/taller-del-artista`,
-              description: "Espacio fundado por Cali Rivera en Tres Ríos, Costa Rica, concebido para el encuentro entre diferentes manifestaciones artísticas y como plataforma para artistas nacionales e internacionales.",
+              description: "Galería de arte y restaurante fundado por Cali Rivera en Tres Ríos, Costa Rica: un espacio para el encuentro entre diferentes manifestaciones artísticas y una plataforma para artistas nacionales e internacionales.",
+              foundingDate: "2000",
+              servesCuisine: ["Mediterránea", "Internacional"],
+              menu: `${SITE}/menu`,
               founder: { "@id": PERSON_ID },
               address: { "@type": "PostalAddress", streetAddress: s.address, addressLocality: "Tres Ríos", addressCountry: "CR" },
-              ...(s.whatsapp ? { telephone: s.whatsapp } : {}),
+              ...(s.whatsapp ? { telephone: s.whatsapp, acceptsReservations: whatsappLink(s.whatsapp, RESERVE_MESSAGE) } : {}),
               email: s.email,
               ...(s.mapUrl ? { hasMap: s.mapUrl } : {}),
-              ...(s.hours?.length ? { openingHours: s.hours.map((h) => `${h.days}: ${h.time}`) } : {}),
+              ...(s.hours?.length ? { openingHoursSpecification: openingHours(s.hours) } : {}),
             },
           ]
         : []),

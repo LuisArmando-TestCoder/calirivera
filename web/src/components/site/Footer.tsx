@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Signature } from "@/components/brand/Signature";
 import { SignatureInView } from "@/components/brand/SignatureMoments";
 import type { SiteSettings } from "@/lib/content/types";
+import { whatsappLink } from "@/lib/contact";
 import { NAV } from "./nav";
 import { OriensCredit } from "./OriensCredit";
 import s from "./Footer.module.scss";
@@ -15,7 +16,6 @@ import s from "./Footer.module.scss";
  */
 export function Footer({ settings }: { settings: SiteSettings }) {
   const year = new Date(settings.updatedAt).getUTCFullYear() || 2026;
-  const wa = settings.whatsapp?.replace(/\D/g, "");
   let n = 0;
   return (
     <footer data-site-chrome className={s.footer} data-cloth="ink">
@@ -30,8 +30,8 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             →
           </span>
         </a>
-        {wa && (
-          <a className={s.pill} href={`https://wa.me/${wa}`} target="_blank" rel="noopener">
+        {settings.whatsapp && (
+          <a className={s.pill} href={whatsappLink(settings.whatsapp)} target="_blank" rel="noopener">
             WhatsApp <span>{settings.whatsapp}</span>
           </a>
         )}

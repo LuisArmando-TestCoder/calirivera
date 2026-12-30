@@ -93,6 +93,8 @@ export interface TimelineItem {
   kind?: string;
   /** El país, solo si fue fuera de Costa Rica. */
   country?: string;
+  /** A dónde seguir en el sitio: su colección, su proyecto, su entrada de bitácora o la crítica que la cuenta. */
+  href?: string;
 }
 
 /** Layout presets the procedural engine (branch 5) can pick from. */

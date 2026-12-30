@@ -42,6 +42,15 @@
 .row { display: grid; grid-template-columns: 7rem 1fr; gap: var(--space-s); padding-block: var(--space-xs); border-bottom: 1px solid var(--c-linea);
   dt { @include label; color: var(--c-muted); } dd { margin: 0; } }
 .notes { @include read; font-size: var(--step--1); line-height: 1.6; color: var(--c-muted); white-space: pre-line; } // la nota puede traer varios párrafos
+// consultar por la obra: el paso que sigue a mirarla
+.inquire { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-s); }
+.ask {
+  @include label; font-size: var(--step-0); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.5em; min-height: 48px; padding: 0.7rem 1.1rem;
+  background: var(--c-tinta); color: var(--c-hilo);
+  &:hover { background: var(--c-vino); }
+}
+.askMail { @include label; color: var(--c-muted); min-height: 44px; display: inline-flex; align-items: center; }
 .pager { display: flex; justify-content: space-between; align-items: center; gap: var(--space-s); @include label;
   a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; border-bottom: 2px solid currentColor; } }
 .count { color: var(--c-muted); }

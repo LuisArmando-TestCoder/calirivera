@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { EditableText } from "@/components/cms/editable";
 import { BlockView } from "@/components/layout-engine/Blocks";
 import { Carta } from "@/components/menu/Carta";
-import { getPage } from "@/lib/content/repo";
+import { RESERVE_MESSAGE, whatsappLink } from "@/lib/contact";
+import { getPage, getSettings } from "@/lib/content/repo";
 import type { AnyBlock } from "@/lib/content/types";
 import { afterTheMenu, categoriesOf, reviewsLink } from "@/lib/menu/carta";
 import s from "./menu.module.scss";
@@ -17,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** La carta del Taller del Artista: primero la rueda de platos, después lo demás de la página. */
 export default async function Menu() {
-  const page = await getPage(PAGE);
+  const [page, settings] = await Promise.all([getPage(PAGE), getSettings()]);
   if (!page) notFound();
   const path = `pages/${page.id}`;
   const rest = afterTheMenu(page);
@@ -30,6 +31,7 @@ export default async function Menu() {
         leadPath={`${path}#description`}
         categories={categoriesOf(page)}
         reviews={reviewsLink(page)}
+        reserve={settings.whatsapp ? whatsappLink(settings.whatsapp, RESERVE_MESSAGE) : undefined}
         after={rest[0]?.section.id}
       />
       {rest.map(({ section, index }) => (

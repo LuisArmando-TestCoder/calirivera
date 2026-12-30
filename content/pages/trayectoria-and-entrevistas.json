@@ -25,7 +25,8 @@
        "year": "1993",
        "title": "Atmósfera",
        "detail": "Pintura en técnica pastel. Bar La Taberna, San José, Costa Rica.",
-       "kind": "individual"
+       "kind": "individual",
+       "href": "/colecciones/atmosfera"
       },
       {
        "year": "1994",
@@ -37,13 +38,15 @@
        "year": "1996",
        "title": "Musas del cántaro",
        "detail": "Pintura en técnica mixta. Café Mundo, Costa Rica. Julio.",
-       "kind": "individual"
+       "kind": "individual",
+       "href": "/colecciones/musas-del-cantaro"
       },
       {
        "year": "1996",
        "title": "Sueños en Azul",
        "detail": "Pintura al óleo. Centro Costarricense de la Ciencia y la Cultura, sede del Museo de los Niños, Costa Rica. Octubre.",
-       "kind": "individual"
+       "kind": "individual",
+       "href": "/colecciones/suenos-en-azul"
       },
       {
        "year": "1996",
@@ -61,14 +64,16 @@
        "title": "Detrás de la Ventana",
        "detail": "La tierra como elemento. Pintura al óleo e inauguración de su estudio como espacio alternativo: Taller del Artista. 3 de marzo.",
        "tier": "hito",
-       "kind": "individual"
+       "kind": "individual",
+       "href": "/colecciones/detras-de-la-ventana"
       },
       {
        "year": "2000",
        "title": "Zoo-Lógico abierto",
        "detail": "Taller del Artista. 18 de marzo.",
        "tier": "mención",
-       "kind": "colectiva"
+       "kind": "colectiva",
+       "href": "/bitacora/zoo-logico-abierto-marzo-2000"
       },
       {
        "year": "2001",
@@ -80,7 +85,8 @@
        "title": "Milano Si Accende",
        "detail": "Barrio Amón. 16 de junio.",
        "tier": "mención",
-       "kind": "colectiva"
+       "kind": "colectiva",
+       "href": "/puntos-de-vista/la-nacion-un-milano-para-el-arte-2001"
       },
       {
        "year": "2001",
@@ -107,13 +113,15 @@
        "title": "Octubre 3",
        "detail": "Taller del Artista. 3 de octubre.",
        "tier": "mención",
-       "kind": "colectiva"
+       "kind": "colectiva",
+       "href": "/bitacora/octubre-tres-colectiva-2001"
       },
       {
        "year": "2001",
        "title": "Plegaria",
        "detail": "El fuego como elemento. Acrílicos, videoinstalación y performance. Galería Nacional / Museo de los Niños, Costa Rica. 2 de noviembre.",
-       "kind": "individual"
+       "kind": "individual",
+       "href": "/colecciones/plegaria"
       },
       {
        "year": "2002",
@@ -143,19 +151,22 @@
        "title": "Prayer Flags",
        "detail": "El aire como elemento: estandartes alegóricos de la Carta de la Tierra, obra vinculada al movimiento mundial pro cultura tibetana. Exposición e instalación presentada por la Galería Nacional. Primera exposición itinerante para parques y plazas de Costa Rica: nueve banderas de seis metros de longitud, instaladas sobre estructuras metálicas de nueve metros, en Parque México, Plaza Roosevelt y Parque de la Paz. Marzo.",
        "tier": "hito",
-       "kind": "individual"
+       "kind": "individual",
+       "href": "/colecciones/prayer-flags"
       },
       {
        "year": "2003",
        "title": "Transmutación – Ambiance",
        "detail": "Intervención del espacio e instalación. Taller del Artista, en la inauguración del Café Arte Costa Rica. Octubre.",
-       "kind": "individual"
+       "kind": "individual",
+       "href": "/colecciones/transmutacion"
       },
       {
        "year": "2004",
        "title": "Instalaciones Varias – Estreno de Globalización",
        "detail": "XXVI Simposio Mundial de Ecologistas / Sea Turtle Symposium XXIV. «Globalización» es una instalación de cinco banderas, una en representación de cada continente. Febrero.",
-       "kind": "individual"
+       "kind": "individual",
+       "href": "/colecciones/globalizacion"
       },
       {
        "year": "2004",
@@ -182,7 +193,8 @@
        "title": "Identidad",
        "detail": "Pintura e instalación. Celebración de 18 años de carrera artística. Taller del Artista, Costa Rica. Septiembre.",
        "tier": "hito",
-       "kind": "individual"
+       "kind": "individual",
+       "href": "/colecciones/identidad"
       },
       {
        "year": "2005",
@@ -209,19 +221,22 @@
        "title": "Proyecto Aquarius: Sinfonía de los Mil",
        "detail": "Madonna de los blancos cuerpos (1998) proyectada durante la Sinfonía n.º 8 de Mahler, dirigida por Isaac Karabtchevsky. Playa de Copacabana, Río de Janeiro, Brasil. 26 de agosto.",
        "tier": "hito",
-       "country": "Brasil"
+       "country": "Brasil",
+       "href": "/catalogos-and-proyectos/proyecto-aquarius-2006"
       },
       {
        "year": "2007",
        "title": "El agua como elemento",
        "detail": "Cierre del proyecto de los Elementos. Taller del Artista, Costa Rica. Noviembre.",
-       "kind": "individual"
+       "kind": "individual",
+       "href": "/colecciones/el-agua-como-elemento"
       },
       {
        "year": "2008",
        "title": "Alquimia",
        "detail": "Galería Kandinsky, San Pedro, Costa Rica. Junio.",
-       "kind": "individual"
+       "kind": "individual",
+       "href": "/colecciones/alquimia"
       },
       {
        "year": "2008",
@@ -234,7 +249,8 @@
        "year": "2009",
        "title": "El Beso – Es el tiempo del Abrazo",
        "detail": "Con artistas invitados. Taller del Artista, Tres Ríos, Costa Rica. Febrero.",
-       "kind": "individual"
+       "kind": "individual",
+       "href": "/bitacora/el-beso-febrero-2009"
       },
       {
        "year": "2009",
@@ -254,7 +270,8 @@
        "year": "2010",
        "title": "Banderas de Corpus Christi y PAZ con el Lago",
        "detail": "Con motivo del X Aniversario de Taller del Artista. Costa Rica. Marzo.",
-       "kind": "individual"
+       "kind": "individual",
+       "href": "/colecciones/banderas-de-corpus-christi"
       },
       {
        "year": "2010",
@@ -270,12 +287,14 @@
       {
        "year": "2011",
        "title": "Plegaria por el planeta",
-       "detail": "Instalación retrospectiva. Museo Municipal de Cartago, Costa Rica. Marzo–junio."
+       "detail": "Instalación retrospectiva. Museo Municipal de Cartago, Costa Rica. Marzo–junio.",
+       "href": "/puntos-de-vista/la-nacion-120-obras-elevan-plegarias-2011"
       },
       {
        "year": "2012",
        "title": "Exvotos",
-       "detail": "Taller del Artista, Tres Ríos, Costa Rica."
+       "detail": "Taller del Artista, Tres Ríos, Costa Rica.",
+       "href": "/colecciones/exvotos"
       },
       {
        "year": "2012",
@@ -313,13 +332,15 @@
        "detail": "Museo Central de Arte Textil, Łódź, Polonia. Abril–junio.",
        "tier": "hito",
        "kind": "individual",
-       "country": "Polonia"
+       "country": "Polonia",
+       "href": "/colecciones/sincretismo-religioso"
       },
       {
        "year": "2015",
        "title": "Plegarias – Revelaciones",
        "detail": "Galería Klaus Steinmetz Contemporary, Escazú, Costa Rica. Julio.",
-       "kind": "individual"
+       "kind": "individual",
+       "href": "/colecciones/revelaciones"
       },
       {
        "year": "2016",
@@ -331,12 +352,14 @@
        "year": "2017",
        "title": "La Cofradía",
        "detail": "Inauguración de Sexto Sol como anfiteatro.",
-       "kind": "individual"
+       "kind": "individual",
+       "href": "/colecciones/la-cofradia"
       },
       {
        "year": "2019",
        "title": "Casa Museo Ave Fénix",
-       "detail": "Inauguración e intervención arquitectónica del espacio."
+       "detail": "Inauguración e intervención arquitectónica del espacio.",
+       "href": "/catalogos-and-proyectos/casa-museo-ave-fenix"
       },
       {
        "year": "2020",
@@ -376,18 +399,21 @@
        "title": "One Sky Flags. Freedom Lifts Her Winning Banner High",
        "detail": "Proyecto de arte en el espacio público de la artista Yvonne Lee Schultz, con aportes de casi 90 países; Cali Rivera participa por Costa Rica. Casco antiguo de Berna, Suiza. Del 1 al 22 de setiembre.",
        "tier": "hito",
-       "country": "Suiza"
+       "country": "Suiza",
+       "href": "/bitacora/one-sky-flags-berna-2026"
       },
       {
        "year": "2026",
        "title": "Inteligencia artificial",
-       "detail": "Pinturas, textiles y arte objetos: obras del 2000 al 2026, entre ellas «El santo de los imposibles». Exposición satélite de La No Bienal. Taller del Artista, Tres Ríos, Costa Rica. Inauguración: 15 de diciembre."
+       "detail": "Pinturas, textiles y arte objetos: obras del 2000 al 2026, entre ellas «El santo de los imposibles». Exposición satélite de La No Bienal. Taller del Artista, Tres Ríos, Costa Rica. Inauguración: 15 de diciembre.",
+       "href": "/bitacora/inteligencia-artificial-la-no-bienal-2026"
       },
       {
        "year": "2026",
        "title": "La No Bienal 2026 · Mención de honor",
        "detail": "Mención de honor por «Luto» (2018) en la 6.ª edición de La No Bienal, celebrada en Casa Gaspar, Los Yoses, Montes de Oca. Diciembre de 2026.",
-       "tier": "hito"
+       "tier": "hito",
+       "href": "/bitacora/luto-y-el-santo-de-los-imposibles"
       }
      ]
     }

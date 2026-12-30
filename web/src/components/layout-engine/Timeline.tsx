@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { EditableHidden, EditableList, EditableText } from "@/components/cms/editable";
 import type { TimelineItem } from "@/lib/content/types";
-import { anchorOf, metaOf, tierOf, yearOf } from "@/lib/trayectoria/timeline";
+import { anchorOf, linkLabel, metaOf, tierOf, yearOf } from "@/lib/trayectoria/timeline";
 import s from "./Timeline.module.scss";
 
 /**
@@ -28,6 +29,8 @@ export function Timeline({ items, path }: { items: TimelineItem[]; path: string 
               <EditableText path={field("title")} value={item.title} as="p" className={s.title} fit={tier === "hito"} />
               {meta && inline && <span className={s.meta}>{meta}</span>}
               {item.detail && <EditableText path={field("detail")} value={item.detail} as="p" className={s.detail} />}
+              {item.href && <Link href={item.href} className={s.more}>{linkLabel(item.href)} <span aria-hidden>→</span></Link>}
+              <EditableHidden path={field("href")} value={item.href ?? ""} label="Enlace (a su colección, proyecto, entrada o crítica en el sitio)" />
               <EditableHidden path={field("tier")} value={item.tier ?? ""} label="Peso (hito, mención o vacío)" />
               <EditableHidden path={field("kind")} value={item.kind ?? ""} label="Tipo (individual o colectiva)" />
               <EditableHidden path={field("country")} value={item.country ?? ""} label="País (solo si fue fuera de Costa Rica)" />

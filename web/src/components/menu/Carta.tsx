@@ -14,13 +14,15 @@ const two = (n: number) => String(n).padStart(2, "0");
  * Los títulos de la lista no entran al juego del fuego (data-fx="off"): pasan en movimiento dentro de su propio
  * scroll, y la copia que dibuja ese juego solo viaja con la página.
  */
-export function Carta({ title, lead, titlePath, leadPath, categories, reviews, after }: {
+export function Carta({ title, lead, titlePath, leadPath, categories, reviews, reserve, after }: {
   title: string;
   lead?: string;
   titlePath: string;
   leadPath: string;
   categories: Category[];
   reviews?: PlacedLink;
+  /** a dónde se escribe para reservar una mesa */
+  reserve?: string;
   /** ancla de lo que sigue después de la carta */
   after?: string;
 }) {
@@ -29,6 +31,7 @@ export function Carta({ title, lead, titlePath, leadPath, categories, reviews, a
       <header className={s.head}>
         <EditableText path={titlePath} value={title} as="h1" className={s.title} />
         {lead && <EditableText path={leadPath} value={lead} as="p" multiline className={s.lead} />}
+        {reserve && <a className={s.reserve} href={reserve} target="_blank" rel="noopener">Reservar una mesa <span aria-hidden>↗</span></a>}
       </header>
 
       <nav className={s.bar} data-bar aria-label="Categorías de la carta">

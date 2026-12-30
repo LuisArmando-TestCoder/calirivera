@@ -1,8 +1,8 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { TimelineItem } from "../src/lib/content/types";
-import { anchorOf, countLabel, figures, kindOf, metaOf, thicknessOf, tierOf, volumes, yearOf } from "../src/lib/trayectoria/timeline";
+import { anchorOf, countLabel, figures, kindOf, linkLabel, metaOf, thicknessOf, tierOf, volumes, yearOf } from "../src/lib/trayectoria/timeline";
 
 const page = JSON.parse(readFileSync(path.resolve(__dirname, "../../content/pages/trayectoria-and-entrevistas.json"), "utf8")) as {
   sections: { id: string; blocks: { type: string; items?: TimelineItem[] }[] }[];
@@ -45,6 +45,24 @@ describe("la trayectoria publicada: cada renglón, ordenado", () => {
   it("el país se anota solo cuando fue afuera, y el detalle lo nombra", () => {
     expect(items.filter((item) => /costa rica/i.test(item.country ?? "")).map(where)).toEqual([]);
     expect(items.filter((item) => item.country && !item.detail?.includes(item.country)).map(where)).toEqual([]);
+  });
+
+  it("cada enlace lleva a una página que existe: su colección, su proyecto, su entrada o su crítica", () => {
+    const folder: Record<string, string> = { colecciones: "collections", "catalogos-and-proyectos": "catalogs", bitacora: "posts", "puntos-de-vista": "press", obra: "artworks" };
+    const missing = items.filter((item) => {
+      if (!item.href) return false;
+      const [, section, slug, ...rest] = item.href.split("/");
+      return rest.length > 0 || !folder[section] || !existsSync(path.resolve(__dirname, "../../content", folder[section], `${slug}.json`));
+    });
+    expect(missing.map((item) => `${where(item)} → ${item.href}`)).toEqual([]);
+    expect(items.filter((item) => item.href).length).toBeGreaterThan(10);
+  });
+
+  it("el enlace se anuncia según a dónde lleva", () => {
+    expect(linkLabel("/colecciones/identidad")).toBe("Ver la colección");
+    expect(linkLabel("/bitacora/one-sky-flags-berna-2026")).toBe("Leer en la bitácora");
+    expect(linkLabel("/puntos-de-vista/la-nacion-un-milano-para-el-arte-2001")).toBe("Leer la crítica");
+    expect(linkLabel("/videoteca")).toBe("Ver más");
   });
 
   it("los hitos son pocos: si todo se destaca, nada se destaca", () => {

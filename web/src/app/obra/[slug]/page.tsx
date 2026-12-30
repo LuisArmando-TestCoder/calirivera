@@ -5,11 +5,12 @@ import { Suspense, ViewTransition } from "react";
 import { EditableText } from "@/components/cms/editable";
 import { ArtImage } from "@/components/media/ArtImage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { artworkLd, breadcrumbLd } from "@/lib/seo";
+import { artworkLd, breadcrumbLd, SITE } from "@/lib/seo";
 import { ZoomView } from "@/components/media/ZoomView";
 import { Faces } from "@/components/media/Faces";
 import { GLReveal } from "@/components/media/GLReveal";
-import { getArtwork, getCollection, listArtworks, listSlugs } from "@/lib/content/repo";
+import { canInquire, inquiryMessage, whatsappLink } from "@/lib/contact";
+import { getArtwork, getCollection, getSettings, listArtworks, listSlugs } from "@/lib/content/repo";
 import { facesOf } from "@/lib/content/faces";
 import { COLLECTIONS } from "@/lib/content/types";
 import s from "./obra.module.scss";
@@ -42,8 +43,10 @@ async function ObraContent({ params }: { params: PageProps<"/obra/[slug]">["para
   const { slug } = await params;
   const w = slug === EMPTY ? null : await getArtwork(slug);
   if (!w) notFound();
-  const c = w.collectionId ? await getCollection(w.collectionId) : null;
+  const [c, settings] = await Promise.all([w.collectionId ? getCollection(w.collectionId) : null, getSettings()]);
   const siblings = c ? await listArtworks(c.id) : [];
+  // por una obra vendida, en una colección privada o perdida no se ofrece consultar
+  const inquiry = canInquire(w.availability) ? inquiryMessage(w, `${SITE}/obra/${w.slug}`) : null;
   const i = siblings.findIndex((x) => x.id === w.id);
   const prev = i > 0 ? siblings[i - 1] : null;
   const next = i >= 0 && i < siblings.length - 1 ? siblings[i + 1] : null;
@@ -83,6 +86,12 @@ async function ObraContent({ params }: { params: PageProps<"/obra/[slug]">["para
             </div>
           ))}
         </dl>
+        {inquiry && (
+          <div className={s.inquire}>
+            {settings.whatsapp && <a className={s.ask} href={whatsappLink(settings.whatsapp, inquiry)} target="_blank" rel="noopener">Consultar por esta obra <span aria-hidden>↗</span></a>}
+            <a className={s.askMail} href={`mailto:${settings.email}?subject=${encodeURIComponent(`Consulta por la obra «${w.title}»`)}&body=${encodeURIComponent(inquiry)}`}>o por correo</a>
+          </div>
+        )}
         {w.notes && <EditableText path={`${path}#notes`} value={w.notes} as="p" multiline className={s.notes} />}
         {siblings.length > 0 && (
           <nav className={s.pager} aria-label="Otras obras de la colección">
